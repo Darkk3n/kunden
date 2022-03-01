@@ -5,3 +5,6 @@
 /Kunden.Api/obj
 *.sqlite
 *.suo
+node_modules
+bin
+obj
