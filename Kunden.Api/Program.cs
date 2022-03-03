@@ -1,5 +1,12 @@
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddCors(opt =>
+{
+   opt.AddDefaultPolicy(policy =>
+   {
+      policy.WithOrigins("http://localhost:3000").AllowAnyMethod().AllowAnyHeader();
+   });
+});
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -12,11 +19,12 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-	app.UseSwagger();
-	app.UseSwaggerUI();
+   app.UseSwagger();
+   app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+app.UseCors();
+// app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
