@@ -1,7 +1,7 @@
 import React from 'react';
 import { Route } from 'react-router-dom';
-import LoginForm from '../features/login/login';
-import RegisterComponent from '../features/register/register';
+import LoginForm from '../../features/login/login';
+import RegisterComponent from '../../features/register/register';
 import './App.css';
 
 
