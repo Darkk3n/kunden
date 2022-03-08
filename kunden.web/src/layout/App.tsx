@@ -1,15 +1,20 @@
 import React from 'react';
-import { Container } from 'semantic-ui-react';
+import { Route } from 'react-router-dom';
+import LoginForm from '../features/login/login';
+import RegisterComponent from '../features/register/register';
 import './App.css';
-import LoginForm from './features/login/login';
 
 
 
 const App = () => {
   return <div>
-    <Container style={{ marginTop: '15em' }}>
-      <LoginForm />
-    </Container>
+    <Route exact path='/' component={LoginForm} />
+    <Route path={'/(.+)'}
+      render={() => (
+        <>
+          <Route path='/register' component={RegisterComponent} />
+        </>
+      )} />
   </div>
 }
 
