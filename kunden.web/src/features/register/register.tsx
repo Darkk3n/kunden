@@ -35,10 +35,10 @@ const RegisterComponent = () => {
                   <Form.Input placeholder='Email' value={registerData.email} name='email' onChange={handleInputChange} />
                   <Form.Input type='password' placeholder='Contraseña' value={registerData.password} name='password' onChange={handleInputChange} />
                   <Form.Input type='password' placeholder='Confirmar Contraseña' value={registerData.confirmPassword} name='confirmPassword' onChange={handleInputChange} />
-                  <Form.Input placeholder='Fecha de Nacimiento' value={registerData.bornDate} name='bornDate' onChange={handleInputChange} />
+                  <Form.Input type="date" placeholder='Fecha de Nacimiento' value={registerData.bornDate} name='bornDate' onChange={handleInputChange} />
                   <Form.Dropdown selection placeholder="Sexo" fluid options={sexOptions} className='dropdown' />
-                  <Button floated='right' positive type='submit' content='Register' />
-                  <Button as={Link} to='/' floated='left' negative type='button' content='Cancel' />
+                  <Button floated='right' positive type='submit' content='Registrar' />
+                  <Button as={Link} to='/' floated='left' negative type='button' content='Cancelar' />
                </Form>
             </Grid>
          </Segment>
