@@ -1,7 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Kunden.Api.Controllers
@@ -10,6 +7,12 @@ namespace Kunden.Api.Controllers
    [Route("[controller]")]
    public class BaseController : ControllerBase
    {
+      private readonly IMediator mediator;
+      protected IMediator Mediator => mediator ?? HttpContext.RequestServices.GetService<IMediator>();
 
+      public BaseController()
+      {
+
+      }
    }
 }
