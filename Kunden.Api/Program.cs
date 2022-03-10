@@ -1,4 +1,11 @@
+using Kunden.Core.Core;
+using Kunden.Core.Users;
+using Kunden.Persistence;
+using MediatR;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
+
 
 builder.Services.AddCors(opt =>
 {
@@ -13,9 +20,30 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddAutoMapper(typeof(MappingProfiles).Assembly);
+builder.Services.AddMediatR(typeof(Create.Handler).Assembly);
+
+
+builder.Services.AddDbContext<KundenDataContext>(opt =>
+{
+   opt.UseSqlite(builder.Configuration.GetConnectionString("KundenConnection"));
+});
 
 var app = builder.Build();
 
+using var scope = app.Services.CreateScope();
+var services = scope.ServiceProvider;
+
+try
+{
+   var context = services.GetRequiredService<KundenDataContext>();
+   await context.Database.MigrateAsync();
+}
+catch (Exception ex)
+{
+   var logger = services.GetRequiredService<ILogger<Program>>();
+   logger.LogError(ex, "An error ocurred during migration");
+}
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -30,4 +58,4 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-app.Run();
+await app.RunAsync();

@@ -8,3 +8,7 @@
 node_modules
 bin
 obj
+.DS_Store
+Kunden.Api/kunden.db-shm
+Kunden.Api/kunden.db-wal
+Kunden.Api/kunden.db
