@@ -19,14 +19,14 @@ const LoginForm = () => {
       <Container style={{ marginTop: '15em' }}>
          <Segment clearing >
             <Header as='h1' textAlign='center'>Kunden</Header>
-            <Header as='h2' textAlign='center'>Login or Register</Header>
+            <Header as='h2' textAlign='center'>Registrar o Iniciar Sesión</Header>
             <br />
             <Grid centered columns={4}>
                <Form>
-                  <Form.Input placeholder='User Name' value={loginData.userName} name='userName' onChange={handleInputChange} />
-                  <Form.Input type='password' placeholder='Password' value={loginData.password} name='password' onChange={handleInputChange} />
-                  <Button floated='right' positive type='submit' content='Login' />
-                  <Button as={Link} to='/register' floated='left' type='button' content='Register' />
+                  <Form.Input placeholder='Usuario' value={loginData.userName} name='userName' onChange={handleInputChange} />
+                  <Form.Input type='password' placeholder='Contraseña' value={loginData.password} name='password' onChange={handleInputChange} />
+                  <Button floated='right' positive type='submit' content='Iniciar Sesión' />
+                  <Button as={Link} to='/register' floated='left' type='button' content='Registrar' />
                </Form>
             </Grid>
          </Segment>
