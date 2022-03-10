@@ -1,7 +1,8 @@
 import axios, { AxiosResponse } from 'axios';
+import { LoginUser } from '../models/loginUser';
 import { User } from './../models/user';
 
-axios.defaults.baseURL = 'http://localhost:7199/api';
+axios.defaults.baseURL = 'http://localhost:5199/api';
 
 const responseBody = <T>(response: AxiosResponse<T>) => response.data;
 
@@ -12,12 +13,13 @@ const requests = {
    del: <T>(url: string, body: {}) => axios.delete<T>(url, body).then(responseBody)
 }
 
-const Users = {
-   create: (user: User) => requests.post<void>('/users', user)
+const Authentication = {
+   create: (user: User) => requests.post<void>('/auth/register', user),
+   login: (loginUser: LoginUser) => requests.post<void>('/auth/login', loginUser)
 }
 
 const agent = {
-   Users
+   Authentication
 }
 
 export default agent;
