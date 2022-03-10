@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Button, Container, Form, Grid, Header, Segment } from "semantic-ui-react";
 
 const RegisterComponent = () => {
-   const initialState = {
+   const registerUser = {
       firstName: '',
       lastName: '',
       email: '',
@@ -12,7 +12,11 @@ const RegisterComponent = () => {
       bornDate: '',
       sex: ''
    };
-   const [registerData, setRegisterData] = useState(initialState);
+   const [registerData, setRegisterData] = useState(registerUser);
+   const [registerError, setRegisterError] = useState({
+      valid: true,
+      message: ''
+   })
 
    const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       const { name, value } = e.target;
@@ -24,11 +28,33 @@ const RegisterComponent = () => {
       { key: 'M', value: 'M', text: 'Mujer' }
    ]
 
+   const handleSubmit = () => {
+      //Front-end validations
+      const res = validFields();
+      if (!res)
+         return;
+   }
+
+   const validFields = (): boolean => {
+      const mailFormat = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
+      if (registerData.password !== registerData.confirmPassword) {
+         setRegisterError({ valid: false, message: 'Las contraseñas no coinciden' })
+         return false;
+      }
+      if (!registerData.email.toLowerCase().match(mailFormat)) {
+         console.log(registerData.email);
+         setRegisterError({ valid: false, message: 'El correo electrónico esta en formato incorrecto.' })
+         return false;
+      }
+
+      return true;
+   }
+
    return <div className="container">
       <Container style={{ marginTop: '7em' }} >
          <Segment clearing>
             <Grid centered columns={2}>
-               <Form>
+               <Form onSubmit={handleSubmit} autoComplete='off'>
                   <Header size="large">Registro</Header>
                   <Form.Input placeholder='Nombre(s)' value={registerData.firstName} name='firstName' onChange={handleInputChange} />
                   <Form.Input placeholder='Apellidos' value={registerData.lastName} name='lastName' onChange={handleInputChange} />
@@ -39,6 +65,9 @@ const RegisterComponent = () => {
                   <Form.Dropdown selection placeholder="Sexo" fluid options={sexOptions} className='dropdown' />
                   <Button floated='right' positive type='submit' content='Registrar' />
                   <Button as={Link} to='/' floated='left' negative type='button' content='Cancelar' />
+                  <br />
+                  {!registerError.valid && <Header as='h5' content={registerError.message} />}
+
                </Form>
             </Grid>
          </Segment>
