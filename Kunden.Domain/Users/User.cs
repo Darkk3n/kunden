@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Kunden.Domain.Shared;
 
 namespace Kunden.Domain.Users
 {
@@ -9,8 +10,12 @@ namespace Kunden.Domain.Users
       public string FirstName { get; set; }
       public string LastName { get; set; }
       public string Email { get; set; }
-      public string Password { get; set; }
+      //public string Password { get; set; }
       public DateTime BornDate { get; set; }
-      public int Sex { get; set; }
+      public SexType Sex { get; set; }
+
+		public byte[] PasswordHash { get; set; }
+
+      public byte[] PasswordSalt { get; set; }
    }
 }

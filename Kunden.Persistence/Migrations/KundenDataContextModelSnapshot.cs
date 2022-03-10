@@ -17,7 +17,7 @@ namespace Kunden.Persistence.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "6.0.2");
 
-            modelBuilder.Entity("Kunden.Domain.Models.User", b =>
+            modelBuilder.Entity("Kunden.Domain.Users.User", b =>
                 {
                     b.Property<Guid>("IRN")
                         .ValueGeneratedOnAdd()
@@ -35,8 +35,11 @@ namespace Kunden.Persistence.Migrations
                     b.Property<string>("LastName")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Password")
-                        .HasColumnType("TEXT");
+                    b.Property<byte[]>("PasswordHash")
+                        .HasColumnType("BLOB");
+
+                    b.Property<byte[]>("PasswordSalt")
+                        .HasColumnType("BLOB");
 
                     b.Property<int>("Sex")
                         .HasColumnType("INTEGER");
