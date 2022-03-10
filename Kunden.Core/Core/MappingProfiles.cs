@@ -1,9 +1,9 @@
 using AutoMapper;
-using Kunden.Domain.Models;
+using Kunden.Domain.Users;
 
 namespace Kunden.Core.Core
 {
-   public class MappingProfiles : Profile
+	public class MappingProfiles : Profile
    {
       public MappingProfiles()
       {

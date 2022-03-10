@@ -1,9 +1,9 @@
-using Kunden.Domain.Models;
+using Kunden.Domain.Users;
 using Microsoft.EntityFrameworkCore;
 
 namespace Kunden.Persistence
 {
-   public class KundenDataContext : DbContext
+	public class KundenDataContext : DbContext
    {
       public KundenDataContext(DbContextOptions options)
         : base(options)
