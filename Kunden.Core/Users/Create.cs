@@ -1,10 +1,10 @@
-using Kunden.Domain.Models;
+using Kunden.Domain.Users;
 using Kunden.Persistence;
 using MediatR;
 
 namespace Kunden.Core.Users
 {
-   public class Create
+	public class Create
    {
       public class Command : IRequest
       {
