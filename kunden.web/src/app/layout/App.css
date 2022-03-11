@@ -5,3 +5,9 @@ body {
 .segment {
 	margin-bottom: 1.5em;
 }
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
