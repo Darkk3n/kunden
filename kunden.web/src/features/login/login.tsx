@@ -1,11 +1,12 @@
 import { ChangeEvent, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useHistory } from "react-router-dom";
 import { Button, Container, Form, Grid, Header, Segment } from "semantic-ui-react";
 import { LoginUser } from "../../app/models/loginUser";
 import { useStore } from "../../app/stores/store";
 import './login.css';
 
 const LoginForm = () => {
+   const history = useHistory();
    const initialState = {
       email: '',
       password: '',
@@ -23,7 +24,7 @@ const LoginForm = () => {
       let loginD: LoginUser = {
          ...loginData
       };
-      login(loginD).then(r => console.log('Logged in'));
+      login(loginD).then(() => history.push('/dashboard'));
    }
 
    return <div className="segment">
