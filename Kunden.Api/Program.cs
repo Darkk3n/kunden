@@ -1,3 +1,6 @@
+using FluentValidation;
+using Kunden.Api.Shared;
+using Kunden.Api.Shared.PipelineBehaviors;
 using Kunden.Core.Core;
 using Kunden.Core.Users;
 using Kunden.Persistence;
@@ -22,7 +25,9 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddAutoMapper(typeof(MappingProfiles).Assembly);
 builder.Services.AddMediatR(typeof(Create.Handler).Assembly);
-
+builder.Services.AddValidatorsFromAssembly(typeof(Create.Handler).Assembly);
+builder.Services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehaviour<,>));
+builder.Services.AddTransient(typeof(IPipelineBehavior<,>), typeof(LoggingBehaviour<,>));
 
 builder.Services.AddDbContext<KundenDataContext>(opt =>
 {
