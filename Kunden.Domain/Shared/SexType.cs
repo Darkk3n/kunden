@@ -2,7 +2,7 @@
 {
 	public enum SexType
 	{
-		Male,
-		Female
+		Male = 1,
+		Female = 2
 	}
 }
