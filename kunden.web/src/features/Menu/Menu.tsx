@@ -20,12 +20,12 @@ const Menu = () => {
    }
 
    const menuData: MenuItem[] = [
-      {
-         title: 'Empresa',
-         path: '/company',
-         icon: <AiIcons.AiFillHome />,
-         cName: 'nav-text'
-      },
+      // {
+      //    title: 'Empresa',
+      //    path: '/company',
+      //    icon: <AiIcons.AiFillHome />,
+      //    cName: 'nav-text'
+      // },
       {
          title: 'Clientes',
          path: '/clients',
