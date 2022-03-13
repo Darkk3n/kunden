@@ -1,10 +1,45 @@
-import axios, { AxiosResponse } from 'axios';
+import axios, { AxiosError, AxiosResponse } from 'axios';
 import { LoginUser } from '../models/loginUser';
 import { RegisterUser } from '../models/registerUser';
 
 axios.defaults.baseURL = 'http://localhost:5199/api';
 
 const responseBody = <T>(response: AxiosResponse<T>) => response.data;
+
+axios.interceptors.response.use(res => {
+   return res;
+}, (error: AxiosError) => {
+   const { data, status, config } = error.response!;
+   switch (status) {
+      case 400:
+         if (typeof data === 'string') {
+            // Toast but not sure if we'll use
+         }
+         if (config.method === 'get' && data.errors.hasOwnProperty('id')) {
+            // Move to NotFound component
+         }
+         if (data.errors) {
+            const modalStateErrors = [];
+            for (const key in data.errors) {
+               if (data.errors[key]) {
+                  modalStateErrors.push(data.errors[key])
+               }
+            }
+            throw modalStateErrors.flat();
+         }
+         break;
+      case 401:
+         // Unauthorized
+         break;
+      case 404:
+         // Move to not found
+         break;
+      case 500:
+         // server error store
+         break;
+   }
+   return Promise.reject(error);
+})
 
 const requests = {
    get: <T>(url: string) => axios.get<T>(url).then(responseBody),
