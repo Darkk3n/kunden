@@ -1,4 +1,5 @@
 import agent from "../api/agent";
+import { RegisterUser } from "../models/registerUser";
 import { LoginUser } from './../models/loginUser';
 
 export default class AuthStore {
@@ -12,6 +13,17 @@ export default class AuthStore {
          this.setLoading(false);
       } catch (error) {
          console.log(error);
+         this.setLoading(false);
+      }
+   }
+
+   register = async (registerUser: RegisterUser) => {
+      this.setLoading(true);
+      try {
+         await agent.Authentication.create(registerUser);
+         this.setLoading(false);
+      } catch (error) {
+         console.log(error)
          this.setLoading(false);
       }
    }

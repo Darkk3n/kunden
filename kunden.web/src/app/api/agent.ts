@@ -1,6 +1,6 @@
 import axios, { AxiosResponse } from 'axios';
 import { LoginUser } from '../models/loginUser';
-import { User } from './../models/user';
+import { RegisterUser } from '../models/registerUser';
 
 axios.defaults.baseURL = 'http://localhost:5199/api';
 
@@ -14,7 +14,7 @@ const requests = {
 }
 
 const Authentication = {
-   create: (user: User) => requests.post<void>('/auth/register', user),
+   create: (user: RegisterUser) => requests.post<void>('/auth/register', user),
    login: (loginUser: LoginUser) => requests.post<void>('/auth/login', loginUser)
 }
 
