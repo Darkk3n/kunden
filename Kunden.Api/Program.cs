@@ -1,5 +1,4 @@
 using FluentValidation;
-using Kunden.Api.Shared;
 using Kunden.Api.Shared.PipelineBehaviors;
 using Kunden.Core.Core;
 using Kunden.Core.Users;
