@@ -4,13 +4,18 @@
 # https://docs.microsoft.com/azure/devops/pipelines/languages/dotnet-core
 
 trigger:
-- main
+  batch: true
+  branches:
+    include:
+      - main
+      - dev  
 
 pool:
+  name: 'Kunden .NET'
   vmImage: 'windows-latest'
 
 variables:
-  solution: '**/*.sln'
+  solution: 'Kunden.sln'
   buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
 
