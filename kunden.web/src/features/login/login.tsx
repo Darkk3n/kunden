@@ -1,3 +1,4 @@
+import { observer } from "mobx-react-lite";
 import { ChangeEvent, useState } from "react";
 import { Link, useHistory } from "react-router-dom";
 import { Button, Container, Form, Grid, Header, Segment } from "semantic-ui-react";
@@ -20,11 +21,14 @@ const LoginForm = () => {
       setLoginData({ ...loginData, [name]: value });
    }
 
+
    const handleSubmit = () => {
       let loginD: LoginUser = {
          ...loginData
       };
-      login(loginD).then(() => history.push('/dashboard'));
+      login(loginD)
+         .then(() => history.push('/dashboard'))
+      // .catch(()=);
    }
 
    return <div className="segment">
@@ -46,4 +50,4 @@ const LoginForm = () => {
    </div>
 }
 
-export default LoginForm;
+export default observer(LoginForm);
