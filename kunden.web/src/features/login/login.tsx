@@ -1,17 +1,20 @@
+import { Form, Formik } from "formik";
 import { ChangeEvent, useState } from "react";
-import { Link, useHistory } from "react-router-dom";
-import { Button, Container, Form, Grid, Header, Segment } from "semantic-ui-react";
+import { Link } from "react-router-dom";
+import { Button, Container, FormField, Grid, Header, Segment } from "semantic-ui-react";
+import * as Yup from 'yup';
+import KundenTextInput from "../../app/common/form/KundenTextInput";
 import { LoginUser } from "../../app/models/loginUser";
 import { useStore } from "../../app/stores/store";
 import './login.css';
 
 const LoginForm = () => {
-   const history = useHistory();
-   const initialState = {
+   // const history = useHistory();
+
+   const [loginData, setLoginData] = useState<LoginUser>({
       email: '',
       password: '',
-   };
-   const [loginData, setLoginData] = useState(initialState);
+   });
    const { authStore } = useStore();
    const { login, loading } = authStore;
 
@@ -24,8 +27,14 @@ const LoginForm = () => {
       let loginD: LoginUser = {
          ...loginData
       };
-      login(loginD).then(() => history.push('/dashboard'));
+      console.log(loginD);
+      // login(loginD).then(() => history.push('/dashboard')).catch(r => console.log(r.error));
    }
+
+   const validationSchem = Yup.object({
+      email: Yup.string().required('Email is required'),
+      password: Yup.string().required('Password is required')
+   })
 
    return <div className="segment">
       <Container style={{ marginTop: '15em' }}>
@@ -34,12 +43,22 @@ const LoginForm = () => {
             <Header as='h2' textAlign='center'>Registrar o Iniciar Sesión</Header>
             <br />
             <Grid centered columns={4}>
-               <Form onSubmit={handleSubmit}>
-                  <Form.Input placeholder='Usuario' value={loginData.email} name='email' onChange={handleInputChange} />
-                  <Form.Input type='password' placeholder='Contraseña' value={loginData.password} name='password' onChange={handleInputChange} />
-                  <Button loading={loading} floated='right' positive type='submit' content='Iniciar Sesión' />
-                  <Button as={Link} to='/register' floated='left' type='button' content='Registrar' />
-               </Form>
+               <Formik
+                  enableReinitialize
+                  initialValues={loginData}
+                  onSubmit={values => console.log(values)}
+                  validationSchema={validationSchem}>
+                  {({ handleSubmit }) => (
+                     <Form className='ui form' onSubmit={handleSubmit}>
+                        <FormField>
+                           <KundenTextInput name='email' placeholder="Usuario" />
+                           <KundenTextInput name='password' placeholder="Contraseña" />
+                        </FormField>
+                        <Button loading={loading} floated='right' positive type='submit' content='Iniciar Sesión' />
+                        <Button as={Link} to='/register' floated='left' type='button' content='Registrar' />
+                     </Form>
+                  )}
+               </Formik>
             </Grid>
          </Segment>
       </Container>
