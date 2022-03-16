@@ -1,3 +1,4 @@
+import { makeAutoObservable } from "mobx";
 import agent from "../api/agent";
 import { RegisterUser } from "../models/registerUser";
 import { LoginUser } from './../models/loginUser';
@@ -5,6 +6,10 @@ import { LoginUser } from './../models/loginUser';
 export default class AuthStore {
    loading = false;
    loadingInitial = false;
+
+   constructor() {
+      makeAutoObservable(this);
+   }
 
    login = async (user: LoginUser) => {
       this.setLoading(true);
@@ -32,4 +37,3 @@ export default class AuthStore {
       this.loading = state;
    }
 }
-

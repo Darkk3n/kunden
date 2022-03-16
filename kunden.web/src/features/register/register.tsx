@@ -1,3 +1,4 @@
+import { observer } from "mobx-react-lite";
 import { ChangeEvent, SyntheticEvent, useState } from "react";
 import { Link, useHistory } from "react-router-dom";
 import { Button, Container, DropdownProps, Form, Grid, Header, Segment } from "semantic-ui-react";
@@ -125,4 +126,4 @@ const RegisterComponent = () => {
    </div>
 }
 
-export default RegisterComponent;
+export default observer(RegisterComponent);
