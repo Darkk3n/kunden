@@ -3,7 +3,7 @@ import React from "react";
 import DatePicker, { ReactDatePickerProps } from 'react-datepicker';
 import { Form, Label } from "semantic-ui-react";
 
-const KundenDateInput = (props: ReactDatePickerProps) => {
+const KundenDateInput = (props: Partial<ReactDatePickerProps>) => {
    const [field, meta, helpers] = useField(props.name!);
    return (
       <Form.Field error={meta.touched && !!meta.error}>

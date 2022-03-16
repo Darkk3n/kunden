@@ -1,6 +1,6 @@
 import { Form, Formik } from "formik";
-import { ChangeEvent, useState } from "react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useHistory } from "react-router-dom";
 import { Button, Container, FormField, Grid, Header, Segment } from "semantic-ui-react";
 import * as Yup from 'yup';
 import KundenTextInput from "../../app/common/form/KundenTextInput";
@@ -9,31 +9,33 @@ import { useStore } from "../../app/stores/store";
 import './login.css';
 
 const LoginForm = () => {
-   // const history = useHistory();
+   const history = useHistory();
 
    const [loginData, setLoginData] = useState<LoginUser>({
       email: '',
       password: '',
    });
+
    const { authStore } = useStore();
    const { login, loading } = authStore;
 
-   const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      const { name, value } = e.target;
-      setLoginData({ ...loginData, [name]: value });
-   }
-
-   const handleSubmit = () => {
+   const handleFormSubmit = (loginUsr: LoginUser) => {
       let loginD: LoginUser = {
-         ...loginData
+         ...loginUsr
       };
       console.log(loginD);
-      // login(loginD).then(() => history.push('/dashboard')).catch(r => console.log(r.error));
+      login(loginD)
+         .then(() => history.push('/dashboard'))
+         .catch(r => console.log(r.error));
    }
 
    const validationSchem = Yup.object({
-      email: Yup.string().required('Email is required'),
-      password: Yup.string().required('Password is required')
+      email: Yup
+         .string()
+         .required('Usuario es un campo requerido'),
+      password: Yup
+         .string()
+         .required('Contraseña es un campo requerido')
    })
 
    return <div className="segment">
@@ -46,13 +48,13 @@ const LoginForm = () => {
                <Formik
                   enableReinitialize
                   initialValues={loginData}
-                  onSubmit={values => console.log(values)}
+                  onSubmit={values => handleFormSubmit(values)}
                   validationSchema={validationSchem}>
                   {({ handleSubmit }) => (
                      <Form className='ui form' onSubmit={handleSubmit}>
                         <FormField>
                            <KundenTextInput name='email' placeholder="Usuario" />
-                           <KundenTextInput name='password' placeholder="Contraseña" />
+                           <KundenTextInput name='password' placeholder="Contraseña" type='password' />
                         </FormField>
                         <Button loading={loading} floated='right' positive type='submit' content='Iniciar Sesión' />
                         <Button as={Link} to='/register' floated='left' type='button' content='Registrar' />
