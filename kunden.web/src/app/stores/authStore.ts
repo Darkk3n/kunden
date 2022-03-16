@@ -17,7 +17,6 @@ export default class AuthStore {
          await agent.Authentication.login(user);
          this.setLoading(false);
       } catch (error) {
-         console.log(error);
          this.setLoading(false);
       }
    }

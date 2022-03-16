@@ -1,41 +1,24 @@
-import { Form, Formik } from "formik";
+import { ErrorMessage, Form, Formik } from "formik";
 import { observer } from "mobx-react-lite";
-import { useState } from "react";
-import { Link, useHistory } from "react-router-dom";
-import { Button, Container, FormField, Grid, Header, Segment } from "semantic-ui-react";
+import { Link } from "react-router-dom";
+import { Button, Container, Grid, Header, Label, Segment } from "semantic-ui-react";
 import * as Yup from 'yup';
 import KundenTextInput from "../../app/common/form/KundenTextInput";
-import { LoginUser } from "../../app/models/loginUser";
 import { useStore } from "../../app/stores/store";
 import './login.css';
 
 const LoginForm = () => {
-   const history = useHistory();
-
-   const [loginData, setLoginData] = useState<LoginUser>({
-      email: '',
-      password: '',
-   });
-
    const { authStore } = useStore();
    const { login, loading } = authStore;
-
-   const handleFormSubmit = (loginUsr: LoginUser) => {
-      let loginD: LoginUser = {
-         ...loginUsr
-      };
-      console.log(loginD);
-      login(loginD)
-         .then(() => history.push('/dashboard'))
-         .catch(r => console.log(r.error));
-   }
 
    const validationSchem = Yup.object({
       email: Yup
          .string()
+         .email('Correo electronico invalido')
          .required('Usuario es un campo requerido'),
       password: Yup
          .string()
+         .min(8, 'La contraseña debe contener al menos 8 caracteres')
          .required('Contraseña es un campo requerido')
    })
 
@@ -48,15 +31,15 @@ const LoginForm = () => {
             <Grid centered columns={4}>
                <Formik
                   enableReinitialize
-                  initialValues={loginData}
-                  onSubmit={values => handleFormSubmit(values)}
+                  initialValues={{ email: '', password: '', error: null }}
+                  onSubmit={(values) => login(values)}
                   validationSchema={validationSchem}>
-                  {({ handleSubmit }) => (
+                  {({ handleSubmit, errors }) => (
                      <Form className='ui form' onSubmit={handleSubmit}>
-                        <FormField>
-                           <KundenTextInput name='email' placeholder="Usuario" />
-                           <KundenTextInput name='password' placeholder="Contraseña" type='password' />
-                        </FormField>
+                        <KundenTextInput name='email' placeholder="Usuario" />
+                        <KundenTextInput name='password' placeholder="Contraseña" type='password' />
+                        <ErrorMessage
+                           name='error' render={() => <Label style={{ marginBotom: 10 }} basic color='red' content={errors.error} />} />
                         <Button loading={loading} floated='right' positive type='submit' content='Iniciar Sesión' />
                         <Button as={Link} to='/register' floated='left' type='button' content='Registrar' />
                      </Form>
