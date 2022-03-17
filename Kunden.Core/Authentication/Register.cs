@@ -1,13 +1,13 @@
 ﻿using System.Security.Cryptography;
 using System.Text;
+using AutoMapper;
 using Kunden.Domain.Users;
-using Kunden.Persistence;
+using Kunden.Persistence.Repository;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
 
 namespace Kunden.Core.Authentication
 {
-   public class Register
+	public class Register
    {
       public class RegisterCommand : IRequest<Result<Unit>>
       {
@@ -16,37 +16,31 @@ namespace Kunden.Core.Authentication
 
       public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Result<Unit>>
       {
-         private readonly KundenDataContext context;
+			readonly IMapper mapper;
+			readonly IAsyncRespository<User> asyncRespository;
 
-         public RegisterCommandHandler(KundenDataContext context)
+         public RegisterCommandHandler(IMapper mapper, IAsyncRespository<User> asyncRespository)
          {
-            this.context = context;
+				this.mapper = mapper;
+				this.asyncRespository = asyncRespository;
          }
 
          public async Task<Result<Unit>> Handle(RegisterCommand request, CancellationToken cancellationToken)
          {
-            var user = context.Users.FirstOrDefaultAsync(e => e.Email == request.User.Email);
+            var user = await asyncRespository.FindAsync(e => e.Email == request.User.Email);
             if (user == null)
             {
                CreatePasswordHash(request.User.Password, out byte[] passwordHash, out byte[] passwordSalt);
-               var newUser = new User();
-               newUser.Email = request.User.Email;
-               newUser.FirstName = request.User.FirstName;
-               newUser.LastName = request.User.LastName;
-               newUser.BornDate = request.User.BornDate;
-               newUser.Sex = request.User.Sex;
+               var newUser = mapper.Map<User>(request.User);               
                newUser.PasswordHash = passwordHash;
                newUser.PasswordSalt = passwordSalt;
-
-               context.Users.Add(newUser);
-               var res = await context.SaveChangesAsync() > 0;
-               if (!res)
+               await asyncRespository.AddAsync(newUser);
+               if (newUser.IRN == Guid.Empty)
                {
                   return Result<Unit>.Failure("Failed to register user");
                }
                return Result<Unit>.Success(Unit.Value);
             }
-
             return Result<Unit>.Failure("Email already exists");
          }
 

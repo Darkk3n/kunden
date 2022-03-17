@@ -1,5 +1,5 @@
 ﻿using Kunden.Domain.Customers;
-using Kunden.Persistence;
+using Kunden.Persistence.Repository;
 using MediatR;
 
 namespace Kunden.Core.Customers
@@ -13,17 +13,16 @@ namespace Kunden.Core.Customers
 
       public class DeleteCommandHandler : IRequestHandler<Command, Unit>
       {
-         readonly KundenDataContext context;
+         readonly IAsyncRespository<Customer> asyncRespository;
 
-         public DeleteCommandHandler(KundenDataContext context)
+         public DeleteCommandHandler(IAsyncRespository<Customer> asyncRespository)
          {
-            this.context = context;
+            this.asyncRespository = asyncRespository;
          }
 
          public async Task<Unit> Handle(Command request, CancellationToken cancellationToken)
          {
-            context.Customers.Remove(new Customer() { IRN = request.IRN });
-            await context.SaveChangesAsync(cancellationToken);
+            await asyncRespository.DeleteAsync(new Customer() { IRN = request.IRN });
             return Unit.Value;
          }
       }

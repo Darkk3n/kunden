@@ -8,6 +8,7 @@ namespace Kunden.Core.Core
       public MappingProfiles()
       {
          CreateMap<User, User>().ReverseMap();
+         CreateMap<User, UserDto>().ReverseMap();
       }
    }
 }
