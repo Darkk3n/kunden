@@ -1,6 +1,7 @@
 ﻿using Kunden.Domain.Customers;
-using Kunden.Persistence;
+using Kunden.Persistence.Repository;
 using MediatR;
+
 namespace Kunden.Core.Customers
 {
 	public class Create
@@ -12,17 +13,16 @@ namespace Kunden.Core.Customers
 
       public class CreateCommandHandler : IRequestHandler<Command>
       {
-         readonly KundenDataContext context;
+         readonly IAsyncRespository<Customer> asyncRespository;
 
-         public CreateCommandHandler(KundenDataContext context)
+         public CreateCommandHandler(IAsyncRespository<Customer> asyncRespository)
          {
-            this.context = context;
+            this.asyncRespository = asyncRespository;
          }
 
          public async Task<Unit> Handle(Command request, CancellationToken cancellationToken)
          {
-            context.Customers.Add(request.Customer);
-            await context.SaveChangesAsync();
+            await asyncRespository.AddAsync(request.Customer);            
             return Unit.Value;
          }
       }
