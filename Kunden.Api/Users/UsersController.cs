@@ -14,5 +14,11 @@ namespace Kunden.Api.Controllers
       {
          return Ok(await Mediator.Send(new Create.Command { User = user }));
       }
+
+      [HttpGet(nameof(GetAll))]
+      public async Task<IActionResult> GetAll()
+      {
+         return Ok(await Mediator.Send(new GetAll.Command {  }));
+      }
    }
 }

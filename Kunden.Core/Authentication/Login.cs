@@ -4,15 +4,14 @@ using System.Security.Cryptography;
 using System.Text;
 using Kunden.Domain.Authentication;
 using Kunden.Domain.Users;
-using Kunden.Persistence;
+using Kunden.Persistence.Repository;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 
 namespace Kunden.Core.Authentication
 {
-   public class Login
+	public class Login
    {
       public class LoginCommand : IRequest<Result<string>>
       {
@@ -22,17 +21,17 @@ namespace Kunden.Core.Authentication
       public class LoginCommandHandler : IRequestHandler<LoginCommand, Result<string>>
       {
          private readonly IConfiguration configuration;
-         private readonly KundenDataContext context;
+         readonly IAsyncRespository<User> asyncRespository;
 
-         public LoginCommandHandler(IConfiguration configuration, KundenDataContext context)
+         public LoginCommandHandler(IConfiguration configuration, IAsyncRespository<User> asyncRespository)
          {
             this.configuration = configuration;
-            this.context = context;
+            this.asyncRespository = asyncRespository;
          }
 
          public async Task<Result<string>> Handle(LoginCommand request, CancellationToken cancellationToken)
          {
-            var user = await context.Users.FirstOrDefaultAsync(e => e.Email == request.User.Email);
+            var user = await asyncRespository.FindAsync(e => e.Email == request.User.Email);
             if (user == null)
             {
                return Result<string>.Failure("User not found");

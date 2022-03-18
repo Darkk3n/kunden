@@ -1,14 +1,8 @@
-using FluentValidation;
-using Kunden.Api.Shared.PipelineBehaviors;
-using Kunden.Core.Core;
-using Kunden.Core.Users;
+using Kunden.Api.Shared;
 using Kunden.Persistence;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
-
-
 builder.Services.AddCors(opt =>
 {
    opt.AddDefaultPolicy(policy =>
@@ -22,16 +16,8 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddAutoMapper(typeof(MappingProfiles).Assembly);
-builder.Services.AddMediatR(typeof(Create.Handler).Assembly);
-builder.Services.AddValidatorsFromAssembly(typeof(Create.Handler).Assembly);
-builder.Services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehaviour<,>));
-builder.Services.AddTransient(typeof(IPipelineBehavior<,>), typeof(LoggingBehaviour<,>));
-
-builder.Services.AddDbContext<KundenDataContext>(opt =>
-{
-   opt.UseSqlite(builder.Configuration.GetConnectionString("KundenConnection"));
-});
+builder.Services.AddApplicationServices();
+builder.Services.AddPersistenceServices(builder.Configuration);
 
 var app = builder.Build();
 

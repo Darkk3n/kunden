@@ -1,5 +1,5 @@
 ﻿using Kunden.Domain.Customers;
-using Kunden.Persistence;
+using Kunden.Persistence.Repository;
 using MediatR;
 
 namespace Kunden.Core.Customers
@@ -12,16 +12,16 @@ namespace Kunden.Core.Customers
 
       public class GetAllCommandHandler : IRequestHandler<Command, IEnumerable<Customer>>
       {
-         readonly KundenDataContext context;
+         readonly IAsyncRespository<Customer> asyncRespository;
 
-         public GetAllCommandHandler(KundenDataContext context)
+         public GetAllCommandHandler(IAsyncRespository<Customer> asyncRespository)
          {
-            this.context = context;
+            this.asyncRespository = asyncRespository;
          }
 
          public async Task<IEnumerable<Customer>> Handle(Command request, CancellationToken cancellationToken)
          {
-            return await Task.FromResult(context.Customers);
+            return await asyncRespository.GetAllAsync();
          }
       }
    }
