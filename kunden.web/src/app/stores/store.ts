@@ -9,8 +9,8 @@ export const store: Store = {
    authStore: new AuthStore()
 }
 
-export const AuthContext = createContext(store);
+export const StoreContext = createContext(store);
 
 export function useStore() {
-   return useContext(AuthContext);
+   return useContext(StoreContext);
 }

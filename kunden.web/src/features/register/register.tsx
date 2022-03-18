@@ -1,8 +1,8 @@
 import { format } from "date-fns";
-import { Formik } from "formik";
+import { ErrorMessage, Formik } from "formik";
 import { observer } from "mobx-react-lite";
-import { Link, useHistory } from "react-router-dom";
-import { Button, Container, Form, Grid, Header, Segment } from "semantic-ui-react";
+import { Link } from "react-router-dom";
+import { Button, Container, Form, Grid, Header, Label, Segment } from "semantic-ui-react";
 import * as Yup from 'yup';
 import KundenDateInput from "../../app/common/form/KundenDateInput";
 import KundenSelectInput from "../../app/common/form/KundenSelectInput";
@@ -12,7 +12,6 @@ import { useStore } from "../../app/stores/store";
 
 const RegisterComponent = () => {
    const { authStore } = useStore();
-   const history = useHistory();
 
    const sexOptions = [
       { key: 'H', value: 1, text: 'Hombre' },
@@ -45,24 +44,14 @@ const RegisterComponent = () => {
          .number()
          .required('Sexo es un campo requerido')
    })
-   const initialValue: RegisterUser = {
+   const initialValue = {
       firstName: '',
       lastName: '',
       email: '',
       password: '',
       bornDate: null,
-      sex: 0
-   }
-   const submit = (registration: RegisterUser) => {
-      let newUser: RegisterUser = {
-         firstName: registration.firstName,
-         lastName: registration.lastName,
-         email: registration.email,
-         password: registration.password,
-         bornDate: new Date(format(registration.bornDate!, 'MM/dd/yyyy')),
-         sex: registration.sex
-      }
-      authStore.register(newUser);
+      sex: 0,
+      error: null
    }
 
    return <div className="container">
@@ -73,7 +62,19 @@ const RegisterComponent = () => {
                   enableReinitialize
                   initialValues={initialValue}
                   validationSchema={validations}
-                  onSubmit={(values) => submit(values)}>
+                  onSubmit={(values, { setErrors }) => {
+                     let newUser: RegisterUser = {
+                        firstName: values.firstName,
+                        lastName: values.lastName,
+                        email: values.email,
+                        password: values.password,
+                        bornDate: new Date(format(values.bornDate!, 'MM/dd/yyyy')),
+                        sex: values.sex
+                     };
+                     authStore
+                        .register(newUser)
+                        .catch(error => setErrors(error))
+                  }}>
                   {({ handleSubmit, errors }) => (
                      <Form className='ui form' onSubmit={handleSubmit}>
                         <Header size="large">Registro</Header>
@@ -84,6 +85,8 @@ const RegisterComponent = () => {
                         <KundenTextInput type='password' placeholder='Confirmar Contraseña' name='confirmPassword' />
                         <KundenDateInput name='bornDate' placeholderText='Fecha de nacimiento' dateFormat="dd/MM/yyyy" />
                         <KundenSelectInput placeholder="Sexo" options={sexOptions} name='sex' />
+                        <ErrorMessage
+                           name='error' render={() => <Label style={{ marginBotom: 10 }} basic color='red' content={errors.error} />} />
                         <Button floated='right' positive type='submit' content='Registrar' />
                         <Button as={Link} to='/' floated='left' negative type='button' content='Cancelar' />
                      </Form>
@@ -92,7 +95,7 @@ const RegisterComponent = () => {
             </Grid>
          </Segment>
       </Container>
-   </div>
+   </div >
 }
 
 export default observer(RegisterComponent);
