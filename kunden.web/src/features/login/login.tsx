@@ -26,7 +26,6 @@ const LoginForm = () => {
       <Container style={{ marginTop: '15em' }}>
          <Segment clearing >
             <Header as='h1' textAlign='center'>Kunden</Header>
-            <Header as='h2' textAlign='center'>Registrar o Iniciar Sesión</Header>
             <br />
             <Grid centered columns={4}>
                <Formik

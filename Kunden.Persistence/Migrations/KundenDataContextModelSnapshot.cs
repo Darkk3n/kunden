@@ -46,7 +46,33 @@ namespace Kunden.Persistence.Migrations
 
                     b.HasKey("IRN");
 
-                    b.ToTable("Customers");
+                    b.ToTable("Customers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            IRN = new Guid("b48f5492-f163-49e4-9101-83981bbf2f0d"),
+                            ActiveFlag = true,
+                            BornDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "William",
+                            LastName = "Shakespeare"
+                        },
+                        new
+                        {
+                            IRN = new Guid("79158f0f-6684-44e8-b45a-55169945dbb1"),
+                            ActiveFlag = true,
+                            BornDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Steve",
+                            LastName = "Jobs"
+                        },
+                        new
+                        {
+                            IRN = new Guid("231f78ed-5e97-46f7-920a-d588c7d253e9"),
+                            ActiveFlag = true,
+                            BornDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Porfirio",
+                            LastName = "Diaz"
+                        });
                 });
 
             modelBuilder.Entity("Kunden.Domain.Customers.CustomerAdress", b =>
@@ -80,7 +106,7 @@ namespace Kunden.Persistence.Migrations
 
                     b.HasIndex("CustomerIRN");
 
-                    b.ToTable("CustomerAdress");
+                    b.ToTable("CustomerAdress", (string)null);
                 });
 
             modelBuilder.Entity("Kunden.Domain.Users.User", b =>
@@ -112,7 +138,7 @@ namespace Kunden.Persistence.Migrations
 
                     b.HasKey("IRN");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("Kunden.Domain.Customers.CustomerAdress", b =>

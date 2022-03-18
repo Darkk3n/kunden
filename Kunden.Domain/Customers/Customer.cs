@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.Linq.Expressions;
 
 namespace Kunden.Domain.Customers
 {
@@ -21,6 +22,6 @@ namespace Kunden.Domain.Customers
 
 		public bool ActiveFlag { get; set; }
 
-		public IEnumerable<CustomerAdress> CustomerAdresses { get; set; } = Enumerable.Empty<CustomerAdress>();
+		public IEnumerable<CustomerAdress> CustomerAdresses { get; set; } = Enumerable.Empty<CustomerAdress>();		
 	}
 }

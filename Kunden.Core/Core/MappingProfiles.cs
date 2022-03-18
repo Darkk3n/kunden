@@ -1,4 +1,6 @@
 using AutoMapper;
+using Kunden.Domain.Customers;
+using Kunden.Domain.CustomerSearch;
 using Kunden.Domain.Users;
 
 namespace Kunden.Core.Core
@@ -9,6 +11,7 @@ namespace Kunden.Core.Core
       {
          CreateMap<User, User>().ReverseMap();
          CreateMap<User, UserDto>().ReverseMap();
+         CreateMap<Customer, CustomerSearchResult>().ReverseMap();         
       }
    }
 }

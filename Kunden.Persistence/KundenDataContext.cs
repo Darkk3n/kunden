@@ -19,6 +19,7 @@ namespace Kunden.Persistence
 		{
 			base.OnModelCreating(modelBuilder);
          modelBuilder.ApplyConfigurationsFromAssembly(typeof(KundenDataContext).Assembly);
+         modelBuilder.Seed();
       }
 	}
 }
