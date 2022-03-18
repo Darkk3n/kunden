@@ -1,5 +1,4 @@
 import axios, { AxiosError, AxiosResponse } from 'axios';
-import { toast } from 'react-toastify';
 import { LoginUser } from '../models/loginUser';
 import { RegisterUser } from '../models/registerUser';
 
@@ -13,9 +12,6 @@ axios.interceptors.response.use(res => {
    const { data, status, config } = error.response!;
    switch (status) {
       case 400:
-         if (typeof data === 'string') {
-            toast.error(data)
-         }
          if (config.method === 'get' && data.errors.hasOwnProperty('id')) {
             // Move to NotFound component
          }
@@ -30,7 +26,7 @@ axios.interceptors.response.use(res => {
          }
          break;
       case 401:
-         toast.error('Unauthorized');
+         // toast.error('Unauthorized');
          break;
       case 404:
          // Move to not found

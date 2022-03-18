@@ -3,6 +3,6 @@ export interface RegisterUser {
    lastName: string,
    email: string,
    password: string,
-   bornDate: Date
+   bornDate: Date | null
    sex: number
 }
