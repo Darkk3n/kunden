@@ -1,4 +1,5 @@
 import axios, { AxiosError, AxiosResponse } from 'axios';
+import { Customer } from '../models/customer';
 import { LoginUser } from '../models/loginUser';
 import { RegisterUser } from '../models/registerUser';
 
@@ -50,8 +51,13 @@ const Authentication = {
    login: (loginUser: LoginUser) => requests.post<void>('/auth/login', loginUser)
 }
 
+const Customers = {
+   getAll: () => requests.get<Customer[]>('/customers/getAll')
+}
+
 const agent = {
-   Authentication
+   Authentication,
+   Customers
 }
 
 export default agent;
