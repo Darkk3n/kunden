@@ -26,6 +26,7 @@
 	-moz-transition: 300ms;
 	-ms-transition: 300ms;
 	-o-transition: 300ms;
+	z-index: 9;
 }
 
 .nav-menu.active {

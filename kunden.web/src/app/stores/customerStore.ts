@@ -2,15 +2,20 @@ import { makeAutoObservable } from 'mobx';
 import agent from '../api/agent';
 import { Customer } from '../models/customer';
 
-export default class ClientStore {
+export default class CustomerStore {
    loading: boolean = false
    customerRegisty = new Map<string, Customer>();
+   customers: Customer[] = [];
 
    constructor() {
       makeAutoObservable(this);
    }
 
    setLoading = (state: boolean) => this.loading = state;
+
+   get customerList() {
+      return this.customers;
+   }
 
    getAllClients = async () => {
       this.setLoading(true);
@@ -25,6 +30,7 @@ export default class ClientStore {
 
    private setClient = (customer: Customer) => {
       customer.BornDate = new Date(customer.BornDate!);
-      this.customerRegisty.set(customer.IRN, customer);
+      this.customers.push(customer);
+      // this.customerRegisty.set(customer.IRN, customer);
    }
 }
