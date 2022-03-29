@@ -28,7 +28,7 @@ const Menu = () => {
       // },
       {
          title: 'Clientes',
-         path: '/clients',
+         path: '/customers',
          icon: <FiIcons.FiUsers />,
          cName: 'nav-text'
       },

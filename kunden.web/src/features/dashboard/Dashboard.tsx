@@ -1,24 +1,23 @@
-import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
-import Clients from "../clients/Clients";
-import Company from "../company/Company";
-import ConfigComponent from "../configuration/ConfigComponent";
-import Finder from "../finder/Finder";
-import Menu from "../Menu/Menu";
+import { observer } from "mobx-react-lite";
+import { useEffect } from "react";
+import { Header } from "semantic-ui-react";
+import { useStore } from "../../app/stores/store";
 
 const DashboardComponent = () => {
+   const { customerStore } = useStore();
+   const { getAllClients, customers } = customerStore;
+
+   useEffect(() => {
+      if (customers.length <= 1) {
+         getAllClients();
+      }
+
+   }, [customers.length, getAllClients])
    return (
       <>
-         <Router>
-            <Menu />
-            <Switch>
-               <Route path='/company' component={Company} />
-               <Route path='/clients' component={Clients} />
-               <Route path='/search' component={Finder} />
-               <Route path='/config' component={ConfigComponent} />
-            </Switch>
-         </Router>
+         <Header textAlign='center' as='h1'>Select an Option from the menu</Header>
       </>
    )
 }
 
-export default DashboardComponent;
+export default observer(DashboardComponent);

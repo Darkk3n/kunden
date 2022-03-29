@@ -1,11 +1,13 @@
-import { makeAutoObservable, runInAction } from "mobx";
+import { makeAutoObservable } from "mobx";
 import { history } from "../..";
 import agent from "../api/agent";
 import { RegisterUser } from "../models/registerUser";
 import { LoginUser } from './../models/loginUser';
-
+import { User } from './../models/user';
+import { store } from './store';
 
 export default class AuthStore {
+   user: User | null = null
    loading = false;
    loadingInitial = false;
 
@@ -13,14 +15,19 @@ export default class AuthStore {
       makeAutoObservable(this);
    }
 
+   get isLoggedIn() {
+      return !!this.user;
+   }
+
+
+
    login = async (user: LoginUser) => {
       this.setLoading(true);
       try {
          await agent.Authentication.login(user);
          this.setLoading(false);
-         runInAction(() => {
-            history.push('/dashboard')
-         });
+         history.push('/dashboard')
+         store.modalStore.closeModal();
       } catch (error) {
          this.setLoading(false);
          throw error;
@@ -32,9 +39,8 @@ export default class AuthStore {
       try {
          await agent.Authentication.create(registerUser);
          this.setLoading(false);
-         runInAction(() => {
-            history.push('/');
-         });
+         history.push('/dashboard');
+         store.modalStore.closeModal();
       } catch (error) {
          throw error;
       }

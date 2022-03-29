@@ -20,16 +20,17 @@
 	justify-content: center;
 	position: fixed;
 	top: 0;
-	left: 100%;
+	left: 0;
 	transition: 300ms;
 	-webkit-transition: 300ms;
 	-moz-transition: 300ms;
 	-ms-transition: 300ms;
 	-o-transition: 300ms;
+	z-index: 9;
 }
 
 .nav-menu.active {
-	left: 0;
+	left: 100%;
 	transition: 350ms;
 	-webkit-transition: 350ms;
 	-moz-transition: 350ms;

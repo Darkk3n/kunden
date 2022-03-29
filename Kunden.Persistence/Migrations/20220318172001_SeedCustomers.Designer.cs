@@ -10,155 +10,155 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace Kunden.Persistence.Migrations
 {
-    [DbContext(typeof(KundenDataContext))]
-    [Migration("20220318172001_SeedCustomers")]
-    partial class SeedCustomers
-    {
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
-        {
+   [DbContext(typeof(KundenDataContext))]
+   [Migration("20220318172001_SeedCustomers")]
+   partial class SeedCustomers
+   {
+      protected override void BuildTargetModel(ModelBuilder modelBuilder)
+      {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "6.0.2");
+         modelBuilder.HasAnnotation("ProductVersion", "6.0.2");
 
-            modelBuilder.Entity("Kunden.Domain.Customers.Customer", b =>
-                {
-                    b.Property<Guid>("IRN")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+         modelBuilder.Entity("Kunden.Domain.Customers.Customer", b =>
+             {
+                b.Property<Guid>("IRN")
+                       .ValueGeneratedOnAdd()
+                       .HasColumnType("TEXT");
 
-                    b.Property<bool>("ActiveFlag")
-                        .HasColumnType("INTEGER");
+                b.Property<bool>("ActiveFlag")
+                       .HasColumnType("INTEGER");
 
-                    b.Property<DateTime>("BornDate")
-                        .HasColumnType("TEXT");
+                b.Property<DateTime>("BornDate")
+                       .HasColumnType("TEXT");
 
-                    b.Property<string>("CURP")
-                        .HasColumnType("TEXT");
+                b.Property<string>("CURP")
+                       .HasColumnType("TEXT");
 
-                    b.Property<string>("FirstName")
-                        .HasColumnType("TEXT");
+                b.Property<string>("FirstName")
+                       .HasColumnType("TEXT");
 
-                    b.Property<string>("INE")
-                        .HasColumnType("TEXT");
+                b.Property<string>("INE")
+                       .HasColumnType("TEXT");
 
-                    b.Property<string>("LastName")
-                        .HasColumnType("TEXT");
+                b.Property<string>("LastName")
+                       .HasColumnType("TEXT");
 
-                    b.Property<string>("RFC")
-                        .HasColumnType("TEXT");
+                b.Property<string>("RFC")
+                       .HasColumnType("TEXT");
 
-                    b.HasKey("IRN");
+                b.HasKey("IRN");
 
-                    b.ToTable("Customers");
+                b.ToTable("Customers");
 
-                    b.HasData(
-                        new
-                        {
-                            IRN = new Guid("b48f5492-f163-49e4-9101-83981bbf2f0d"),
-                            ActiveFlag = true,
-                            BornDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FirstName = "William",
-                            LastName = "Shakespeare"
-                        },
-                        new
-                        {
-                            IRN = new Guid("79158f0f-6684-44e8-b45a-55169945dbb1"),
-                            ActiveFlag = true,
-                            BornDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FirstName = "Steve",
-                            LastName = "Jobs"
-                        },
-                        new
-                        {
-                            IRN = new Guid("231f78ed-5e97-46f7-920a-d588c7d253e9"),
-                            ActiveFlag = true,
-                            BornDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FirstName = "Porfirio",
-                            LastName = "Diaz"
-                        });
-                });
+                b.HasData(
+                       new
+                     {
+                        IRN = new Guid("b48f5492-f163-49e4-9101-83981bbf2f0d"),
+                        ActiveFlag = true,
+                        BornDate = new DateTime(2022, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                        FirstName = "William",
+                        LastName = "Shakespeare"
+                     },
+                       new
+                     {
+                        IRN = new Guid("79158f0f-6684-44e8-b45a-55169945dbb1"),
+                        ActiveFlag = true,
+                        BornDate = new DateTime(2022, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                        FirstName = "Steve",
+                        LastName = "Jobs"
+                     },
+                       new
+                     {
+                        IRN = new Guid("231f78ed-5e97-46f7-920a-d588c7d253e9"),
+                        ActiveFlag = true,
+                        BornDate = new DateTime(2022, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                        FirstName = "Porfirio",
+                        LastName = "Diaz"
+                     });
+             });
 
-            modelBuilder.Entity("Kunden.Domain.Customers.CustomerAdress", b =>
-                {
-                    b.Property<Guid>("IRN")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+         modelBuilder.Entity("Kunden.Domain.Customers.CustomerAdress", b =>
+             {
+                b.Property<Guid>("IRN")
+                       .ValueGeneratedOnAdd()
+                       .HasColumnType("TEXT");
 
-                    b.Property<string>("Address1")
-                        .HasColumnType("TEXT");
+                b.Property<string>("Address1")
+                       .HasColumnType("TEXT");
 
-                    b.Property<string>("Address2")
-                        .HasColumnType("TEXT");
+                b.Property<string>("Address2")
+                       .HasColumnType("TEXT");
 
-                    b.Property<string>("Address3")
-                        .HasColumnType("TEXT");
+                b.Property<string>("Address3")
+                       .HasColumnType("TEXT");
 
-                    b.Property<string>("City")
-                        .HasColumnType("TEXT");
+                b.Property<string>("City")
+                       .HasColumnType("TEXT");
 
-                    b.Property<Guid>("CustomerIRN")
-                        .HasColumnType("TEXT");
+                b.Property<Guid>("CustomerIRN")
+                       .HasColumnType("TEXT");
 
-                    b.Property<string>("PostalCode")
-                        .HasColumnType("TEXT");
+                b.Property<string>("PostalCode")
+                       .HasColumnType("TEXT");
 
-                    b.Property<string>("State")
-                        .HasColumnType("TEXT");
+                b.Property<string>("State")
+                       .HasColumnType("TEXT");
 
-                    b.HasKey("IRN");
+                b.HasKey("IRN");
 
-                    b.HasIndex("CustomerIRN");
+                b.HasIndex("CustomerIRN");
 
-                    b.ToTable("CustomerAdress");
-                });
+                b.ToTable("CustomerAdress");
+             });
 
-            modelBuilder.Entity("Kunden.Domain.Users.User", b =>
-                {
-                    b.Property<Guid>("IRN")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+         modelBuilder.Entity("Kunden.Domain.Users.User", b =>
+             {
+                b.Property<Guid>("IRN")
+                       .ValueGeneratedOnAdd()
+                       .HasColumnType("TEXT");
 
-                    b.Property<DateTime>("BornDate")
-                        .HasColumnType("TEXT");
+                b.Property<DateTime>("BornDate")
+                       .HasColumnType("TEXT");
 
-                    b.Property<string>("Email")
-                        .HasColumnType("TEXT");
+                b.Property<string>("Email")
+                       .HasColumnType("TEXT");
 
-                    b.Property<string>("FirstName")
-                        .HasColumnType("TEXT");
+                b.Property<string>("FirstName")
+                       .HasColumnType("TEXT");
 
-                    b.Property<string>("LastName")
-                        .HasColumnType("TEXT");
+                b.Property<string>("LastName")
+                       .HasColumnType("TEXT");
 
-                    b.Property<byte[]>("PasswordHash")
-                        .HasColumnType("BLOB");
+                b.Property<byte[]>("PasswordHash")
+                       .HasColumnType("BLOB");
 
-                    b.Property<byte[]>("PasswordSalt")
-                        .HasColumnType("BLOB");
+                b.Property<byte[]>("PasswordSalt")
+                       .HasColumnType("BLOB");
 
-                    b.Property<int>("Sex")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("Sex")
+                       .HasColumnType("INTEGER");
 
-                    b.HasKey("IRN");
+                b.HasKey("IRN");
 
-                    b.ToTable("Users");
-                });
+                b.ToTable("Users");
+             });
 
-            modelBuilder.Entity("Kunden.Domain.Customers.CustomerAdress", b =>
-                {
-                    b.HasOne("Kunden.Domain.Customers.Customer", "Customer")
-                        .WithMany("CustomerAdresses")
-                        .HasForeignKey("CustomerIRN")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+         modelBuilder.Entity("Kunden.Domain.Customers.CustomerAdress", b =>
+             {
+                b.HasOne("Kunden.Domain.Customers.Customer", "Customer")
+                       .WithMany("CustomerAdresses")
+                       .HasForeignKey("CustomerIRN")
+                       .OnDelete(DeleteBehavior.Cascade)
+                       .IsRequired();
 
-                    b.Navigation("Customer");
-                });
+                b.Navigation("Customer");
+             });
 
-            modelBuilder.Entity("Kunden.Domain.Customers.Customer", b =>
-                {
-                    b.Navigation("CustomerAdresses");
-                });
+         modelBuilder.Entity("Kunden.Domain.Customers.Customer", b =>
+             {
+                b.Navigation("CustomerAdresses");
+             });
 #pragma warning restore 612, 618
-        }
-    }
+      }
+   }
 }
