@@ -1,13 +1,13 @@
 import CustomerAdress from "./customerAdress";
 
 export interface Customer {
-   IRN: string,
-   INE: string,
-   CURP: string,
-   RFC: string,
-   FirstName: string,
-   LastName: string,
-   BornDate: Date | null,
-   ActiveFlag: boolean,
-   CustomerAdresses: CustomerAdress[]
+   irn: string,
+   ine: string,
+   curp: string,
+   rfc: string,
+   firstName: string,
+   lastName: string,
+   bornDate: Date | null,
+   activeflag: boolean,
+   customeraddresses: CustomerAdress[]
 }

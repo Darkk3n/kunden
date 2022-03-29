@@ -29,7 +29,7 @@ export default class CustomerStore {
    }
 
    private setClient = (customer: Customer) => {
-      customer.BornDate = new Date(customer.BornDate!);
+      customer.bornDate = new Date(customer.bornDate!);
       this.customers.push(customer);
       // this.customerRegisty.set(customer.IRN, customer);
    }

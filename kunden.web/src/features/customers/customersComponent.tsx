@@ -8,9 +8,10 @@ const Customers = () => {
    const { customerStore } = useStore();
    const { customerList } = customerStore;
    return (
-      <Header color="red">
-         {customerList.map(c => (<CustomerDetails key={c.IRN} c={c} />))}
-      </Header>
+      <>
+         <Header as='h1' textAlign='center'>Clientes</Header>
+         {customerList.map(c => (<CustomerDetails key={c.irn} c={c} />))}
+      </>
    )
 }
 

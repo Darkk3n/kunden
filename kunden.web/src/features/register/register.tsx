@@ -1,8 +1,7 @@
 import { format } from "date-fns";
 import { ErrorMessage, Formik } from "formik";
 import { observer } from "mobx-react-lite";
-import { Link } from "react-router-dom";
-import { Button, Container, Form, Grid, Header, Label, Segment } from "semantic-ui-react";
+import { Button, Form, Header, Label } from "semantic-ui-react";
 import * as Yup from 'yup';
 import KundenDateInput from "../../app/common/form/KundenDateInput";
 import KundenSelectInput from "../../app/common/form/KundenSelectInput";
@@ -54,48 +53,41 @@ const RegisterComponent = () => {
       error: null
    }
 
-   return <div className="container">
-      <Container style={{ marginTop: '7em' }} >
-         <Segment clearing>
-            <Grid centered columns={2}>
-               <Formik
-                  enableReinitialize
-                  initialValues={initialValue}
-                  validationSchema={validations}
-                  onSubmit={(values, { setErrors }) => {
-                     let newUser: RegisterUser = {
-                        firstName: values.firstName,
-                        lastName: values.lastName,
-                        email: values.email,
-                        password: values.password,
-                        bornDate: new Date(format(values.bornDate!, 'MM/dd/yyyy')),
-                        sex: values.sex
-                     };
-                     authStore
-                        .register(newUser)
-                        .catch(error => setErrors(error))
-                  }}>
-                  {({ handleSubmit, errors }) => (
-                     <Form className='ui form' onSubmit={handleSubmit}>
-                        <Header size="large">Registro</Header>
-                        <KundenTextInput placeholder='Nombre(s)' name='firstName' />
-                        <KundenTextInput placeholder='Apellidos' name='lastName' />
-                        <KundenTextInput placeholder='Email' name='email' />
-                        <KundenTextInput type='password' placeholder='Contraseña' name='password' />
-                        <KundenTextInput type='password' placeholder='Confirmar Contraseña' name='confirmPassword' />
-                        <KundenDateInput name='bornDate' placeholderText='Fecha de nacimiento' dateFormat="dd/MM/yyyy" />
-                        <KundenSelectInput placeholder="Sexo" options={sexOptions} name='sex' />
-                        <ErrorMessage
-                           name='error' render={() => <Label style={{ marginBotom: 10 }} basic color='red' content={errors.error} />} />
-                        <Button floated='right' positive type='submit' content='Registrar' />
-                        <Button as={Link} to='/' floated='left' negative type='button' content='Cancelar' />
-                     </Form>
-                  )}
-               </Formik>
-            </Grid>
-         </Segment>
-      </Container>
-   </div >
+   return (
+      <Formik
+         enableReinitialize
+         initialValues={initialValue}
+         validationSchema={validations}
+         onSubmit={(values, { setErrors }) => {
+            let newUser: RegisterUser = {
+               firstName: values.firstName,
+               lastName: values.lastName,
+               email: values.email,
+               password: values.password,
+               bornDate: new Date(format(values.bornDate!, 'MM/dd/yyyy')),
+               sex: values.sex
+            };
+            authStore
+               .register(newUser)
+               .catch(error => setErrors(error))
+         }}>
+         {({ handleSubmit, errors }) => (
+            <Form className='ui form' onSubmit={handleSubmit}>
+               <Header size="large" textAlign='center'>Kunden - Registro</Header>
+               <KundenTextInput placeholder='Nombre(s)' name='firstName' />
+               <KundenTextInput placeholder='Apellidos' name='lastName' />
+               <KundenTextInput placeholder='Email' name='email' />
+               <KundenTextInput type='password' placeholder='Contraseña' name='password' />
+               <KundenTextInput type='password' placeholder='Confirmar Contraseña' name='confirmPassword' />
+               <KundenDateInput name='bornDate' placeholderText='Fecha de nacimiento' dateFormat="dd/MM/yyyy" />
+               <KundenSelectInput placeholder="Sexo" options={sexOptions} name='sex' />
+               <ErrorMessage
+                  name='error' render={() => <Label style={{ marginBotom: 10 }} basic color='red' content={errors.error} />} />
+               <Button floated='right' positive type='submit' content='Registrar' fluid />
+            </Form>
+         )}
+      </Formik>
+   )
 }
 
 export default observer(RegisterComponent);
