@@ -19,14 +19,15 @@ export default class AuthStore {
       return !!this.user;
    }
 
-
-
    login = async (user: LoginUser) => {
       this.setLoading(true);
       try {
          const token = await agent.Authentication.login(user);
          store.commonStore.setToken(token);
          // runInAction(() => this.user = user)
+         // API only returns the token
+         //If we intend to create a button like a profile 
+         //API needs to return something additional
          this.setLoading(false);
          history.push('/dashboard')
          store.modalStore.closeModal();
@@ -34,6 +35,13 @@ export default class AuthStore {
          this.setLoading(false);
          throw error;
       }
+   }
+
+   logout = async () => {
+      store.commonStore.setToken(null);
+      window.localStorage.removeItem('jwt');
+      this.user = null;
+      history.push('/');
    }
 
    register = async (registerUser: RegisterUser) => {
