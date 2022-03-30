@@ -2,10 +2,17 @@ import axios, { AxiosError, AxiosResponse } from 'axios';
 import { Customer } from '../models/customer';
 import { LoginUser } from '../models/loginUser';
 import { RegisterUser } from '../models/registerUser';
+import { store } from '../stores/store';
 
 axios.defaults.baseURL = 'http://localhost:5199/api';
 
 const responseBody = <T>(response: AxiosResponse<T>) => response.data;
+
+axios.interceptors.request.use(config => {
+   const token = store.commonStore.token;
+   if (token) config.headers!.Authorization = `Bearer ${token}`;
+   return config;
+});
 
 axios.interceptors.response.use(res => {
    return res;
@@ -48,7 +55,7 @@ const requests = {
 
 const Authentication = {
    create: (user: RegisterUser) => requests.post<void>('/auth/register', user),
-   login: (loginUser: LoginUser) => requests.post<void>('/auth/login', loginUser)
+   login: (loginUser: LoginUser) => requests.post<string>('/auth/login', loginUser)
 }
 
 const Customers = {
