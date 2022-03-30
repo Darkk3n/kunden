@@ -14,7 +14,7 @@
 
 .nav-menu {
 	background-color: #060b26;
-	width: 250px;
+	width: 200px;
 	height: 100vh;
 	display: flex;
 	justify-content: center;
@@ -67,6 +67,19 @@
 	background-color: #1a83ff;
 }
 
+.nav-text .ui.inverted.button {
+	border-radius: 15px;
+	-webkit-border-radius: 15px;
+	-moz-border-radius: 15px;
+	-ms-border-radius: 15px;
+	-o-border-radius: 15px;
+}
+
+.nav-text .ui.inverted.button:hover {
+	background-color: #1a83ff;
+	color: white;
+}
+
 .nav-menu-items {
 	width: 100%;
 }
@@ -81,5 +94,11 @@
 }
 
 span {
-	margin-left: 16px;
+	margin-left: 10px;
 }
+
+/* .client-segment .ui.segments {
+	width: 800;
+	padding-bottom: 5;
+	left: 550;
+} */
