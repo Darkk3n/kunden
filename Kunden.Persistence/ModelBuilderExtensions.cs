@@ -14,6 +14,7 @@ namespace Kunden.Persistence
                 FirstName = "William",
                 LastName = "Shakespeare",
                 ActiveFlag = true,
+                INE = "02845820940",
                 CURP = "GORF90",
                 RFC = "GORF90",
                 BornDate = new DateTime(2022, 1, 1)
@@ -24,8 +25,9 @@ namespace Kunden.Persistence
                 FirstName = "Steve",
                 LastName = "Jobs",
                 ActiveFlag = true,
-                CURP = "GORF90",
-                RFC = "GORF90",
+                INE = "0456859203",
+                CURP = "AURG88",
+                RFC = "AURG88",
                 BornDate = new DateTime(2022, 2, 1)
              },
              new Customer
@@ -34,9 +36,54 @@ namespace Kunden.Persistence
                 FirstName = "Porfirio",
                 LastName = "Diaz",
                 ActiveFlag = true,
-                CURP = "GORF90",
-                RFC = "GORF90",
+                INE = "019848939",
+                CURP = "GAHY90",
+                RFC = "GAHY90",
                 BornDate = new DateTime(2022, 3, 1)
+             },
+             new Customer
+             {
+                IRN = Guid.NewGuid(),
+                FirstName = "Bill",
+                LastName = "Gates",
+                ActiveFlag = true,
+                INE = "05739583",
+                CURP = "AURG88",
+                RFC = "AURG88",
+                BornDate = new DateTime(2022, 4, 1)
+             },
+             new Customer
+             {
+                IRN = Guid.NewGuid(),
+                FirstName = "Bill",
+                LastName = "Johnson",
+                ActiveFlag = true,
+                INE = "07736748",
+                CURP = "MORM90",
+                RFC = "MORM90",
+                BornDate = new DateTime(2022, 4, 1)
+             },
+             new Customer
+             {
+                IRN = Guid.NewGuid(),
+                FirstName = "Jonh",
+                LastName = "Doe",
+                ActiveFlag = true,
+                INE = "0284939",
+                CURP = "IAZO19",
+                RFC = "IAZO19",
+                BornDate = new DateTime(2022, 5, 1)
+             },
+             new Customer
+             {
+                IRN = Guid.NewGuid(),
+                FirstName = "Jane",
+                LastName = "Doe",
+                ActiveFlag = true,
+                INE = "017486728",
+                CURP = "IRPQ93",
+                RFC = "IRPQ93",
+                BornDate = new DateTime(2022, 5, 1)
              }
          );
       }
