@@ -46,32 +46,85 @@ namespace Kunden.Persistence.Migrations
 
                     b.HasKey("IRN");
 
-                    b.ToTable("Customers", (string)null);
+                    b.ToTable("Customers");
 
                     b.HasData(
                         new
                         {
-                            IRN = new Guid("b48f5492-f163-49e4-9101-83981bbf2f0d"),
+                            IRN = new Guid("b4cf77cb-489b-4a4d-a768-cbc7e4d62873"),
                             ActiveFlag = true,
-                            BornDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            BornDate = new DateTime(2022, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CURP = "GORF90",
                             FirstName = "William",
-                            LastName = "Shakespeare"
+                            INE = "02845820940",
+                            LastName = "Shakespeare",
+                            RFC = "GORF90"
                         },
                         new
                         {
-                            IRN = new Guid("79158f0f-6684-44e8-b45a-55169945dbb1"),
+                            IRN = new Guid("673ce7f2-1d3f-413f-9a16-99d3e4bef052"),
                             ActiveFlag = true,
-                            BornDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            BornDate = new DateTime(2022, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CURP = "AURG88",
                             FirstName = "Steve",
-                            LastName = "Jobs"
+                            INE = "0456859203",
+                            LastName = "Jobs",
+                            RFC = "AURG88"
                         },
                         new
                         {
-                            IRN = new Guid("231f78ed-5e97-46f7-920a-d588c7d253e9"),
+                            IRN = new Guid("93756970-d573-4c39-9452-d5205fcf6cfa"),
                             ActiveFlag = true,
-                            BornDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            BornDate = new DateTime(2022, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CURP = "GAHY90",
                             FirstName = "Porfirio",
-                            LastName = "Diaz"
+                            INE = "019848939",
+                            LastName = "Diaz",
+                            RFC = "GAHY90"
+                        },
+                        new
+                        {
+                            IRN = new Guid("325bf4a8-8ffb-4017-ad49-2a697f5e8e87"),
+                            ActiveFlag = true,
+                            BornDate = new DateTime(2022, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CURP = "AURG88",
+                            FirstName = "Bill",
+                            INE = "05739583",
+                            LastName = "Gates",
+                            RFC = "AURG88"
+                        },
+                        new
+                        {
+                            IRN = new Guid("9324963b-86f7-402d-9e51-a7cc6bf0efc3"),
+                            ActiveFlag = true,
+                            BornDate = new DateTime(2022, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CURP = "MORM90",
+                            FirstName = "Bill",
+                            INE = "07736748",
+                            LastName = "Johnson",
+                            RFC = "MORM90"
+                        },
+                        new
+                        {
+                            IRN = new Guid("fa355c07-b2a6-407b-b289-f60fecbc84fe"),
+                            ActiveFlag = true,
+                            BornDate = new DateTime(2022, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CURP = "IAZO19",
+                            FirstName = "Jonh",
+                            INE = "0284939",
+                            LastName = "Doe",
+                            RFC = "IAZO19"
+                        },
+                        new
+                        {
+                            IRN = new Guid("cb3bfb3d-bdff-4203-977d-4dde3bd55571"),
+                            ActiveFlag = true,
+                            BornDate = new DateTime(2022, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CURP = "IRPQ93",
+                            FirstName = "Jane",
+                            INE = "017486728",
+                            LastName = "Doe",
+                            RFC = "IRPQ93"
                         });
                 });
 
@@ -106,7 +159,7 @@ namespace Kunden.Persistence.Migrations
 
                     b.HasIndex("CustomerIRN");
 
-                    b.ToTable("CustomerAdress", (string)null);
+                    b.ToTable("CustomerAdress");
                 });
 
             modelBuilder.Entity("Kunden.Domain.Users.User", b =>
@@ -138,7 +191,7 @@ namespace Kunden.Persistence.Migrations
 
                     b.HasKey("IRN");
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("Kunden.Domain.Customers.CustomerAdress", b =>
