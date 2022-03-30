@@ -24,7 +24,9 @@ export default class AuthStore {
    login = async (user: LoginUser) => {
       this.setLoading(true);
       try {
-         await agent.Authentication.login(user);
+         const token = await agent.Authentication.login(user);
+         store.commonStore.setToken(token);
+         // runInAction(() => this.user = user)
          this.setLoading(false);
          history.push('/dashboard')
          store.modalStore.closeModal();
