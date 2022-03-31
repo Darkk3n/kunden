@@ -6,12 +6,9 @@ interface Props {
 }
 
 const CustomerDetails = ({ c }: Props) => {
-
    return (
-      <Segment.Group style={{
-         width: 800, paddingBottom: 5, left: 550
-      }}>
-         <Segment>
+      <Segment.Group className='group'>
+         <Segment className='card'>
             <Item.Group>
                <Item>
                   <Item.Image size="tiny" circular src='/assets/user.png' />
