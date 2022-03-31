@@ -51,7 +51,7 @@ namespace Kunden.Persistence.Migrations
                     b.HasData(
                         new
                         {
-                            IRN = new Guid("b4cf77cb-489b-4a4d-a768-cbc7e4d62873"),
+                            IRN = new Guid("cc062bfe-de59-4aba-9f81-451876196e07"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "GORF90",
@@ -62,7 +62,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("673ce7f2-1d3f-413f-9a16-99d3e4bef052"),
+                            IRN = new Guid("d1887d84-a092-43bf-82f7-611ae6bc7e61"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "AURG88",
@@ -73,7 +73,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("93756970-d573-4c39-9452-d5205fcf6cfa"),
+                            IRN = new Guid("f2416277-6e68-495f-a9d2-976ba89085e4"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "GAHY90",
@@ -84,7 +84,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("325bf4a8-8ffb-4017-ad49-2a697f5e8e87"),
+                            IRN = new Guid("ed866b50-de1c-4ade-90f7-49eaddb4dd9f"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "AURG88",
@@ -95,7 +95,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("9324963b-86f7-402d-9e51-a7cc6bf0efc3"),
+                            IRN = new Guid("c8b69e4f-bd20-417a-b9ad-0d2d1af5e196"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "MORM90",
@@ -106,18 +106,18 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("fa355c07-b2a6-407b-b289-f60fecbc84fe"),
+                            IRN = new Guid("d8c99696-fac9-452b-ab08-540c138c45b3"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "IAZO19",
-                            FirstName = "Jonh",
+                            FirstName = "John",
                             INE = "0284939",
                             LastName = "Doe",
                             RFC = "IAZO19"
                         },
                         new
                         {
-                            IRN = new Guid("cb3bfb3d-bdff-4203-977d-4dde3bd55571"),
+                            IRN = new Guid("42d0e6ce-925a-4bf9-a2a3-0f6ace3d9a52"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "IRPQ93",

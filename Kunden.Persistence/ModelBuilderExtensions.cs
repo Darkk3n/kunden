@@ -66,7 +66,7 @@ namespace Kunden.Persistence
              new Customer
              {
                 IRN = Guid.NewGuid(),
-                FirstName = "Jonh",
+                FirstName = "John",
                 LastName = "Doe",
                 ActiveFlag = true,
                 INE = "0284939",
