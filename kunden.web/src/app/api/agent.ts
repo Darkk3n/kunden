@@ -59,7 +59,8 @@ const Authentication = {
 }
 
 const Customers = {
-   getAll: () => requests.get<Customer[]>('/customers/getAll')
+   getAll: () => requests.get<Customer[]>('/customers/getAll'),
+   search: (searchKeys: URLSearchParams) => axios.get<Customer[]>('/customersearch/search', { params: searchKeys }).then(responseBody)
 }
 
 const agent = {
