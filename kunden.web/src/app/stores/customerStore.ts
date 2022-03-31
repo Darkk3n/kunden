@@ -6,6 +6,7 @@ export default class CustomerStore {
    loading: boolean = false
    customerRegisty = new Map<string, Customer>();
    customers: Customer[] = [];
+   searchedCustomers: Customer[] = [];
 
    constructor() {
       makeAutoObservable(this);
@@ -21,16 +22,38 @@ export default class CustomerStore {
       this.setLoading(true);
       try {
          const customers = await agent.Customers.getAll();
-         customers.forEach(c => this.setClient(c));
+         customers.forEach(c => this.setCustomer(c));
          this.setLoading(false);
       } catch (error) {
          throw error;
       }
    }
+   searchParams(keywords: string[]) {
+      const params = new URLSearchParams();
+      keywords.forEach(p => params.append('searchKeys', p.toLowerCase()));
+      return params;
+   }
 
-   private setClient = (customer: Customer) => {
+   search = async (keywords: string[]) => {
+      this.setLoading(true);
+      this.searchedCustomers.length = 0;
+      try {
+         const foundCustomers = await agent.Customers.search(this.searchParams(keywords));
+         foundCustomers.forEach(c => this.setCustomer(c, true));
+         this.setLoading(false);
+
+      } catch (error) {
+         this.setLoading(false);
+         throw error;
+      }
+   }
+
+   private setCustomer = (customer: Customer, isSearch: boolean = false) => {
       customer.bornDate = new Date(customer.bornDate!);
-      this.customers.push(customer);
+      if (isSearch)
+         this.searchedCustomers.push(customer);
+      else
+         this.customers.push(customer);
       // this.customerRegisty.set(customer.IRN, customer);
    }
 }
