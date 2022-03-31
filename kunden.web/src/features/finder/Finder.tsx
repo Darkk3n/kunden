@@ -24,11 +24,11 @@ const Finder = () => {
          <Header as='h1'>Buscador de clientes</Header>
          <input type='text' id='search' placeholder='Buscar...' onChange={e => handleChange(e)}></input>
          <br />
-         <button type='submit' onClick={handleClick}>Enviar</button>
+         <button type='submit' onClick={handleClick} className='myButton'>Enviar</button>
          {
             customers.map(c => (<CustomerDetails key={c.irn} c={c} />))
          }
-      </div >
+      </div>
    )
 }
 
