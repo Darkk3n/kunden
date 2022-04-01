@@ -29,10 +29,10 @@ const Finder = () => {
             <input type='text' placeholder='Buscar...' onChange={e => handleChange(e)}></input>
             <button type='submit' onClick={handleClick} className='search-button'><FcIcons.FcSearch size={20} /></button>
          </div>
-         {/* {
+         {
             titleVisible ?
                <Header textAlign="center" as='h1' content='Resultados de busqueda' /> : null
-         } */}
+         }
          <div className='search-container'>
             {
                customers.map(c => (<CustomerDetails key={c.irn} c={c} isSearch={true} />))
