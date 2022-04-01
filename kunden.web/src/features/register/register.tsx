@@ -74,12 +74,19 @@ const RegisterComponent = () => {
          {({ handleSubmit, errors }) => (
             <Form className='ui form' onSubmit={handleSubmit}>
                <Header size="large" textAlign='center'>Kunden - Registro</Header>
+               <label>Nombre(s)</label>
                <KundenTextInput placeholder='Nombre(s)' name='firstName' />
+               <label>Apellidos</label>
                <KundenTextInput placeholder='Apellidos' name='lastName' />
+               <label>Email</label>
                <KundenTextInput placeholder='Email' name='email' />
+               <label>Contraseña</label>
                <KundenTextInput type='password' placeholder='Contraseña' name='password' />
+               <label>Confirmar Contraseña</label>
                <KundenTextInput type='password' placeholder='Confirmar Contraseña' name='confirmPassword' />
+               <label>Fecha de Nacimiento</label>
                <KundenDateInput name='bornDate' placeholderText='Fecha de nacimiento' dateFormat="dd/MM/yyyy" />
+               <label>Sexo</label>
                <KundenSelectInput placeholder="Sexo" options={sexOptions} name='sex' />
                <ErrorMessage
                   name='error' render={() => <Label style={{ marginBotom: 10 }} basic color='red' content={errors.error} />} />

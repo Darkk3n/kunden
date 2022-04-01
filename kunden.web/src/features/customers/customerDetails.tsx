@@ -1,11 +1,14 @@
+import * as AiIcons from 'react-icons/ai';
+import * as MdIcons from 'react-icons/md';
 import { Button, Item, Segment } from "semantic-ui-react";
 import { Customer } from "../../app/models/customer";
 
 interface Props {
-   c: Customer
+   c: Customer,
+   isSearch: boolean
 }
 
-const CustomerDetails = ({ c }: Props) => {
+const CustomerDetails = ({ c, isSearch }: Props) => {
    return (
       <Segment.Group className='group'>
          <Segment className='card'>
@@ -26,10 +29,21 @@ const CustomerDetails = ({ c }: Props) => {
                   CURP: {c.curp}
                </Item.Content>
                <Item>
-                  <Item.Content>
-                     <Button color='teal' floated='left' content='Editar' />
-                     <Button color='red' floated='left' content='Eliminar' />
-                  </Item.Content>
+                  {isSearch ? (
+                     <>
+                        <Item.Content>
+                           <Button size='mini' color='blue' floated='left' content={<AiIcons.AiFillInfoCircle size={20} title='Más información...' />} />
+                        </Item.Content>
+                     </>
+                  ) : (
+                     <>
+                        <Item.Content>
+                           <Button size='mini' color='teal' floated='left' content={<AiIcons.AiFillEdit size={20} title='Editar' />} />
+                           <Button size='mini' color='red' floated='left' content={<MdIcons.MdDelete size={20} title='Eliminar' />} />
+                        </Item.Content>
+                     </>
+                  )
+                  }
                </Item>
             </Item.Group>
          </Segment>
