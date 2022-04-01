@@ -31,7 +31,7 @@ const Finder = () => {
          </div>
          {
             titleVisible ?
-               <Header textAlign="center" as='h1' content='Resultados de busqueda' /> : null
+               <Header textAlign="center" as='h3' content={`Resultados de busqueda: ${customers.length}`} /> : null
          }
          <div className='search-container'>
             {
