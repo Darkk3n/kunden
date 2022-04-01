@@ -38,7 +38,7 @@ const LoginForm = () => {
                <KundenTextInput name='password' placeholder="Contraseña" type='password' />
                <ErrorMessage
                   name='error' render={() => <Label style={{ marginBottom: 15 }} basic color='red' content={errors.error} />} />
-               <Button loading={isSubmitting} floated='right' positive type='submit' content='Iniciar Sesión' fluid />
+               <Button id='login-submit' loading={isSubmitting} floated='right' positive type='submit' content='Iniciar Sesión' fluid />
             </Form>
          )}
       </Formik>

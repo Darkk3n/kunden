@@ -90,7 +90,7 @@ const RegisterComponent = () => {
                <KundenSelectInput placeholder="Sexo" options={sexOptions} name='sex' />
                <ErrorMessage
                   name='error' render={() => <Label style={{ marginBotom: 10 }} basic color='red' content={errors.error} />} />
-               <Button floated='right' positive type='submit' content='Registrar' fluid />
+               <Button id='register-submit' floated='right' positive type='submit' content='Registrar' fluid />
             </Form>
          )}
       </Formik>
