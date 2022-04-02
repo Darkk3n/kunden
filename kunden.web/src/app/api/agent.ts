@@ -8,13 +8,20 @@ axios.defaults.baseURL = 'http://localhost:5199/api';
 
 const responseBody = <T>(response: AxiosResponse<T>) => response.data;
 
+const sleep = (delay: number) => {
+   return new Promise((resolve) => {
+      setTimeout(resolve, delay)
+   })
+}
+
 axios.interceptors.request.use(config => {
    const token = store.commonStore.token;
    if (token) config.headers!.Authorization = `Bearer ${token}`;
    return config;
 });
 
-axios.interceptors.response.use(res => {
+axios.interceptors.response.use(async res => {
+   await sleep(1000);
    return res;
 }, (error: AxiosError) => {
    const { data, status, config } = error.response!;
@@ -60,6 +67,7 @@ const Authentication = {
 
 const Customers = {
    getAll: () => requests.get<Customer[]>('/customers/getAll'),
+   details: (irn: string) => requests.get<Customer>(`customers/${irn}`),
    search: (searchKeys: URLSearchParams) => axios.get<Customer[]>('/customersearch/search', { params: searchKeys }).then(responseBody)
 }
 

@@ -1,12 +1,12 @@
-import { makeAutoObservable } from 'mobx';
+import { makeAutoObservable, runInAction } from 'mobx';
 import agent from '../api/agent';
 import { Customer } from '../models/customer';
 
 export default class CustomerStore {
-   loading: boolean = false
-   customerRegisty = new Map<string, Customer>();
+   loading: boolean = false;
    customers: Customer[] = [];
    searchedCustomers: Customer[] = [];
+   selectedCustomer: Customer | undefined = undefined;
 
    constructor() {
       makeAutoObservable(this);
@@ -18,7 +18,7 @@ export default class CustomerStore {
       return this.customers;
    }
 
-   getAllClients = async () => {
+   getAllCustomers = async () => {
       this.setLoading(true);
       try {
          const customers = await agent.Customers.getAll();
@@ -28,6 +28,36 @@ export default class CustomerStore {
          throw error;
       }
    }
+
+   loadCustomer = async (irn: string) => {
+      this.setLoading(true);
+      let customer = this.getCustomer(irn);
+      if (customer) {
+         this.selectedCustomer = customer;
+         return customer;
+      }
+      else {
+         this.setLoading(true);
+         try {
+            customer = await agent.Customers.details(irn);
+            this.setCustomer(customer);
+            runInAction(() => {
+               this.selectedCustomer = customer;
+            });
+            this.setLoading(false);
+            return customer;
+         }
+         catch (error) {
+            this.setLoading(false);
+            throw error;
+         }
+      }
+   }
+
+   private getCustomer(irn: string) {
+      return this.customers.find(c => c.irn = irn);
+   }
+
    searchParams(keywords: string[]) {
       const params = new URLSearchParams();
       keywords.forEach(p => params.append('searchKeys', p.toLowerCase()));
@@ -41,19 +71,16 @@ export default class CustomerStore {
          const foundCustomers = await agent.Customers.search(this.searchParams(keywords));
          foundCustomers.forEach(c => this.setCustomer(c, true));
          this.setLoading(false);
-
       } catch (error) {
          this.setLoading(false);
          throw error;
       }
    }
 
-   private setCustomer = (customer: Customer, isSearch: boolean = false) => {
-      customer.bornDate = new Date(customer.bornDate!);
-      if (isSearch)
-         this.searchedCustomers.push(customer);
-      else
-         this.customers.push(customer);
-      // this.customerRegisty.set(customer.IRN, customer);
+   private setCustomer = (customer: Customer | undefined, isSearch: boolean = false) => {
+      customer!.bornDate = new Date(customer!.bornDate!);
+      isSearch
+         ? this.searchedCustomers.push(customer!)
+         : this.customers.push(customer!);
    }
 }
