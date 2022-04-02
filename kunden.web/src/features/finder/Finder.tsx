@@ -1,9 +1,10 @@
 import { observer } from "mobx-react-lite";
 import React, { useState } from "react";
 import { Header } from 'semantic-ui-react';
+import Loading from "../../app/layout/Loading";
 import { Customer } from "../../app/models/customer";
 import { useStore } from "../../app/stores/store";
-import CustomerDetails from "../customers/customerDetails";
+import CustomerComponent from "../customers/CustomerComponent";
 import Searcher from "./Searcher";
 
 const Finder = () => {
@@ -11,7 +12,7 @@ const Finder = () => {
    const [titleVisible, setTitleVisible] = useState(false);
    const [customers, setCustomers] = useState<Customer[]>([]);
    const { customerStore } = useStore();
-   const { search, searchedCustomers } = customerStore;
+   const { search, searchedCustomers, loading } = customerStore;
 
    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       setQuery(e.target.value)
@@ -21,6 +22,8 @@ const Finder = () => {
       setCustomers(searchedCustomers);
       setTitleVisible(true);
    }
+
+   if (loading) return <Loading content='Buscando clientes...' />
 
    return (
       <>
@@ -32,7 +35,7 @@ const Finder = () => {
          }
          <div className='search-container'>
             {
-               customers.map(c => (<CustomerDetails key={c.irn} c={c} isSearch={true} />))
+               customers.map(c => (<CustomerComponent key={c.irn} c={c} isSearch={true} />))
             }
          </div>
       </>

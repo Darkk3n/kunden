@@ -4,7 +4,7 @@ import { Route, Switch } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import Company from '../../features/company/Company';
 import ConfigComponent from '../../features/configuration/ConfigComponent';
-import customersComponent from '../../features/customers/customersComponent';
+import CustomerList from '../../features/customers/CustomerList';
 import DashboardComponent from '../../features/dashboard/Dashboard';
 import Finder from '../../features/finder/Finder';
 import HomePage from '../../features/home/HomePage';
@@ -24,7 +24,7 @@ const App = () => {
           <Switch>
             <Route path='/dashboard' component={DashboardComponent} />
             <Route path='/company' component={Company} />
-            <Route path='/customers' component={customersComponent} />
+            <Route path='/customers' component={CustomerList} />
             <Route path='/search' component={Finder} />
             <Route path='/config' component={ConfigComponent} />
           </Switch>
