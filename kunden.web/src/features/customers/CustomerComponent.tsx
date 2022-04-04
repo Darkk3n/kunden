@@ -2,6 +2,7 @@ import * as AiIcons from 'react-icons/ai';
 import * as MdIcons from 'react-icons/md';
 import { Button, Item, Segment } from "semantic-ui-react";
 import { Customer } from '../../app/models/customer';
+import { useStore } from '../../app/stores/store';
 
 interface Props {
    c: Customer,
@@ -9,6 +10,8 @@ interface Props {
 }
 
 const CustomerComponent = ({ c, isSearch }: Props) => {
+   const { customerStore } = useStore();
+   const { deleteCustomer } = customerStore;
    return (
       <Segment.Group className='group'>
          <Segment className='card'>
@@ -39,7 +42,7 @@ const CustomerComponent = ({ c, isSearch }: Props) => {
                      <>
                         <Item.Content>
                            <Button size='mini' color='teal' floated='left' content={<AiIcons.AiFillEdit size={20} title='Editar' />} />
-                           <Button size='mini' color='red' floated='left' content={<MdIcons.MdDelete size={20} title='Eliminar' />} />
+                           <Button size='mini' color='red' floated='left' content={<MdIcons.MdDelete size={20} title='Eliminar' onClick={() => deleteCustomer(c.irn)} />} />
                         </Item.Content>
                      </>
                   )

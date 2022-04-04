@@ -68,7 +68,8 @@ const Authentication = {
 const Customers = {
    getAll: () => requests.get<Customer[]>('/customers/getAll'),
    details: (irn: string) => requests.get<Customer>(`customers/${irn}`),
-   search: (searchKeys: URLSearchParams) => axios.get<Customer[]>('/customersearch/search', { params: searchKeys }).then(responseBody)
+   search: (searchKeys: URLSearchParams) => axios.get<Customer[]>('/customersearch/search', { params: searchKeys }).then(responseBody),
+   delete: (irn: string) => axios.delete<void>(`/customers/${irn}`)
 }
 
 const agent = {

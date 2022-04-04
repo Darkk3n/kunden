@@ -33,7 +33,7 @@ namespace Kunden.Api.Customers
          return Ok(await Mediator.Send(new Update.Command { Customer = customer }));
       }
 
-      [HttpDelete]
+      [HttpDelete("{irn}")]
       public async Task<IActionResult> Delete(Guid irn)
       {
          return Ok(await Mediator.Send(new Delete.Command { IRN = irn }));
