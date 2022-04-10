@@ -1,10 +1,13 @@
 import { ErrorMessage } from "formik";
 import { observer } from "mobx-react-lite";
 import React from "react";
+import * as AiIcons from 'react-icons/ai';
+import * as GiIcons from 'react-icons/gi';
 import { Link } from "react-router-dom";
 import { Button, Label } from "semantic-ui-react";
 import KundenDateInput from "../../app/common/form/KundenDateInput";
 import KundenTextInput from "../../app/common/form/KundenTextInput";
+
 
 interface Props {
    loading: boolean,
@@ -39,9 +42,19 @@ const CustomerFormFields = ({ loading, isSubmitting, dirty, isValid, errors }: P
             floated='left'
             positive
             type='submit'
-            content='Enviar'
-            disabled={isSubmitting || !dirty || !isValid} />
-         <Button as={Link} to='/customers' floated='left' type='button' content='Cancelar' />
+            size='mini'
+            content={<AiIcons.AiFillCheckCircle size={20} />}
+            disabled={isSubmitting || !dirty || !isValid}
+            title='Envíar' />
+         <Button
+            size='mini'
+            negative
+            as={Link}
+            to='/customers'
+            floated='left'
+            type='button'
+            content={<GiIcons.GiCancel size={20} />}
+            title='Cancelar' />
       </>
    )
 }
