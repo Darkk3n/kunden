@@ -83,4 +83,17 @@ export default class CustomerStore {
          ? this.searchedCustomers.push(customer!)
          : this.customers.push(customer!);
    }
+
+   createCustomer = async (customer: Customer) => {
+      try {
+         await agent.Customers.create(customer);
+         runInAction(() => {
+            this.setCustomer(customer);
+            this.setLoading(false);
+         })
+      } catch (error) {
+         this.setLoading(false);
+         throw error;
+      }
+   }
 }
