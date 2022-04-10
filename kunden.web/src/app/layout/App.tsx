@@ -30,7 +30,7 @@ const App = () => {
             <Route path='/customers' component={CustomerList} />
             <Route path='/search' component={Finder} />
             <Route path='/config' component={ConfigComponent} />
-            <Route key={location.key} path={['createCustomer', '/manage/:irn']} component={CustomerForm} />
+            <Route key={location.key} path={['/createCustomer', '/manage/:irn']} component={CustomerForm} />
           </Switch>
         </>
       )}

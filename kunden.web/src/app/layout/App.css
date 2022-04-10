@@ -130,3 +130,9 @@ body {
 .ui.fluid.positive.right.floated.button#register-submit {
 	margin-bottom: 16px;
 }
+
+.customer-header {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}

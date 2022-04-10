@@ -86,9 +86,10 @@ export default class CustomerStore {
 
    createCustomer = async (customer: Customer) => {
       try {
+         customer!.bornDate = new Date(customer!.bornDate!);
          await agent.Customers.create(customer);
          runInAction(() => {
-            this.setCustomer(customer);
+            // this.setCustomer(customer);
             this.setLoading(false);
          })
       } catch (error) {

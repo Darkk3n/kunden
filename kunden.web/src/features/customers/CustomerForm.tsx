@@ -1,15 +1,14 @@
 import { Form, Formik } from "formik";
 import { observer } from "mobx-react-lite";
 import React, { useEffect, useState } from "react";
-import { Link, useHistory, useParams } from "react-router-dom";
-import { Button, Header, Segment } from "semantic-ui-react";
+import { useHistory, useParams } from "react-router-dom";
+import { Header, Segment } from "semantic-ui-react";
 import { v4 as uuid } from 'uuid';
 import * as Yup from 'yup';
-import KundenDateInput from "../../app/common/form/KundenDateInput";
-import KundenTextInput from "../../app/common/form/KundenTextInput";
 import Loading from "../../app/layout/Loading";
 import { Customer } from "../../app/models/customer";
 import { useStore } from "../../app/stores/store";
+import CustomerFormFields from "./CustomerFormFields";
 
 const CustomerForm = () => {
    const history = useHistory();
@@ -43,10 +42,10 @@ const CustomerForm = () => {
          loadCustomer(irn).then(c => setCustomer(c!));
    }, [irn, loadCustomer])
 
-   const handleFormSubmit = (customer: Customer) => {
-      if (customer.irn.length === 0) {
+   const handleFormSubmit = (cust: Customer) => {
+      if (cust.irn.length === 0) {
          let newCustomer = {
-            ...customer,
+            ...cust,
             irn: uuid()
          };
          createCustomer(newCustomer).then(() => history.push('/customers'));
@@ -57,36 +56,19 @@ const CustomerForm = () => {
 
    return (
       <Segment clearing>
-         <Header content='Create Customer' sub />
+         <Header as='h2' textAlign='center' content='Create Customer' />
          <Formik
             validationSchema={validations}
             enableReinitialize
             initialValues={customer}
-            onSubmit={values => handleFormSubmit(customer)}>
-            {({ handleSubmit, isValid, isSubmitting, dirty }) => (
-               <Form className='ui form' onSubmit={handleSubmit}>
-                  <KundenTextInput name='firstName' placeholder='Nombre' />
-                  <KundenTextInput name='lastName' placeholder='Apellido(s)' />
-                  <KundenTextInput name='ine' placeholder='INE' />
-                  <KundenTextInput name='rfc' placeholder='RFC' />
-                  <KundenTextInput name='curp' placeholder='Nombre' />
-                  <KundenDateInput
-                     placeholderText="Fecha de Nacimiento"
-                     name='bornDate'
-                     dateFormat='dd/MM/yyyy'
-                  />
-                  <Button
-                     loading={loading}
-                     floated='right'
-                     positive
-                     type='button'
-                     content='Submit'
-                     disabled={isSubmitting || !dirty || !isValid} />
-                  <Button as={Link} to='/customers' floated='right' type='button' content='Cancel' />
+            onSubmit={values => handleFormSubmit(values)}>
+            {({ handleSubmit, isValid, isSubmitting, dirty, errors }) => (
+               <Form onSubmit={handleSubmit} className='ui form' autoComplete='off'>
+                  <CustomerFormFields isValid={isValid} isSubmitting={isSubmitting} dirty={dirty} loading={loading} errors={errors} />
                </Form>
             )}
-         </Formik>
-      </Segment>
+         </Formik >
+      </Segment >
    )
 }
 
