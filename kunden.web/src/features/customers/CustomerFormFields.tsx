@@ -32,16 +32,16 @@ const CustomerFormFields = ({ loading, isSubmitting, dirty, isValid, errors }: P
             name='bornDate'
             dateFormat='dd/MM/yyyy'
          />
+         <ErrorMessage
+            name='error' render={() => <Label style={{ marginBotom: 10 }} basic color='red' content={errors.error} />} />
          <Button
             loading={loading}
             floated='left'
             positive
             type='submit'
-            content='Submit'
+            content='Enviar'
             disabled={isSubmitting || !dirty || !isValid} />
-         <ErrorMessage
-            name='error' render={() => <Label style={{ marginBotom: 10 }} basic color='red' content={errors.error} />} />
-         <Button as={Link} to='/customers' floated='left' type='button' content='Cancel' />
+         <Button as={Link} to='/customers' floated='left' type='button' content='Cancelar' />
       </>
    )
 }

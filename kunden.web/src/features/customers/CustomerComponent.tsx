@@ -1,5 +1,7 @@
+import { observer } from 'mobx-react-lite';
 import * as AiIcons from 'react-icons/ai';
 import * as MdIcons from 'react-icons/md';
+import { Link } from 'react-router-dom';
 import { Button, Item, Segment } from "semantic-ui-react";
 import { Customer } from '../../app/models/customer';
 
@@ -38,7 +40,7 @@ const CustomerComponent = ({ c, isSearch }: Props) => {
                   ) : (
                      <>
                         <Item.Content>
-                           <Button size='mini' color='teal' floated='left' content={<AiIcons.AiFillEdit size={20} title='Editar' />} />
+                           <Button as={Link} to={`/manage/${c.irn}`} size='mini' color='teal' floated='left' content={<AiIcons.AiFillEdit size={20} title='Editar' />} />
                            <Button size='mini' color='red' floated='left' content={<MdIcons.MdDelete size={20} title='Eliminar' />} />
                         </Item.Content>
                      </>
@@ -51,4 +53,4 @@ const CustomerComponent = ({ c, isSearch }: Props) => {
    )
 }
 
-export default CustomerComponent;
+export default observer(CustomerComponent);

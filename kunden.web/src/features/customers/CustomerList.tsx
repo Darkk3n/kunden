@@ -15,7 +15,6 @@ const CustomerList = () => {
       if (customers.length <= 1) {
          getAllCustomers();
       }
-
    }, [customers.length, getAllCustomers])
 
    if (loading) return <Loading content='Cargando lista de clientes...' />

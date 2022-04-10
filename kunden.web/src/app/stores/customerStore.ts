@@ -29,29 +29,23 @@ export default class CustomerStore {
       }
    }
 
-   loadCustomer = async (irn: string) => {
+   loadCustomer = async (irn: string, editMode?: boolean) => {
       this.setLoading(true);
-      let customer = this.getCustomer(irn);
-      if (customer) {
-         this.selectedCustomer = customer;
+      try {
+         let customer = await agent.Customers.details(irn);
+         if (!editMode)
+            this.setCustomer(customer);
+         runInAction(() => {
+            this.selectedCustomer = customer;
+         });
+         this.setLoading(false);
          return customer;
       }
-      else {
-         this.setLoading(true);
-         try {
-            customer = await agent.Customers.details(irn);
-            this.setCustomer(customer);
-            runInAction(() => {
-               this.selectedCustomer = customer;
-            });
-            this.setLoading(false);
-            return customer;
-         }
-         catch (error) {
-            this.setLoading(false);
-            throw error;
-         }
+      catch (error) {
+         this.setLoading(false);
+         throw error;
       }
+      // }
    }
 
    private getCustomer(irn: string) {
@@ -88,6 +82,20 @@ export default class CustomerStore {
       try {
          customer!.bornDate = new Date(customer!.bornDate!);
          await agent.Customers.create(customer);
+         runInAction(() => {
+            // this.setCustomer(customer);
+            this.setLoading(false);
+         })
+      } catch (error) {
+         this.setLoading(false);
+         throw error;
+      }
+   }
+
+   updateCustomer = async (customer: Customer) => {
+      try {
+         customer!.bornDate = new Date(customer!.bornDate!);
+         await agent.Customers.update(customer);
          runInAction(() => {
             // this.setCustomer(customer);
             this.setLoading(false);

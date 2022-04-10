@@ -13,7 +13,7 @@ import CustomerFormFields from "./CustomerFormFields";
 const CustomerForm = () => {
    const history = useHistory();
    const { customerStore } = useStore();
-   const { loadCustomer, createCustomer, loading } = customerStore;
+   const { loadCustomer, createCustomer, updateCustomer, loading } = customerStore;
    const { irn } = useParams<{ irn: string }>();
 
    const [customer, setCustomer] = useState<Customer>({
@@ -39,7 +39,7 @@ const CustomerForm = () => {
 
    useEffect(() => {
       if (irn)
-         loadCustomer(irn).then(c => setCustomer(c!));
+         loadCustomer(irn, true).then(c => setCustomer(c!));
    }, [irn, loadCustomer])
 
    const handleFormSubmit = (cust: Customer) => {
@@ -50,13 +50,18 @@ const CustomerForm = () => {
          };
          createCustomer(newCustomer).then(() => history.push('/customers'));
       }
+      updateCustomer(cust).then(() => history.push('/customers'));
    }
 
-   if (loading) return <Loading content='Loading Customer...' />
+   if (loading) return <Loading content='Cargando Cliente...' />
 
    return (
       <Segment clearing>
-         <Header as='h2' textAlign='center' content='Create Customer' />
+         {
+            !irn
+               ? <Header as='h2' textAlign='center' content='Nuevo cliente' />
+               : <Header as='h2' textAlign='center' content='Editar cliente' />
+         }
          <Formik
             validationSchema={validations}
             enableReinitialize

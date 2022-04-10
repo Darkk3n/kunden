@@ -69,7 +69,8 @@ const Customers = {
    getAll: () => requests.get<Customer[]>('/customers/getAll'),
    details: (irn: string) => requests.get<Customer>(`customers/${irn}`),
    search: (searchKeys: URLSearchParams) => axios.get<Customer[]>('/customersearch/search', { params: searchKeys }).then(responseBody),
-   create: (customer: Customer) => axios.post<void>('/customers', customer)
+   create: (customer: Customer) => axios.post<void>('/customers', customer),
+   update: (customer: Customer) => axios.put<void>('/customers', customer)
 }
 
 const agent = {
