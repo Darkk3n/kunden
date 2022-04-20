@@ -1,14 +1,18 @@
 import { Form, Formik } from "formik";
 import { observer } from "mobx-react-lite";
 import React, { useEffect, useState } from "react";
-import { useHistory, useParams } from "react-router-dom";
-import { Header, Segment } from "semantic-ui-react";
+import * as AiIcons from 'react-icons/ai';
+import * as GiIcons from 'react-icons/gi';
+import { Link, useHistory, useParams } from "react-router-dom";
+import { Button, Header, Segment } from "semantic-ui-react";
 import { v4 as uuid } from 'uuid';
 import * as Yup from 'yup';
 import Loading from "../../app/layout/Loading";
 import { Customer } from "../../app/models/customer";
 import { useStore } from "../../app/stores/store";
+import CustomerAddressFields from "./CustomerAddressFields";
 import CustomerFormFields from "./CustomerFormFields";
+
 
 const CustomerForm = () => {
    const history = useHistory();
@@ -69,7 +73,28 @@ const CustomerForm = () => {
             onSubmit={values => handleFormSubmit(values)}>
             {({ handleSubmit, isValid, isSubmitting, dirty, errors }) => (
                <Form onSubmit={handleSubmit} className='ui form' autoComplete='off'>
-                  <CustomerFormFields isValid={isValid} isSubmitting={isSubmitting} dirty={dirty} loading={loading} errors={errors} />
+                  <CustomerFormFields />
+                  <CustomerAddressFields />
+                  {/* <ErrorMessage
+                     name='error' render={() => <Label style={{ marginBotom: 10 }} basic color='red' content={errors.error} />} /> */}
+                  <Button
+                     loading={loading}
+                     floated='left'
+                     positive
+                     type='submit'
+                     size='mini'
+                     content={<AiIcons.AiFillCheckCircle size={20} />}
+                     disabled={isSubmitting || !dirty || !isValid}
+                     title='Envíar' />
+                  <Button
+                     size='mini'
+                     negative
+                     as={Link}
+                     to='/customers'
+                     floated='left'
+                     type='button'
+                     content={<GiIcons.GiCancel size={20} />}
+                     title='Cancelar' />
                </Form>
             )}
          </Formik >
