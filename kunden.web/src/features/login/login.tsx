@@ -4,10 +4,11 @@ import { Button, Header, Label } from "semantic-ui-react";
 import * as Yup from 'yup';
 import KundenTextInput from "../../app/common/form/KundenTextInput";
 import { useStore } from "../../app/stores/store";
+import Register from "../register/register";
 import './login.css';
 
 const LoginForm = () => {
-   const { authStore } = useStore();
+   const { authStore, modalStore } = useStore();
    const { login } = authStore;
 
    const validationSchem = Yup.object({
@@ -31,14 +32,15 @@ const LoginForm = () => {
          validationSchema={validationSchem}>
          {({ handleSubmit, isSubmitting, errors }) => (
             <Form className='ui form' onSubmit={handleSubmit}>
-               <Header as='h1' textAlign='center'>Kunden - Iniciar Sesión</Header>
+               <Header as='h1' textAlign='center' inverted>Kunden - Iniciar Sesión</Header>
                <label>Usuario</label>
                <KundenTextInput name='email' placeholder="Usuario" />
                <label>Contraseña</label>
                <KundenTextInput name='password' placeholder="Contraseña" type='password' />
                <ErrorMessage
                   name='error' render={() => <Label style={{ marginBottom: 15 }} basic color='red' content={errors.error} />} />
-               <Button id='login-submit' loading={isSubmitting} floated='right' positive type='submit' content='Iniciar Sesión' fluid />
+               <Button id='login-submit' loading={isSubmitting} floated='right' positive type='submit' content='Iniciar Sesión' />
+               <Button onClick={() => modalStore.openModal(<Register />)} floated='left' content='Registrarse' />
             </Form>
          )}
       </Formik>
