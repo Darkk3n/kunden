@@ -20,28 +20,28 @@ const RegisterComponent = () => {
    const validations = Yup.object().shape({
       firstName: Yup
          .string()
-         .required('Nombre es un campo requerido'),
+         .required('Campo requerido'),
       lastName: Yup
          .string()
-         .required('Apellidos es un campo requerido'),
+         .required('Campo requerido'),
       email: Yup
          .string()
          .email('Correo electronico invalido')
-         .required('Correo electronico es un campo requerido'),
+         .required('Campo requerido'),
       password: Yup
          .string()
          .min(8, 'La contraseña debe contener al menos 8 caracteres')
-         .required('La contraseña es requerida'),
+         .required('Campo requerido'),
       confirmPassword: Yup.string()
          .min(8, 'La contraseña debe contener al menos 8 caracteres')
          .oneOf([Yup.ref('password'), null], "Las contraseñas no coinciden")
-         .required('Confirme la contraseña'),
+         .required('Campo requerido'),
       bornDate: Yup
          .date()
-         .required('Fecha de nacimiento es un campo requerido').nullable(),
+         .required('Campo requerido').nullable(),
       sex: Yup
          .number()
-         .required('Sexo es un campo requerido')
+         .required('Campo requerido')
    })
    const initialValue = {
       firstName: '',
