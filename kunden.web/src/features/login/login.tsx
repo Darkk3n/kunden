@@ -38,7 +38,7 @@ const LoginForm = () => {
                <label>Contraseña</label>
                <KundenTextInput name='password' placeholder="Contraseña" type='password' />
                <ErrorMessage
-                  name='error' render={() => <Label style={{ marginBottom: 15 }} basic color='red' content={errors.error} />} />
+                  name='error' render={() => <Label style={{ marginBottom: 15, display: 'flex', justifyContent: 'center' }} basic color='red' content={errors.error} />} />
                <Button id='login-submit' loading={isSubmitting} floated='right' positive type='submit' content='Iniciar Sesión' />
                <Button onClick={() => modalStore.openModal(<Register />)} floated='left' content='Registrarse' />
             </Form>
