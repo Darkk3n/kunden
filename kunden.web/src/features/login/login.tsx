@@ -15,11 +15,11 @@ const LoginForm = () => {
       email: Yup
          .string()
          .email('Correo electronico invalido')
-         .required('Usuario es un campo requerido'),
+         .required('Campo requerido'),
       password: Yup
          .string()
          .min(8, 'La contraseña debe contener al menos 8 caracteres')
-         .required('Contraseña es un campo requerido')
+         .required('Campo requerido')
    })
 
    return (
