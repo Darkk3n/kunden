@@ -11,7 +11,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace Kunden.Core.Authentication
 {
-	public class Login
+   public class Login
    {
       public class LoginCommand : IRequest<Result<string>>
       {
@@ -34,12 +34,12 @@ namespace Kunden.Core.Authentication
             var user = await asyncRespository.FindAsync(e => e.Email == request.User.Email);
             if (user == null)
             {
-               return Result<string>.Failure("User not found");
+               return Result<string>.Failure("Usuario no encontrado.");
             }
 
             if (!VerifyPasswordHash(request.User.Password, user.PasswordHash, user.PasswordSalt))
             {
-               return Result<string>.Failure("Wrong password.");
+               return Result<string>.Failure("Contraseña incorrecta.");
             }
 
             return Result<string>.Success(CreateToken(user));
