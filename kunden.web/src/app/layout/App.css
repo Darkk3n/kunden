@@ -131,6 +131,11 @@ body {
 	margin-bottom: 16px;
 }
 
+.customer-header {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
 .ui.container.home-footer {
 	display: flex;
 	align-items: center;
@@ -154,4 +159,8 @@ body {
 
 div.content {
 	padding: 0 5px 5px 5px !important;
+}
+
+.ui.small.modal.transition.visible.active > .content {
+	padding: 10px 10px 10px 10px !important;
 }

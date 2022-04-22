@@ -4,6 +4,7 @@ import { Customer } from '../models/customer';
 
 export default class CustomerStore {
    loading: boolean = false;
+   submitting: boolean = false;
    customers: Customer[] = [];
    searchedCustomers: Customer[] = [];
    selectedCustomer: Customer | undefined = undefined;
@@ -13,6 +14,8 @@ export default class CustomerStore {
    }
 
    setLoading = (state: boolean) => this.loading = state;
+
+   setSubmitting = (state: boolean) => this.submitting = state;
 
    get customerList() {
       return this.customers;
@@ -29,36 +32,30 @@ export default class CustomerStore {
       }
    }
 
-   loadCustomer = async (irn: string) => {
+   loadCustomer = async (irn: string, editMode?: boolean) => {
       this.setLoading(true);
-      let customer = this.getCustomer(irn);
-      if (customer) {
-         this.selectedCustomer = customer;
+      try {
+         let customer = await agent.Customers.details(irn);
+         if (!editMode)
+            this.setCustomer(customer);
+         runInAction(() => {
+            this.selectedCustomer = customer;
+         });
+         this.setLoading(false);
          return customer;
       }
-      else {
-         this.setLoading(true);
-         try {
-            customer = await agent.Customers.details(irn);
-            this.setCustomer(customer);
-            runInAction(() => {
-               this.selectedCustomer = customer;
-            });
-            this.setLoading(false);
-            return customer;
-         }
-         catch (error) {
-            this.setLoading(false);
-            throw error;
-         }
+      catch (error) {
+         this.setLoading(false);
+         throw error;
       }
+      // }
    }
 
    private getCustomer(irn: string) {
       return this.customers.find(c => c.irn = irn);
    }
 
-   searchParams(keywords: string[]) {
+   private searchParams(keywords: string[]) {
       const params = new URLSearchParams();
       keywords.forEach(p => params.append('searchKeys', p.toLowerCase()));
       return params;
@@ -95,6 +92,37 @@ export default class CustomerStore {
       } catch (error) {
          this.loading = false;
          console.log(error)
+         throw error;
+      }
+   }
+
+   createCustomer = async (customer: Customer) => {
+      try {
+         this.setSubmitting(true);
+         customer!.bornDate = new Date(customer!.bornDate!);
+         await agent.Customers.create(customer);
+         runInAction(() => {
+            // this.setCustomer(customer);
+            this.setSubmitting(false);
+         })
+      } catch (error) {
+         this.setSubmitting(false);
+         throw error;
+      }
+   }
+
+   updateCustomer = async (customer: Customer) => {
+      try {
+         this.setSubmitting(true);
+         customer!.bornDate = new Date(customer!.bornDate!);
+         await agent.Customers.update(customer.irn, customer);
+         runInAction(() => {
+            this.customers = this.customers.filter(c => c.irn !== customer.irn);
+            this.customers.push(customer);
+            this.setSubmitting(false);
+         })
+      } catch (error) {
+         this.setSubmitting(false);
          throw error;
       }
    }

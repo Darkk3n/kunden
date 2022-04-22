@@ -1,6 +1,7 @@
 import { observer } from "mobx-react-lite";
 import React, { useEffect } from "react";
-import { Header } from "semantic-ui-react";
+import { NavLink } from "react-router-dom";
+import { Button, Header } from "semantic-ui-react";
 import Loading from "../../app/layout/Loading";
 import { useStore } from "../../app/stores/store";
 import CustomerComponent from "./CustomerComponent";
@@ -14,13 +15,15 @@ const CustomerList = () => {
       if (customers.length <= 1) {
          getAllCustomers();
       }
-
    }, [customers.length, getAllCustomers])
 
    if (loading) return <Loading content='Cargando lista de clientes...' />
    return (
       <>
-         <Header as='h1' textAlign='center'>Clientes</Header>
+         <Header textAlign="center" as='h1'>Clientes</Header>
+         <div className='customer-header'>
+            <Button as={NavLink} to='/createCustomer' positive content='Agregar Cliente' />
+         </div>
          <div className='list-container'>
             {customerList.map(c => (<CustomerComponent key={c.irn} c={c} isSearch={false} />))}
          </div >

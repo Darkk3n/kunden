@@ -1,10 +1,10 @@
 export default interface CustomerAdress {
-   IRN: string,
-   CustomerIRN: string
-   Address1: string,
-   Address2: string,
-   Address3: string,
-   City: string,
-   State: string,
-   PostalCode: string
+   irn: string,
+   customerIRN: string
+   address1: string,
+   address2: string,
+   address3: string,
+   city: string,
+   state: string,
+   postalCode: string
 }

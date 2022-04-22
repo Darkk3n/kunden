@@ -69,7 +69,9 @@ const Customers = {
    getAll: () => requests.get<Customer[]>('/customers/getAll'),
    details: (irn: string) => requests.get<Customer>(`customers/${irn}`),
    search: (searchKeys: URLSearchParams) => axios.get<Customer[]>('/customersearch/search', { params: searchKeys }).then(responseBody),
-   delete: (irn: string) => axios.delete<void>(`/customers/${irn}`)
+   delete: (irn: string) => axios.delete<void>(`/customers/${irn}`),
+   create: (customer: Customer) => axios.post<void>('/customers', customer),
+   update: (irn: string, customer: Customer) => axios.put<void>(`/customers/${irn}`, customer)
 }
 
 const agent = {
