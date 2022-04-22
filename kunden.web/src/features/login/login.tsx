@@ -23,27 +23,30 @@ const LoginForm = () => {
    })
 
    return (
-      <Formik
-         initialValues={{ email: '', password: '', error: null }}
-         onSubmit={(values, { setErrors }) => {
-            login(values)
-               .catch(error => setErrors({ error: error.response.data }));
-         }}
-         validationSchema={validationSchem}>
-         {({ handleSubmit, isSubmitting, errors }) => (
-            <Form className='ui form' onSubmit={handleSubmit}>
-               <Header as='h1' textAlign='center' inverted>Kunden - Iniciar Sesión</Header>
-               <label>Usuario</label>
-               <KundenTextInput name='email' placeholder="Usuario" />
-               <label>Contraseña</label>
-               <KundenTextInput name='password' placeholder="Contraseña" type='password' />
-               <ErrorMessage
-                  name='error' render={() => <Label style={{ marginBottom: 15, display: 'flex', justifyContent: 'center' }} basic color='red' content={errors.error} />} />
-               <Button id='login-submit' loading={isSubmitting} floated='right' positive type='submit' content='Iniciar Sesión' />
-               <Button onClick={() => modalStore.openModal(<Register />)} floated='left' content='Registrarse' />
-            </Form>
-         )}
-      </Formik>
+      <>
+         <Formik
+            initialValues={{ email: '', password: '', error: null }}
+            onSubmit={(values, { setErrors }) => {
+               login(values)
+                  .catch(error => setErrors({ error: error.response.data }));
+            }}
+            validationSchema={validationSchem}>
+            {({ handleSubmit, isSubmitting, errors }) => (
+               <Form id='login-form' className='ui form' onSubmit={handleSubmit}>
+                  <Header as='h1' textAlign='center' >Kunden</Header>
+                  <label className='field-label'>Usuario</label>
+                  <KundenTextInput name='email' placeholder="Usuario" />
+                  <label className='field-label'>Contraseña</label>
+                  <KundenTextInput name='password' placeholder="Contraseña" type='password' />
+                  <ErrorMessage
+                     name='error' render={() => <Label style={{ marginBottom: 15, display: 'flex', justifyContent: 'center' }} basic color='red' content={errors.error} />} />
+                  <Button inverted id='login-submit' loading={isSubmitting} floated='right' type='submit' content='Iniciar Sesión' fluid />
+                  <Button id='register-button' positive onClick={() => modalStore.openModal(<Register />)} floated='left' content='Registrarse' fluid />
+               </Form>
+            )}
+         </Formik>
+         <Header size="tiny" textAlign='center' content='JanusLabs - Copyright &copy; 2022' />
+      </>
    )
 }
 

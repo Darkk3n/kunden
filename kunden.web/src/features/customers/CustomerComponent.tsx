@@ -1,9 +1,11 @@
 import { observer } from 'mobx-react-lite';
+import { useState } from 'react';
 import * as AiIcons from 'react-icons/ai';
 import * as MdIcons from 'react-icons/md';
 import { Link } from 'react-router-dom';
-import { Button, Item, Segment } from "semantic-ui-react";
+import { Button, Confirm, Item, Segment } from "semantic-ui-react";
 import { Customer } from '../../app/models/customer';
+import { useStore } from '../../app/stores/store';
 
 interface Props {
    c: Customer,
@@ -11,6 +13,14 @@ interface Props {
 }
 
 const CustomerComponent = ({ c, isSearch }: Props) => {
+   const { customerStore } = useStore();
+   const { deleteCustomer } = customerStore;
+
+   const [confirm, setConfirm] = useState<boolean>(false);
+
+   const show = () => setConfirm(true);
+   const close = () => setConfirm(false);
+
    return (
       <Segment.Group className='group'>
          <Segment className='card'>
@@ -41,7 +51,8 @@ const CustomerComponent = ({ c, isSearch }: Props) => {
                      <>
                         <Item.Content>
                            <Button as={Link} to={`/manage/${c.irn}`} size='mini' color='teal' floated='left' content={<AiIcons.AiFillEdit size={20} title='Editar' />} />
-                           <Button size='mini' color='red' floated='left' content={<MdIcons.MdDelete size={20} title='Eliminar' />} />
+                           <Button size='mini' color='red' floated='left' content={<MdIcons.MdDelete size={20} title='Eliminar' onClick={show} />} />
+                           <Confirm open={confirm} onCancel={close} onConfirm={() => deleteCustomer(c.irn)} cancelButton='Cancelar' content='¿Desea eliminar este registro?' />
                         </Item.Content>
                      </>
                   )
