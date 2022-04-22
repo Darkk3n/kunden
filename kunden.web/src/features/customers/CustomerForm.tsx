@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import * as AiIcons from 'react-icons/ai';
 import * as GiIcons from 'react-icons/gi';
 import { Link, useHistory, useParams } from "react-router-dom";
-import { Button, Header, Segment } from "semantic-ui-react";
+import { Button, Header, Segment, Tab } from "semantic-ui-react";
 import { v4 as uuid } from 'uuid';
 import * as Yup from 'yup';
 import Loading from "../../app/layout/Loading";
@@ -33,12 +33,12 @@ const CustomerForm = () => {
    });
 
    const validations = Yup.object({
-      ine: Yup.string().required('INE es un campo obligatorio'),
-      curp: Yup.string().required('CURP es un campo obligatorio'),
-      rfc: Yup.string().required('RFC es un campo obligatorio'),
-      firstName: Yup.string().required('Nombre es un campo obligatorio'),
-      lastName: Yup.string().required('Apellidos es un campo obligatorio'),
-      bornDate: Yup.date().required('Fecha de Nacimiento es un campo obligatorio').nullable(),
+      ine: Yup.string().required('Campo requerido'),
+      curp: Yup.string().required('Campo requerido'),
+      rfc: Yup.string().required('Campo requerido'),
+      firstName: Yup.string().required('Campo requerido'),
+      lastName: Yup.string().required('Campo requerido'),
+      bornDate: Yup.date().required('Campo obligatorio').nullable(),
    })
 
    useEffect(() => {
@@ -57,6 +57,11 @@ const CustomerForm = () => {
       updateCustomer(cust).then(() => history.push('/customers'));
    }
 
+   const panes = [
+      { menuItem: 'General', render: () => <Tab.Pane><CustomerFormFields /></Tab.Pane> },
+      { menuItem: 'Dirección', render: () => <Tab.Pane><CustomerAddressFields /></Tab.Pane> },
+   ]
+
    if (loading) return <Loading content='Cargando Cliente...' />
 
    return (
@@ -73,28 +78,29 @@ const CustomerForm = () => {
             onSubmit={values => handleFormSubmit(values)}>
             {({ handleSubmit, isValid, isSubmitting, dirty, errors }) => (
                <Form onSubmit={handleSubmit} className='ui form' autoComplete='off'>
-                  <CustomerFormFields />
-                  <CustomerAddressFields />
+                  <Tab menu={{ fluid: true, vertical: true, tabular: true, pointing: true }} panes={panes} />
                   {/* <ErrorMessage
                      name='error' render={() => <Label style={{ marginBotom: 10 }} basic color='red' content={errors.error} />} /> */}
-                  <Button
-                     loading={loading}
-                     floated='left'
-                     positive
-                     type='submit'
-                     size='mini'
-                     content={<AiIcons.AiFillCheckCircle size={20} />}
-                     disabled={isSubmitting || !dirty || !isValid}
-                     title='Envíar' />
-                  <Button
-                     size='mini'
-                     negative
-                     as={Link}
-                     to='/customers'
-                     floated='left'
-                     type='button'
-                     content={<GiIcons.GiCancel size={20} />}
-                     title='Cancelar' />
+                  <div style={{ display: 'flex', justifyContent: 'center', marginTop: '10px' }}>
+                     <Button
+                        loading={loading}
+                        floated='right'
+                        positive
+                        type='submit'
+                        size='mini'
+                        content={<AiIcons.AiFillCheckCircle size={20} />}
+                        disabled={isSubmitting || !dirty || !isValid}
+                        title='Envíar' />
+                     <Button
+                        size='mini'
+                        negative
+                        as={Link}
+                        to='/customers'
+                        floated='right'
+                        type='button'
+                        content={<GiIcons.GiCancel size={20} />}
+                        title='Cancelar' />
+                  </div>
                </Form>
             )}
          </Formik >
