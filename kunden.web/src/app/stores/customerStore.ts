@@ -83,4 +83,19 @@ export default class CustomerStore {
          ? this.searchedCustomers.push(customer!)
          : this.customers.push(customer!);
    }
+
+   deleteCustomer = async (irn: string) => {
+      this.loading = true;
+      try {
+         await agent.Customers.delete(irn);
+         runInAction(() => {
+            this.customers = [...this.customers.filter(c => c.irn !== irn)];
+            this.loading = false;
+         })
+      } catch (error) {
+         this.loading = false;
+         console.log(error)
+         throw error;
+      }
+   }
 }
