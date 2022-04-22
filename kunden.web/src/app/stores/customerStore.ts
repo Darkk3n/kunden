@@ -4,6 +4,7 @@ import { Customer } from '../models/customer';
 
 export default class CustomerStore {
    loading: boolean = false;
+   submitting: boolean = false;
    customers: Customer[] = [];
    searchedCustomers: Customer[] = [];
    selectedCustomer: Customer | undefined = undefined;
@@ -13,6 +14,8 @@ export default class CustomerStore {
    }
 
    setLoading = (state: boolean) => this.loading = state;
+
+   setSubmitting = (state: boolean) => this.submitting = state;
 
    get customerList() {
       return this.customers;
@@ -52,7 +55,7 @@ export default class CustomerStore {
       return this.customers.find(c => c.irn = irn);
    }
 
-   searchParams(keywords: string[]) {
+   private searchParams(keywords: string[]) {
       const params = new URLSearchParams();
       keywords.forEach(p => params.append('searchKeys', p.toLowerCase()));
       return params;
@@ -95,28 +98,31 @@ export default class CustomerStore {
 
    createCustomer = async (customer: Customer) => {
       try {
+         this.setSubmitting(true);
          customer!.bornDate = new Date(customer!.bornDate!);
          await agent.Customers.create(customer);
          runInAction(() => {
             // this.setCustomer(customer);
-            this.setLoading(false);
+            this.setSubmitting(false);
          })
       } catch (error) {
-         this.setLoading(false);
+         this.setSubmitting(false);
          throw error;
       }
    }
 
    updateCustomer = async (customer: Customer) => {
       try {
+         this.setSubmitting(true);
          customer!.bornDate = new Date(customer!.bornDate!);
-         await agent.Customers.update(customer);
+         await agent.Customers.update(customer.irn, customer);
          runInAction(() => {
-            // this.setCustomer(customer);
-            this.setLoading(false);
+            this.customers = this.customers.filter(c => c.irn !== customer.irn);
+            this.customers.push(customer);
+            this.setSubmitting(false);
          })
       } catch (error) {
-         this.setLoading(false);
+         this.setSubmitting(false);
          throw error;
       }
    }

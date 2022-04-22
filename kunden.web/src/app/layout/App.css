@@ -160,3 +160,7 @@ body {
 div.content {
 	padding: 0 5px 5px 5px !important;
 }
+
+.ui.small.modal.transition.visible.active > .content {
+	padding: 10px 10px 10px 10px !important;
+}

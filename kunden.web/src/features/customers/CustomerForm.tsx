@@ -18,7 +18,7 @@ import CustomerFormFields from "./CustomerFormFields";
 const CustomerForm = () => {
    const history = useHistory();
    const { customerStore } = useStore();
-   const { loadCustomer, createCustomer, updateCustomer, loading } = customerStore;
+   const { loadCustomer, createCustomer, updateCustomer, loading, submitting } = customerStore;
    const { irn } = useParams<{ irn: string }>();
 
    const [customer, setCustomer] = useState<Customer>({
@@ -83,6 +83,8 @@ const CustomerForm = () => {
    ]
 
    if (loading) return <Loading content='Cargando Cliente...' />
+
+   if (submitting) return <Loading content='Guardando cambios...' />
 
    return (
       <Segment clearing>
