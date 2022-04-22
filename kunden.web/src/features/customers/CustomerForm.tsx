@@ -9,6 +9,7 @@ import { v4 as uuid } from 'uuid';
 import * as Yup from 'yup';
 import Loading from "../../app/layout/Loading";
 import { Customer } from "../../app/models/customer";
+import CustomerAdress from "../../app/models/customerAdress";
 import { useStore } from "../../app/stores/store";
 import CustomerAddressFields from "./CustomerAddressFields";
 import CustomerFormFields from "./CustomerFormFields";
@@ -47,11 +48,30 @@ const CustomerForm = () => {
    }, [irn, loadCustomer])
 
    const handleFormSubmit = (cust: Customer) => {
-      if (cust.irn.length === 0) {
-         let newCustomer = {
-            ...cust,
-            irn: uuid()
+      if (!cust.irn) {
+         let foo = cust as any;
+         let newCustomer: Customer = {
+            irn: uuid(),
+            firstName: cust.firstName,
+            lastName: cust.lastName,
+            ine: cust.ine,
+            curp: cust.curp,
+            rfc: cust.rfc,
+            bornDate: cust.bornDate,
+            activeflag: true,
+            customeraddresses: []
          };
+         let address: CustomerAdress = {
+            address1: foo.address1,
+            address2: foo.address2,
+            address3: foo.address3,
+            city: foo.city,
+            postalCode: foo.postalCode,
+            state: foo.state,
+            irn: uuid(),
+            customerIRN: newCustomer.irn
+         };
+         newCustomer.customeraddresses.push(address);
          createCustomer(newCustomer).then(() => history.push('/customers'));
       }
       updateCustomer(cust).then(() => history.push('/customers'));
