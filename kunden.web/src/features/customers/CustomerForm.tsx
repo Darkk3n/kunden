@@ -78,10 +78,7 @@ const CustomerForm = () => {
             onSubmit={values => handleFormSubmit(values)}>
             {({ handleSubmit, isValid, isSubmitting, dirty, errors }) => (
                <Form onSubmit={handleSubmit} className='ui form' autoComplete='off'>
-                  <Tab menu={{ fluid: true, vertical: true, tabular: true, pointing: true }} panes={panes} />
-                  {/* <ErrorMessage
-                     name='error' render={() => <Label style={{ marginBotom: 10 }} basic color='red' content={errors.error} />} /> */}
-                  <div style={{ display: 'flex', justifyContent: 'center', marginTop: '10px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '10px' }}>
                      <Button
                         loading={loading}
                         floated='right'
@@ -98,9 +95,13 @@ const CustomerForm = () => {
                         to='/customers'
                         floated='right'
                         type='button'
-                        content={<GiIcons.GiCancel size={20} />}
+                        content={< GiIcons.GiCancel size={20} />}
                         title='Cancelar' />
                   </div>
+                  <Tab menu={{ fluid: true, tabular: true, pointing: true }} panes={panes} />
+                  {/* <ErrorMessage
+                     name='error' render={() => <Label style={{ marginBotom: 10 }} basic color='red' content={errors.error} />} /> */}
+
                </Form>
             )}
          </Formik >
