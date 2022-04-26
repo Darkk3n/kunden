@@ -9,5 +9,5 @@ export interface Customer {
    lastName: string,
    bornDate: Date | null,
    activeflag: boolean,
-   customeraddresses: CustomerAdress[]
+   customerAdresses: CustomerAdress[]
 }

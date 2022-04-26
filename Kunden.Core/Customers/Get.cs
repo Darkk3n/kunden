@@ -1,11 +1,12 @@
 ﻿using Kunden.Domain.Customers;
+using Kunden.Persistence.Customers;
 using Kunden.Persistence.Repository;
 using MediatR;
 
 namespace Kunden.Core.Customers
 {
-	public class Get
-	{
+   public class Get
+   {
       public class Command : IRequest<Customer>
       {
          public Guid IRN { get; set; }
@@ -13,16 +14,16 @@ namespace Kunden.Core.Customers
 
       public class GetCommandHandler : IRequestHandler<Command, Customer>
       {
-         readonly IAsyncRespository<Customer> asyncRespository;
+         readonly ICustomerRepository customerRepo;
 
-         public GetCommandHandler(IAsyncRespository<Customer> asyncRespository)
+         public GetCommandHandler(ICustomerRepository customerRepo)
          {
-            this.asyncRespository = asyncRespository;
+            this.customerRepo = customerRepo;
          }
 
          public async Task<Customer> Handle(Command request, CancellationToken cancellationToken)
          {
-            return await asyncRespository.GetByIdAsync(request.IRN);
+            return await customerRepo.GetByIdAsync(request.IRN);
          }
       }
    }

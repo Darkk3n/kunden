@@ -36,6 +36,7 @@ export default class CustomerStore {
       this.setLoading(true);
       try {
          let customer = await agent.Customers.details(irn);
+         console.log(customer)
          if (!editMode)
             this.setCustomer(customer);
          runInAction(() => {
@@ -48,7 +49,6 @@ export default class CustomerStore {
          this.setLoading(false);
          throw error;
       }
-      // }
    }
 
    private getCustomer(irn: string) {
@@ -117,8 +117,9 @@ export default class CustomerStore {
          customer!.bornDate = new Date(customer!.bornDate!);
          await agent.Customers.update(customer.irn, customer);
          runInAction(() => {
-            this.customers = this.customers.filter(c => c.irn !== customer.irn);
-            this.customers.push(customer);
+            this.getAllCustomers();
+            // this.customers = this.customers.filter(c => c.irn !== customer.irn);
+            // this.customers.push(customer);
             this.setSubmitting(false);
          })
       } catch (error) {

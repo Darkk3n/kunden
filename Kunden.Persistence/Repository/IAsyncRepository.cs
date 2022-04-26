@@ -2,10 +2,10 @@
 
 namespace Kunden.Persistence.Repository
 {
-	public interface IAsyncRespository<T> where T : class
+   public interface IAsyncRespository<T> where T : class
    {
       Task<T> GetByIdAsync(Guid guid);
-      Task<IReadOnlyList<T>> GetAllAsync();
+      Task<ICollection<T>> GetAllAsync();
       Task<T> AddAsync(T entity);
       Task UpdateAsync(T entity);
       Task DeleteAsync(T entity);

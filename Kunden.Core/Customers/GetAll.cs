@@ -1,27 +1,28 @@
 ﻿using Kunden.Domain.Customers;
+using Kunden.Persistence.Customers;
 using Kunden.Persistence.Repository;
 using MediatR;
 
 namespace Kunden.Core.Customers
 {
-	public class GetAll
-	{
-      public class Command : IRequest<IEnumerable<Customer>>
+   public class GetAll
+   {
+      public class Command : IRequest<ICollection<Customer>>
       {
       }
 
-      public class GetAllCommandHandler : IRequestHandler<Command, IEnumerable<Customer>>
+      public class GetAllCommandHandler : IRequestHandler<Command, ICollection<Customer>>
       {
-         readonly IAsyncRespository<Customer> asyncRespository;
+         readonly ICustomerRepository customerRepo;
 
-         public GetAllCommandHandler(IAsyncRespository<Customer> asyncRespository)
+         public GetAllCommandHandler(ICustomerRepository customerRepo)
          {
-            this.asyncRespository = asyncRespository;
+            this.customerRepo = customerRepo;
          }
 
-         public async Task<IEnumerable<Customer>> Handle(Command request, CancellationToken cancellationToken)
+         public async Task<ICollection<Customer>> Handle(Command request, CancellationToken cancellationToken)
          {
-            return await asyncRespository.GetAllAsync();
+            return await customerRepo.GetAllAsync();
          }
       }
    }
