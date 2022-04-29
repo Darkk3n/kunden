@@ -8,7 +8,7 @@ import { Button, Header, Segment, Tab } from "semantic-ui-react";
 import { v4 as uuid } from 'uuid';
 import * as Yup from 'yup';
 import Loading from "../../app/layout/Loading";
-import { Customer } from "../../app/models/customer";
+import { Customer, CustomerFormInput } from "../../app/models/customer";
 import CustomerAdress from "../../app/models/customerAdress";
 import { useStore } from "../../app/stores/store";
 import CustomerAddressFields from "./CustomerAddressFields";
@@ -21,7 +21,7 @@ const CustomerForm = () => {
    const { loadCustomer, createCustomer, updateCustomer, loading, submitting } = customerStore;
    const { irn } = useParams<{ irn: string }>();
 
-   const [customer, setCustomer] = useState<Customer>({
+   const [customer, setCustomer] = useState<CustomerFormInput>({
       irn: '',
       ine: '',
       curp: '',
@@ -30,7 +30,14 @@ const CustomerForm = () => {
       lastName: '',
       bornDate: null,
       activeflag: true,
-      customerAdresses: []
+      addressirn: '',
+      customerIRN: '',
+      address1: '',
+      address2: '',
+      address3: '',
+      city: '',
+      state: '',
+      postalCode: ''
    });
 
    const validations = Yup.object({
@@ -48,13 +55,36 @@ const CustomerForm = () => {
       postalCode: Yup.string().required('Campo requerido')
    })
 
-   useEffect(() => {
-      if (irn)
-         loadCustomer(irn, true).then(c => setCustomer(c!));
-   }, [irn, loadCustomer])
+   const [value, setValue] = useState(0); // integer state
 
-   const handleFormSubmit = (cust: Customer) => {
-      let foo = cust as any;
+   const forceUpdate = () => {
+      console.log('paso aquí')
+      setValue(value => value + 1); // update the state to force render
+   }
+
+   useEffect(() => {
+      if (irn) {
+         loadCustomer(irn, true)
+            .then(c => {
+               customer.firstName = c.firstName;
+               customer.lastName = c.lastName;
+               customer.ine = c.ine;
+               customer.curp = c.curp;
+               customer.rfc = c.rfc;
+               customer.bornDate = c.bornDate;
+               let address = c.customerAdresses[0];
+               customer.address1 = address.address1;
+               customer.address2 = address.address2;
+               customer.address3 = address.address3;
+               customer.city = address.city;
+               customer.state = address.state;
+               customer.postalCode = address.postalCode;
+            });
+         forceUpdate();
+      }
+   }, [irn, loadCustomer, customer])
+
+   const handleFormSubmit = (cust: CustomerFormInput) => {
       if (cust.irn.length === 0) {
          let newCustomer: Customer = {
             irn: uuid(),
@@ -68,12 +98,12 @@ const CustomerForm = () => {
             customerAdresses: []
          };
          let address: CustomerAdress = {
-            address1: foo.address1,
-            address2: foo.address2,
-            address3: foo.address3,
-            city: foo.city,
-            postalCode: foo.postalCode,
-            state: foo.state,
+            address1: cust.address1,
+            address2: cust.address2,
+            address3: cust.address3,
+            city: cust.city,
+            postalCode: cust.postalCode,
+            state: cust.state,
             irn: uuid(),
             customerIRN: newCustomer.irn
          };
@@ -81,31 +111,8 @@ const CustomerForm = () => {
          createCustomer(newCustomer).then(() => history.push('/customers'));
       }
       else {
-         if (cust.customerAdresses === null)
-            cust.customerAdresses = []
-         if (cust.customerAdresses.length === 0) {
-            let address: CustomerAdress = {
-               address1: foo.address1,
-               address2: foo.address2,
-               address3: foo.address3,
-               city: foo.city,
-               postalCode: foo.postalCode,
-               state: foo.state,
-               irn: uuid(),
-               customerIRN: cust.irn
-            };
-            cust.customerAdresses.push(address);
-         }
-         else {
-            let existingAddress = cust.customerAdresses[0];
-            existingAddress.address1 = foo.address1;
-            existingAddress.address2 = foo.address2;
-            existingAddress.address3 = foo.address3;
-            existingAddress.city = foo.city;
-            existingAddress.postalCode = foo.postalCode;
-            existingAddress.state = foo.state;
-         }
-         updateCustomer(cust).then(() => history.push('/customers'));
+
+         // updateCustomer(cust).then(() => history.push('/customers'));
       }
    }
 

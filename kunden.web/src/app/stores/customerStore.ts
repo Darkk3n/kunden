@@ -36,7 +36,6 @@ export default class CustomerStore {
       this.setLoading(true);
       try {
          let customer = await agent.Customers.details(irn);
-         console.log(customer)
          if (!editMode)
             this.setCustomer(customer);
          runInAction(() => {
