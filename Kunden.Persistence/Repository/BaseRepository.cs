@@ -40,7 +40,7 @@ namespace Kunden.Persistence.Repository
       {
          try
          {
-            _dbContext.Entry(entity).State = EntityState.Modified;
+            _dbContext.Update(entity);
             await _dbContext.SaveChangesAsync();
          }
          catch (Exception ex)

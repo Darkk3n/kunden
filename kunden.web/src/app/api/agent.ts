@@ -3,6 +3,7 @@ import { Customer } from '../models/customer';
 import { LoginUser } from '../models/loginUser';
 import { RegisterUser } from '../models/registerUser';
 import { store } from '../stores/store';
+import { CustomerFormInput } from './../models/customer';
 
 axios.defaults.baseURL = 'http://localhost:5199/api';
 
@@ -67,7 +68,7 @@ const Authentication = {
 
 const Customers = {
    getAll: () => requests.get<Customer[]>('/customers/getAll'),
-   details: (irn: string) => requests.get<Customer>(`customers/${irn}`),
+   details: (irn: string) => requests.get<CustomerFormInput>(`customers/${irn}`),
    search: (searchKeys: URLSearchParams) => axios.get<Customer[]>('/customersearch/search', { params: searchKeys }).then(responseBody),
    delete: (irn: string) => axios.delete<void>(`/customers/${irn}`),
    create: (customer: Customer) => axios.post<void>('/customers', customer),

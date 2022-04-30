@@ -15,7 +15,7 @@ namespace Kunden.Api.Customers
          return Ok(await Mediator.Send(new GetAll.Command { }));
       }
 
-      [HttpGet("{IRN}")]
+      [HttpGet("{irn}")]
       public async Task<IActionResult> Get(Guid irn)
       {
          return Ok(await Mediator.Send(new Get.Command { IRN = irn }));
@@ -27,7 +27,7 @@ namespace Kunden.Api.Customers
          return Ok(await Mediator.Send(new Create.Command { Customer = customer }));
       }
 
-      [HttpPut("{IRN}")]
+      [HttpPut("{irn}")]
       public async Task<IActionResult> Put(Customer customer)
       {
          return Ok(await Mediator.Send(new Update.Command { Customer = customer }));

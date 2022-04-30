@@ -55,34 +55,11 @@ const CustomerForm = () => {
       postalCode: Yup.string().required('Campo requerido')
    })
 
-   const [value, setValue] = useState(0); // integer state
-
-   const forceUpdate = () => {
-      console.log('paso aquí')
-      setValue(value => value + 1); // update the state to force render
-   }
-
    useEffect(() => {
       if (irn) {
-         loadCustomer(irn, true)
-            .then(c => {
-               customer.firstName = c.firstName;
-               customer.lastName = c.lastName;
-               customer.ine = c.ine;
-               customer.curp = c.curp;
-               customer.rfc = c.rfc;
-               customer.bornDate = c.bornDate;
-               let address = c.customerAdresses[0];
-               customer.address1 = address.address1;
-               customer.address2 = address.address2;
-               customer.address3 = address.address3;
-               customer.city = address.city;
-               customer.state = address.state;
-               customer.postalCode = address.postalCode;
-            });
-         forceUpdate();
+         loadCustomer(irn, true).then(c => setCustomer(c));
       }
-   }, [irn, loadCustomer, customer])
+   }, [irn, loadCustomer])
 
    const handleFormSubmit = (cust: CustomerFormInput) => {
       if (cust.irn.length === 0) {
@@ -111,8 +88,29 @@ const CustomerForm = () => {
          createCustomer(newCustomer).then(() => history.push('/customers'));
       }
       else {
-
-         // updateCustomer(cust).then(() => history.push('/customers'));
+         let existingCust: Customer = {
+            irn: cust.irn,
+            firstName: cust.firstName,
+            lastName: cust.lastName,
+            ine: cust.ine,
+            curp: cust.curp,
+            rfc: cust.rfc,
+            bornDate: cust.bornDate,
+            activeflag: true,
+            customerAdresses: []
+         };
+         let address: CustomerAdress = {
+            address1: cust.address1,
+            address2: cust.address2,
+            address3: cust.address3,
+            city: cust.city,
+            postalCode: cust.postalCode,
+            state: cust.state,
+            irn: cust.addressirn,
+            customerIRN: existingCust.irn
+         };
+         existingCust.customerAdresses.push(address);
+         updateCustomer(existingCust).then(() => history.push('/customers'));
       }
    }
 
