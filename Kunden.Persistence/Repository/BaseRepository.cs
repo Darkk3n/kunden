@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Kunden.Persistence.Repository
 {
-	public class BaseRepository<T> : IAsyncRespository<T> where T : class
+   public class BaseRepository<T> : IAsyncRespository<T> where T : class
    {
       protected readonly KundenDataContext _dbContext;
 
@@ -17,7 +17,7 @@ namespace Kunden.Persistence.Repository
          return await _dbContext.Set<T>().FindAsync(guid);
       }
 
-      public async Task<IReadOnlyList<T>> GetAllAsync()
+      public virtual async Task<ICollection<T>> GetAllAsync()
       {
          return await _dbContext.Set<T>().ToListAsync();
       }
@@ -40,7 +40,7 @@ namespace Kunden.Persistence.Repository
       {
          try
          {
-            _dbContext.Entry(entity).State = EntityState.Modified;
+            _dbContext.Update(entity);
             await _dbContext.SaveChangesAsync();
          }
          catch (Exception ex)
@@ -55,9 +55,9 @@ namespace Kunden.Persistence.Repository
          await _dbContext.SaveChangesAsync();
       }
 
-		public async Task<T> FindAsync(Expression<Func<T, bool>> predicate)
-		{
+      public async Task<T> FindAsync(Expression<Func<T, bool>> predicate)
+      {
          return await _dbContext.Set<T>().SingleOrDefaultAsync(predicate);
-		}
-	}
+      }
+   }
 }

@@ -1,6 +1,7 @@
 import { makeAutoObservable, runInAction } from 'mobx';
 import agent from '../api/agent';
 import { Customer } from '../models/customer';
+import { CustomerFormInput } from './../models/customer';
 
 export default class CustomerStore {
    loading: boolean = false;
@@ -26,6 +27,7 @@ export default class CustomerStore {
       try {
          const customers = await agent.Customers.getAll();
          customers.forEach(c => this.setCustomer(c));
+         this.customers.sort((a, b) => a.firstName.localeCompare(b.firstName));
          this.setLoading(false);
       } catch (error) {
          throw error;
@@ -36,11 +38,10 @@ export default class CustomerStore {
       this.setLoading(true);
       try {
          let customer = await agent.Customers.details(irn);
-         if (!editMode)
-            this.setCustomer(customer);
-         runInAction(() => {
-            this.selectedCustomer = customer;
-         });
+         if (!editMode) {
+            let convertedCustomer = this.convertCustomer(customer)
+            this.setCustomer(convertedCustomer);
+         }
          this.setLoading(false);
          return customer;
       }
@@ -48,7 +49,17 @@ export default class CustomerStore {
          this.setLoading(false);
          throw error;
       }
-      // }
+   }
+
+   private convertCustomer(input: CustomerFormInput) {
+      return {
+         firstName: input.firstName,
+         lastName: input.lastName,
+         bornDate: input.bornDate,
+         ine: input.ine,
+         rfc: input.rfc,
+         curp: input.curp,
+      } as Customer
    }
 
    private getCustomer(irn: string) {
@@ -87,6 +98,7 @@ export default class CustomerStore {
          await agent.Customers.delete(irn);
          runInAction(() => {
             this.customers = [...this.customers.filter(c => c.irn !== irn)];
+            this.customers.sort((a, b) => a.firstName.localeCompare(b.firstName))
             this.loading = false;
          })
       } catch (error) {
@@ -102,7 +114,8 @@ export default class CustomerStore {
          customer!.bornDate = new Date(customer!.bornDate!);
          await agent.Customers.create(customer);
          runInAction(() => {
-            // this.setCustomer(customer);
+            this.customers.push(customer);
+            this.customers.sort((a, b) => a.firstName.localeCompare(b.firstName))
             this.setSubmitting(false);
          })
       } catch (error) {
@@ -117,8 +130,10 @@ export default class CustomerStore {
          customer!.bornDate = new Date(customer!.bornDate!);
          await agent.Customers.update(customer.irn, customer);
          runInAction(() => {
-            this.customers = this.customers.filter(c => c.irn !== customer.irn);
+            // this.getAllCustomers();
+            this.customers = [...this.customers.filter(c => c.irn !== customer.irn)];
             this.customers.push(customer);
+            this.customers.sort((a, b) => a.firstName.localeCompare(b.firstName))
             this.setSubmitting(false);
          })
       } catch (error) {
