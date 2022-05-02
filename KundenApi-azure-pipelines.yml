@@ -12,7 +12,7 @@ pool:
   vmImage: 'windows-latest'
 
 variables:
-  solution: 'Kunden.sln'
+  solution: 'Kunden.Api.sln'
   buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
 
