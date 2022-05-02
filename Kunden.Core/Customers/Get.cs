@@ -6,12 +6,12 @@ namespace Kunden.Core.Customers
 {
    public class Get
    {
-      public class Command : IRequest<CustomerAndAddressDto>
+      public class Command : IRequest<CustomerAddressDto>
       {
          public Guid IRN { get; set; }
       }
 
-      public class GetCommandHandler : IRequestHandler<Command, CustomerAndAddressDto>
+      public class GetCommandHandler : IRequestHandler<Command, CustomerAddressDto>
       {
          readonly ICustomerRepository customerRepo;
 
@@ -20,12 +20,12 @@ namespace Kunden.Core.Customers
             this.customerRepo = customerRepo;
          }
 
-         public async Task<CustomerAndAddressDto> Handle(Command request, CancellationToken cancellationToken)
+         public async Task<CustomerAddressDto> Handle(Command request, CancellationToken cancellationToken)
          {
             var cust = await customerRepo.GetByIdAsync(request.IRN);
             var address = cust.CustomerAdresses.First();
 
-            return new CustomerAndAddressDto
+            return new CustomerAddressDto
             {
                IRN = cust.IRN,
                FirstName = cust.FirstName,

@@ -1,6 +1,6 @@
 namespace Kunden.Core.Dtos
 {
-   public class CustomerAndAddressDto
+   public class CustomerAddressDto
    {
       public Guid IRN { get; set; }
 
