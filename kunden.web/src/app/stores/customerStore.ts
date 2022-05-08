@@ -26,9 +26,11 @@ export default class CustomerStore {
       this.setLoading(true);
       try {
          const customers = await agent.Customers.getAll();
-         customers.forEach(c => this.setCustomer(c));
-         this.customers.sort((a, b) => a.firstName.localeCompare(b.firstName));
-         this.setLoading(false);
+         runInAction(() => {
+            customers.forEach(c => this.setCustomer(c));
+            this.customers.sort((a, b) => a.firstName.localeCompare(b.firstName));
+            this.setLoading(false);
+         })
       } catch (error) {
          throw error;
       }
@@ -139,6 +141,31 @@ export default class CustomerStore {
       } catch (error) {
          this.setSubmitting(false);
          throw error;
+      }
+   }
+
+   sortCustomers = (value: string | undefined) => {
+      switch (value) {
+         case 'firstName':
+            this.customers.sort((a, b) => a.firstName.localeCompare(b.firstName))
+            break;
+         case 'lastName':
+            this.customers.sort((a, b) => a.lastName.localeCompare(b.lastName))
+            break;
+         case 'ine':
+            this.customers.sort((a, b) => a.ine.localeCompare(b.ine))
+            break;
+         case 'curp':
+            this.customers.sort((a, b) => a.curp.localeCompare(b.curp))
+            break;
+         case 'rfc':
+            this.customers.sort((a, b) => a.rfc.localeCompare(b.rfc))
+            break;
+         case 'bornDate':
+            this.customers.sort((a, b) => b.bornDate!.getDate() - a.bornDate!.getDate())
+            break;
+         default:
+            break;
       }
    }
 }

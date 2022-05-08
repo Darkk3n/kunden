@@ -135,6 +135,7 @@ body {
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	flex-direction: column;
 }
 .ui.container.home-footer {
 	display: flex;
@@ -163,4 +164,13 @@ div.content {
 
 .ui.small.modal.transition.visible.active > .content {
 	padding: 10px 10px 10px 10px !important;
+}
+
+.customer-search-bar {
+	margin-top: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	align-content: center;
+	column-gap: 5px;
 }
