@@ -5,6 +5,7 @@ import { Button, Header } from "semantic-ui-react";
 import Loading from "../../app/layout/Loading";
 import { useStore } from "../../app/stores/store";
 import CustomerComponent from "./CustomerComponent";
+import CustomerFilter from "./CustomerFilter";
 
 const CustomerList = () => {
    const { customerStore } = useStore();
@@ -24,6 +25,7 @@ const CustomerList = () => {
          <div className='customer-header'>
             <Button as={NavLink} to='/createCustomer' positive content='Agregar Cliente' />
          </div>
+         <CustomerFilter />
          <div className='list-container'>
             {customerList.map(c => (<CustomerComponent key={c.irn} c={c} isSearch={false} />))}
          </div >
