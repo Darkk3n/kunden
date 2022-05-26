@@ -7,7 +7,7 @@ import Loading from "../../app/layout/Loading";
 import { useStore } from "../../app/stores/store";
 import CustomerComponent from "./CustomerComponent";
 import CustomerFilter from "./CustomerFilter";
-
+import './CustomerList.css';
 
 const CustomerList = () => {
    const { customerStore } = useStore();

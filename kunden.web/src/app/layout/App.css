@@ -50,43 +50,12 @@ body {
 	flex: 33.33%;
 }
 
-.list-container {
-	display: grid;
-	grid-template-columns: repeat(3, 400px);
-	grid-auto-rows: 30;
-	column-gap: 20;
-	row-gap: 10;
-	padding-left: 20px;
-	align-content: center;
-	justify-content: center;
-}
-
-.search-container {
-	background-color: lightgray;
-	display: grid;
-	grid-template-columns: repeat(3, 400px);
-	grid-auto-rows: 30;
-	column-gap: 10px;
-	row-gap: 70px;
-	padding-left: 20px;
-	align-content: center;
-	justify-content: center;
-}
-
 .ui.fluid.positive.right.floated.button#login-submit {
 	margin-bottom: 18px;
 }
 
 .ui.fluid.positive.right.floated.button#register-submit {
 	margin-bottom: 16px;
-}
-
-.customer-header {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	flex-direction: row;
-	margin-top: 10px;
 }
 
 .ui.container.home-footer {
@@ -116,19 +85,4 @@ div.content {
 
 .ui.small.modal.transition.visible.active > .content {
 	padding: 10px 10px 10px 10px !important;
-}
-
-.customer-search-bar {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	align-content: center;
-}
-hr.rounded {
-	border-top: 8px solid #bbb;
-	border-radius: 5px;
-	-webkit-border-radius: 5px;
-	-moz-border-radius: 5px;
-	-ms-border-radius: 5px;
-	-o-border-radius: 5px;
 }
