@@ -25,7 +25,7 @@ const CustomerFilter = () => {
          {/* <label>Filtrar por: </label>
          <Input placeholder='Filtrar...' onChange={(e: FormEvent<HTMLInputElement>) => handleFilter(e.currentTarget.value)} size='small' />
          <label>Ordenar por:</label> */}
-         <Select isSearchable options={filterOpts} placeholder='Filtro' onChange={(newValue) => handleChange(newValue?.value)} />
+         <Select isSearchable options={filterOpts} placeholder='Ordenar por' onChange={(newValue) => handleChange(newValue?.value)} />
       </div>
    )
 }
