@@ -10,10 +10,10 @@ interface Props {
 
 const Searcher = ({ searchClick, setQuery }: Props) => {
    return (
-      <form onSubmit={searchClick}>
+      <form onSubmit={searchClick} autoComplete='on'>
          <div className='search-header'>
             <BsIcons.BsSearch size={15} />
-            <input title='Use palaras o nombres completos. Por ejemplo: 1.- John Doe 2.- Doe' onChange={e => setQuery(e)}></input>
+            <input name="search" autoComplete="on" type='text' title='Use palaras o nombres completos. Por ejemplo: 1.- John Doe 2.- Doe' onChange={e => setQuery(e)} />
             <IoIcons.IoMdMic size={20} />
          </div >
       </form>
