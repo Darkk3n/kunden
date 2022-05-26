@@ -52,7 +52,7 @@ const CustomerForm = () => {
       address3: Yup.string().required('Campo requerido'),
       city: Yup.string().required('Campo requerido'),
       state: Yup.string().required('Campo requerido'),
-      postalCode: Yup.string().required('Campo requerido')
+      postalCode: Yup.string().length(5, 'Código postal debe contener 5 caracteres').required('Campo requerido')
    })
 
    useEffect(() => {
