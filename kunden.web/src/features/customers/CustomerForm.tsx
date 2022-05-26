@@ -49,7 +49,6 @@ const CustomerForm = () => {
       bornDate: Yup.date().required('Campo requerido').nullable(),
       address1: Yup.string().required('Campo requerido'),
       address2: Yup.string().required('Campo requerido'),
-      address3: Yup.string().required('Campo requerido'),
       city: Yup.string().required('Campo requerido'),
       state: Yup.string().required('Campo requerido'),
       postalCode: Yup.string().length(5, 'Código postal debe contener 5 caracteres').required('Campo requerido')
