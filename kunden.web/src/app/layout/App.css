@@ -135,7 +135,8 @@ body {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	flex-direction: column;
+	flex-direction: row;
+	margin-top: 10px;
 }
 .ui.container.home-footer {
 	display: flex;
@@ -167,10 +168,16 @@ div.content {
 }
 
 .customer-search-bar {
-	margin-top: 10px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	align-content: center;
-	column-gap: 5px;
+}
+hr.rounded {
+	border-top: 8px solid #bbb;
+	border-radius: 5px;
+	-webkit-border-radius: 5px;
+	-moz-border-radius: 5px;
+	-ms-border-radius: 5px;
+	-o-border-radius: 5px;
 }
