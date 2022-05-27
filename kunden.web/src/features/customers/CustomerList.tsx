@@ -1,11 +1,13 @@
 import { observer } from "mobx-react-lite";
 import React, { useEffect } from "react";
+import * as MdIcons from 'react-icons/md';
 import { NavLink } from "react-router-dom";
 import { Button, Header } from "semantic-ui-react";
 import Loading from "../../app/layout/Loading";
 import { useStore } from "../../app/stores/store";
 import CustomerComponent from "./CustomerComponent";
 import CustomerFilter from "./CustomerFilter";
+import './CustomerList.css';
 
 const CustomerList = () => {
    const { customerStore } = useStore();
@@ -22,10 +24,11 @@ const CustomerList = () => {
    return (
       <>
          <Header textAlign="center" as='h1'>Clientes</Header>
+         <hr className='rounded' />
          <div className='customer-header'>
-            <Button as={NavLink} to='/createCustomer' positive content='Agregar Cliente' />
+            <Button as={NavLink} to='/createCustomer' positive content=' Nuevo' icon={<MdIcons.MdPersonAdd size={17} style={{ verticalAlign: 'bottom' }} />} />
+            <CustomerFilter />
          </div>
-         <CustomerFilter />
          <div className='list-container'>
             {customerList.map(c => (<CustomerComponent key={c.irn} c={c} isSearch={false} />))}
          </div >

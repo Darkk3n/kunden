@@ -5,6 +5,7 @@ import Loading from "../../app/layout/Loading";
 import { Customer } from "../../app/models/customer";
 import { useStore } from "../../app/stores/store";
 import CustomerComponent from "../customers/CustomerComponent";
+import './Finder.css';
 import Searcher from "./Searcher";
 
 const Finder = () => {

@@ -34,8 +34,8 @@ const LoginForm = () => {
             {({ handleSubmit, errors }) => (
                <Form id='login-form' className='ui form' onSubmit={handleSubmit}>
                   <Header as='h1' textAlign='center' >Kunden</Header>
-                  <label className='field-label'>Usuario</label>
-                  <KundenTextInput name='email' placeholder="Usuario" />
+                  <label className='field-label'>Email</label>
+                  <KundenTextInput name='email' placeholder="Email" />
                   <label className='field-label'>Contraseña</label>
                   <KundenTextInput name='password' placeholder="Contraseña" type='password' />
                   <ErrorMessage

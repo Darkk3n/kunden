@@ -50,79 +50,6 @@ body {
 	flex: 33.33%;
 }
 
-.list-container {
-	display: grid;
-	grid-template-columns: repeat(3, 400px);
-	grid-auto-rows: 30;
-	column-gap: 20;
-	row-gap: 10;
-	padding-left: 20px;
-	align-content: center;
-	justify-content: center;
-}
-
-.search-container {
-	background-color: lightgray;
-	display: grid;
-	grid-template-columns: repeat(3, 400px);
-	grid-auto-rows: 30;
-	column-gap: 10px;
-	row-gap: 70px;
-	padding-left: 20px;
-	align-content: center;
-	justify-content: center;
-}
-
-.search-header {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	flex-direction: row;
-}
-
-.search-header input[type="text"]::placeholder {
-	/* Firefox, Chrome, Opera */
-	padding-left: 3px;
-}
-
-.search-header input {
-	height: 35px;
-	border: none;
-	width: 500px;
-	font-size: 16px;
-	outline: none;
-	border-radius: 8px;
-	-webkit-border-radius: 8px;
-	-moz-border-radius: 8px;
-	-ms-border-radius: 8px;
-	-o-border-radius: 8px;
-}
-
-.search-button {
-	height: 30px;
-	box-shadow: inset 0px 1px 0px 0px #bbdaf7;
-	background-color: #79bbff;
-	border: 1px solid #84bbf3;
-	display: inline-block;
-	cursor: pointer;
-	color: #ffffff;
-	margin-left: 5px;
-	padding: 3px 10px;
-	border-radius: 8px;
-	-webkit-border-radius: 8px;
-	-moz-border-radius: 8px;
-	-ms-border-radius: 8px;
-	-o-border-radius: 8px;
-}
-.search-button:hover {
-	background: linear-gradient(to bottom, #378de5 5%, #79bbff 100%);
-	background-color: #378de5;
-}
-.search-button:active {
-	position: relative;
-	top: 1px;
-}
-
 .ui.fluid.positive.right.floated.button#login-submit {
 	margin-bottom: 18px;
 }
@@ -131,12 +58,6 @@ body {
 	margin-bottom: 16px;
 }
 
-.customer-header {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	flex-direction: column;
-}
 .ui.container.home-footer {
 	display: flex;
 	align-items: center;
@@ -164,13 +85,4 @@ div.content {
 
 .ui.small.modal.transition.visible.active > .content {
 	padding: 10px 10px 10px 10px !important;
-}
-
-.customer-search-bar {
-	margin-top: 10px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	align-content: center;
-	column-gap: 5px;
 }

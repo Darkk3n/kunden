@@ -5,12 +5,12 @@ import KundenTextInput from "../../app/common/form/KundenTextInput";
 const CustomerAddressFields = () => {
    return (
       <Segment secondary>
-         <label>Dirección 1</label>
-         <KundenTextInput placeholder='Dirección 1' name='address1' />
-         <label>Dirección 2</label>
-         <KundenTextInput placeholder='Dirección 2' name='address2' />
-         <label>Dirección 3</label>
-         <KundenTextInput placeholder='Dirección 3' name='address3' />
+         <label>Calle</label>
+         <KundenTextInput placeholder='Calle' name='address1' />
+         <label>Colonia</label>
+         <KundenTextInput placeholder='Colonia' name='address2' />
+         <label>Referencias</label>
+         <KundenTextInput placeholder='Referencias' name='address3' />
          <label>Ciudad</label>
          <KundenTextInput placeholder='Ciudad' name='city' />
          <label>Estado</label>
