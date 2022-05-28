@@ -37,7 +37,7 @@ const Menu = () => {
       },
       {
          title: 'Calificaciones',
-         path: '/config',
+         path: '/score',
          icon: <AiIcons.AiOutlineStar />,
          cName: 'nav-text'
       },
