@@ -44,9 +44,9 @@ const CustomerComponent = ({ c, isSearch }: Props) => {
                <Item>
                   {isSearch ? (
                      <>
-                        <Rating disabled size='huge' icon='star' defaultRating={3} maxRating={5} />
                         <Item.Content>
                            <Button size='mini' color='blue' floated='left' content={<AiIcons.AiFillInfoCircle size={20} title='Más información...' />} />
+                           <Rating disabled size='huge' icon='star' defaultRating={3} maxRating={5} />
                         </Item.Content>
                      </>
                   ) : (

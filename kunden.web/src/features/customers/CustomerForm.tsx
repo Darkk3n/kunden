@@ -13,6 +13,7 @@ import CustomerAdress from "../../app/models/customerAdress";
 import { useStore } from "../../app/stores/store";
 import CustomerAddressFields from "./CustomerAddressFields";
 import CustomerFormFields from "./CustomerFormFields";
+import CustomerScore from "./CustomerScore";
 
 
 const CustomerForm = () => {
@@ -117,6 +118,10 @@ const CustomerForm = () => {
       { menuItem: 'General', render: () => <Tab.Pane><CustomerFormFields /></Tab.Pane> },
       { menuItem: 'Dirección', render: () => <Tab.Pane><CustomerAddressFields /></Tab.Pane> },
    ]
+
+   if (irn) {
+      panes.push({ menuItem: 'Calificaciones', render: () => <Tab.Pane><CustomerScore /></Tab.Pane> })
+   }
 
    if (loading) return <Loading content='Cargando Cliente...' />
 
