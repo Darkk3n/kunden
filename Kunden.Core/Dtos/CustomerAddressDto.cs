@@ -14,7 +14,7 @@ namespace Kunden.Core.Dtos
 
       public string LastName { get; set; }
 
-      public DateTime BornDate { get; set; }
+      public DateOnly BornDate { get; set; }
 
       //Address
       public Guid CustomerIRN { get; set; }

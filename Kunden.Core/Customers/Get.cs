@@ -23,6 +23,7 @@ namespace Kunden.Core.Customers
          public async Task<CustomerAddressDto> Handle(Command request, CancellationToken cancellationToken)
          {
             var cust = await customerRepo.GetByIdAsync(request.IRN);
+            var bornDateOnly = new DateOnly(cust.BornDate.Year, cust.BornDate.Month, cust.BornDate.Day);
             var address = cust.CustomerAdresses.First();
 
             return new CustomerAddressDto
@@ -30,7 +31,7 @@ namespace Kunden.Core.Customers
                IRN = cust.IRN,
                FirstName = cust.FirstName,
                LastName = cust.LastName,
-               BornDate = cust.BornDate,
+               BornDate = bornDateOnly,
                INE = cust.INE,
                RFC = cust.RFC,
                CURP = cust.CURP,
