@@ -13,8 +13,12 @@ builder.Services.AddCors(opt =>
 });
 // Add services to the container.
 
-builder.Services.AddControllers().AddJsonOptions(x =>
-                x.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles); ;
+builder.Services.AddControllers()
+   .AddJsonOptions(x =>
+            {
+               x.JsonSerializerOptions.Converters.Add(new DateOnlyConverter("dd/MM/yyyy"));
+               x.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+            });
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
