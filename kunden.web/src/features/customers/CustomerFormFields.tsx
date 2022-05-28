@@ -21,7 +21,7 @@ const CustomerFormFields = () => {
          <KundenDateInput
             placeholderText="Fecha de Nacimiento"
             name='bornDate'
-            dateFormat='dd/MM/yyyy'
+            dateFormat='yyyy/MM/dd'
          />
       </Segment >
    )
