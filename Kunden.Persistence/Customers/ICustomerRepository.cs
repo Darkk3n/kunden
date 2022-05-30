@@ -5,6 +5,6 @@ namespace Kunden.Persistence.Customers
 {
    public interface ICustomerRepository : IAsyncRespository<Customer>
    {
-
+      Task<ICollection<CustomerRate>> GetAllRatesAsync(Guid customerIRN);
    }
 }

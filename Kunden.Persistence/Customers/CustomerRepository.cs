@@ -16,12 +16,22 @@ namespace Kunden.Persistence.Customers
 
       public override async Task<ICollection<Customer>> GetAllAsync() => await context.Customers.Include(r => r.CustomerAdresses).ToListAsync();
 
+
       public override async Task<Customer> GetByIdAsync(Guid guid)
       {
          return await context.Customers
          .Include(r => r.CustomerAdresses)
          .Where(c => c.IRN == guid)
          .FirstOrDefaultAsync();
+      }
+
+      public async Task<ICollection<CustomerRate>> GetAllRatesAsync(Guid customerIRN)
+      {
+         var customer = await context.Customers
+         .Include(r => r.CustomerRates)
+         .Where(c => c.IRN == customerIRN)
+         .FirstOrDefaultAsync();
+         return customer.CustomerRates;
       }
    }
 }
