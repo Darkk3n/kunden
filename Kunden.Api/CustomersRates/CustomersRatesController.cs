@@ -1,0 +1,24 @@
+﻿using Kunden.Api.Shared;
+using Kunden.Core.CustomersRates;
+using Kunden.Domain.Customers;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Kunden.Api.CustomersRates
+{
+   [ApiController]
+   [Route("api/[controller]")]
+   public class CustomersRatesController : BaseController
+   {
+      [HttpGet(nameof(GetAll))]
+      public async Task<IActionResult> GetAll(Guid customerIRN)
+      {
+         return Ok(await Mediator.Send(new GetAll.Command { CustomerIRN = customerIRN }));
+      }
+
+      [HttpPost]
+      public async Task<IActionResult> Create(CustomerRate customerRate)
+      {
+         return Ok(await Mediator.Send(new Create.Command { CustomerRate = customerRate }));
+      }
+   }
+}

@@ -51,7 +51,7 @@ namespace Kunden.Persistence.Migrations
                     b.HasData(
                         new
                         {
-                            IRN = new Guid("cc062bfe-de59-4aba-9f81-451876196e07"),
+                            IRN = new Guid("321f12c7-3e1e-498f-90a6-7fbe96befed0"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "GORF90",
@@ -62,7 +62,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("d1887d84-a092-43bf-82f7-611ae6bc7e61"),
+                            IRN = new Guid("c119827c-29ea-4785-805c-26c5fa91a2c9"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "AURG88",
@@ -73,7 +73,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("f2416277-6e68-495f-a9d2-976ba89085e4"),
+                            IRN = new Guid("73bf3a39-c13c-4221-bf4d-a285a76c50ee"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "GAHY90",
@@ -84,7 +84,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("ed866b50-de1c-4ade-90f7-49eaddb4dd9f"),
+                            IRN = new Guid("b5d0033d-c1cf-4304-8de6-01cf0d2c1788"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "AURG88",
@@ -95,7 +95,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("c8b69e4f-bd20-417a-b9ad-0d2d1af5e196"),
+                            IRN = new Guid("5f100fc1-f3d1-4758-819f-89ff38b55dec"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "MORM90",
@@ -106,7 +106,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("d8c99696-fac9-452b-ab08-540c138c45b3"),
+                            IRN = new Guid("614802d3-28a5-4771-997e-2c2229a5f047"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "IAZO19",
@@ -117,7 +117,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("42d0e6ce-925a-4bf9-a2a3-0f6ace3d9a52"),
+                            IRN = new Guid("60263589-89ec-42e3-9292-307c4f975852"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "IRPQ93",
@@ -162,6 +162,32 @@ namespace Kunden.Persistence.Migrations
                     b.ToTable("CustomerAdress");
                 });
 
+            modelBuilder.Entity("Kunden.Domain.Customers.CustomerRate", b =>
+                {
+                    b.Property<Guid>("IRN")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Comments")
+                        .HasMaxLength(255)
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("CustomerIRN")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateOnly>("EventDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Rate")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("IRN");
+
+                    b.HasIndex("CustomerIRN");
+
+                    b.ToTable("CustomerRate");
+                });
+
             modelBuilder.Entity("Kunden.Domain.Users.User", b =>
                 {
                     b.Property<Guid>("IRN")
@@ -196,18 +222,27 @@ namespace Kunden.Persistence.Migrations
 
             modelBuilder.Entity("Kunden.Domain.Customers.CustomerAdress", b =>
                 {
-                    b.HasOne("Kunden.Domain.Customers.Customer", "Customer")
+                    b.HasOne("Kunden.Domain.Customers.Customer", null)
                         .WithMany("CustomerAdresses")
                         .HasForeignKey("CustomerIRN")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
 
-                    b.Navigation("Customer");
+            modelBuilder.Entity("Kunden.Domain.Customers.CustomerRate", b =>
+                {
+                    b.HasOne("Kunden.Domain.Customers.Customer", null)
+                        .WithMany("CustomerRates")
+                        .HasForeignKey("CustomerIRN")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Kunden.Domain.Customers.Customer", b =>
                 {
                     b.Navigation("CustomerAdresses");
+
+                    b.Navigation("CustomerRates");
                 });
 #pragma warning restore 612, 618
         }

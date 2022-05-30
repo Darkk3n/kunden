@@ -23,5 +23,7 @@ namespace Kunden.Domain.Customers
       public bool ActiveFlag { get; set; }
 
       public ICollection<CustomerAdress> CustomerAdresses { get; set; }
+
+      public ICollection<CustomerRate> CustomerRates { get; set; }
    }
 }

@@ -1,6 +1,5 @@
 ﻿using Kunden.Domain.Customers;
 using Kunden.Persistence.Customers;
-using Kunden.Persistence.Repository;
 using MediatR;
 
 namespace Kunden.Core.Customers
