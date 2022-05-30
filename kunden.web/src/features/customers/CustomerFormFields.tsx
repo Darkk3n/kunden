@@ -7,21 +7,21 @@ import KundenTextInput from "../../app/common/form/KundenTextInput";
 const CustomerFormFields = () => {
    return (
       <Segment secondary>
-         <label>Nombre</label>
+         <label>Nombre *</label>
          <KundenTextInput name='firstName' placeholder='Nombre' />
-         <label>Apellidos</label>
+         <label>Apellidos *</label>
          <KundenTextInput name='lastName' placeholder='Apellido(s)' />
-         <label>INE</label>
+         <label>INE *</label>
          <KundenTextInput name='ine' placeholder='INE' />
-         <label>RFC</label>
+         <label>RFC *</label>
          <KundenTextInput name='rfc' placeholder='RFC' />
-         <label>CURP</label>
+         <label>CURP *</label>
          <KundenTextInput name='curp' placeholder='CURP' />
-         <label>Fecha de Nacimiento</label>
+         <label>Fecha de Nacimiento *</label>
          <KundenDateInput
             placeholderText="Fecha de Nacimiento"
             name='bornDate'
-            dateFormat='dd/MM/yyyy'
+            dateFormat='yyyy/MM/dd'
          />
       </Segment >
    )

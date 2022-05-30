@@ -90,7 +90,7 @@ const RegisterComponent = () => {
                   <label>Confirmar Contraseña</label>
                   <KundenTextInput type='password' placeholder='Confirmar Contraseña' name='confirmPassword' />
                   <label>Fecha de Nacimiento</label>
-                  <KundenDateInput name='bornDate' placeholderText='Fecha de nacimiento' dateFormat="dd/MM/yyyy" />
+                  <KundenDateInput name='bornDate' placeholderText='Fecha de nacimiento' dateFormat="yyyy/MM/dd" />
                   <label>Sexo</label>
                   <KundenSelectInput placeholder="Sexo" options={sexOptions} name='sex' />
                   <ErrorMessage
