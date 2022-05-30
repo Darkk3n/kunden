@@ -16,7 +16,7 @@ builder.Services.AddCors(opt =>
 builder.Services.AddControllers()
    .AddJsonOptions(x =>
             {
-               x.JsonSerializerOptions.Converters.Add(new DateOnlyConverter("dd/MM/yyyy"));
+               x.JsonSerializerOptions.Converters.Add(new DateOnlyConverter("yyyy/MM/dd"));
                x.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
             });
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
