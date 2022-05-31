@@ -4,10 +4,11 @@ import React, { useEffect, useState } from "react";
 import * as AiIcons from 'react-icons/ai';
 import * as GiIcons from 'react-icons/gi';
 import { Link } from "react-router-dom";
-import { Button, Header, Rating, RatingProps, Segment, TextArea } from "semantic-ui-react";
+import { Button, Header, Rating, RatingProps, Segment } from "semantic-ui-react";
 import * as Yup from 'yup';
 import KundenDateInput from "../../app/common/form/KundenDateInput";
 import KundenSelectInput from "../../app/common/form/KundenSelectInput";
+import KundenTextArea from "../../app/common/form/KundenTextArea";
 import { CustomerScoreInput, CustomerSelect } from "../../app/models/customer";
 import { useStore } from "../../app/stores/store";
 
@@ -24,16 +25,18 @@ const CustomerScore = () => {
    const validations = Yup.object({
       customerirn: Yup.string().required('Campo requerido'),
       date: Yup.date().required('Campo requerido').nullable(),
-      rating: Yup.number().required('Campo requerido'),
       comments: Yup.string().required('Campo requerido')
    })
 
-   const [score, setScore] = useState<CustomerScoreInput>({
+
+   const initialCustomerScore = {
       customerirn: '',
       date: null,
       ratings: 0,
       comments: ''
-   });
+   }
+
+   const [score, setScore] = useState(0);
 
    const options: CustomerSelect[] = [];
 
@@ -43,24 +46,20 @@ const CustomerScore = () => {
    })
 
    const handleFormSubmit = (scoreInput: CustomerScoreInput) => {
+      scoreInput.ratings = score;
       console.log(scoreInput)
-      console.log(score)
    }
+
    const handleRate = (e: React.MouseEvent<HTMLDivElement, MouseEvent>, { rating }: RatingProps) => {
       e.preventDefault();
-      setScore(prevState => ({
-         ...prevState,
-         ratings: rating
-      }));
-      console.log(rating);
-      console.log(score);
+      setScore(rating as number);
    }
 
    return (
       <Segment clearing>
          <Formik
-            initialValues={score}
-            // validationSchema={validations}
+            initialValues={initialCustomerScore}
+            validationSchema={validations}
             onSubmit={values => handleFormSubmit(values)}>
             {({ handleSubmit, isValid, isSubmitting, dirty, errors }) => (
                <Form onSubmit={handleSubmit} className='ui form' autoComplete='off'>
@@ -75,11 +74,11 @@ const CustomerScore = () => {
                   />
                   <label>Calificación</label>
                   <br />
-                  <Rating value={score.ratings} clearable size="huge" maxRating={5} icon='star' onRate={handleRate} />
+                  <Rating value={initialCustomerScore.ratings} clearable size="huge" maxRating={5} icon='star' onRate={handleRate} />
                   <br />
                   <br />
                   <label>Comentarios</label>
-                  <TextArea placeholder='Comentarios' name='comments' />
+                  <KundenTextArea placeholder="Comentarios" name="comments" rows={5} />
                   <br />
                   <div style={{ display: 'flex', justifyContent: 'flex-start', marginTop: '10px' }}>
                      <Button
