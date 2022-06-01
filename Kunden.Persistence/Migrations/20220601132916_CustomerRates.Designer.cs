@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Kunden.Persistence.Migrations
 {
     [DbContext(typeof(KundenDataContext))]
-    [Migration("20220530151107_CustomerRates")]
+    [Migration("20220601132916_CustomerRates")]
     partial class CustomerRates
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -53,7 +53,7 @@ namespace Kunden.Persistence.Migrations
                     b.HasData(
                         new
                         {
-                            IRN = new Guid("321f12c7-3e1e-498f-90a6-7fbe96befed0"),
+                            IRN = new Guid("cbb1d5a9-9e8e-4911-9788-2f8a3d958c6d"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "GORF90",
@@ -64,7 +64,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("c119827c-29ea-4785-805c-26c5fa91a2c9"),
+                            IRN = new Guid("6d05c082-b25b-4691-8f9d-12eb968ee1eb"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "AURG88",
@@ -75,7 +75,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("73bf3a39-c13c-4221-bf4d-a285a76c50ee"),
+                            IRN = new Guid("3e97d189-4116-4a83-ac19-eec3e3f50acb"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "GAHY90",
@@ -86,7 +86,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("b5d0033d-c1cf-4304-8de6-01cf0d2c1788"),
+                            IRN = new Guid("f091a9d2-bb70-4bd1-b4b9-41fa3d2862e4"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "AURG88",
@@ -97,7 +97,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("5f100fc1-f3d1-4758-819f-89ff38b55dec"),
+                            IRN = new Guid("efc70522-5f24-47d1-902d-37bd937b6f42"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "MORM90",
@@ -108,7 +108,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("614802d3-28a5-4771-997e-2c2229a5f047"),
+                            IRN = new Guid("97ffbdde-8c88-4464-8d05-4deab7d6df9c"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "IAZO19",
@@ -119,7 +119,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("60263589-89ec-42e3-9292-307c4f975852"),
+                            IRN = new Guid("8d64c4ba-8837-42c5-ae9f-898c3f909a1a"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "IRPQ93",
@@ -177,11 +177,11 @@ namespace Kunden.Persistence.Migrations
                     b.Property<Guid>("CustomerIRN")
                         .HasColumnType("TEXT");
 
-                    b.Property<DateOnly>("EventDate")
+                    b.Property<DateTime>("EventDate")
                         .HasColumnType("TEXT");
 
                     b.Property<decimal>("Rate")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("decimal");
 
                     b.HasKey("IRN");
 

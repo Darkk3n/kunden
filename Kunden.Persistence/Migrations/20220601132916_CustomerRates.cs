@@ -50,8 +50,8 @@ namespace Kunden.Persistence.Migrations
                 {
                     IRN = table.Column<Guid>(type: "TEXT", nullable: false),
                     CustomerIRN = table.Column<Guid>(type: "TEXT", nullable: false),
-                    EventDate = table.Column<DateOnly>(type: "TEXT", nullable: false),
-                    Rate = table.Column<decimal>(type: "TEXT", nullable: false),
+                    EventDate = table.Column<DateTime>(type: "TEXT", nullable: false),
+                    Rate = table.Column<decimal>(type: "decimal", nullable: false),
                     Comments = table.Column<string>(type: "TEXT", maxLength: 255, nullable: true)
                 },
                 constraints: table =>
@@ -68,37 +68,37 @@ namespace Kunden.Persistence.Migrations
             migrationBuilder.InsertData(
                 table: "Customers",
                 columns: new[] { "IRN", "ActiveFlag", "BornDate", "CURP", "FirstName", "INE", "LastName", "RFC" },
-                values: new object[] { new Guid("321f12c7-3e1e-498f-90a6-7fbe96befed0"), true, new DateTime(2022, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "GORF90", "William", "02845820940", "Shakespeare", "GORF90" });
+                values: new object[] { new Guid("3e97d189-4116-4a83-ac19-eec3e3f50acb"), true, new DateTime(2022, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "GAHY90", "Porfirio", "019848939", "Diaz", "GAHY90" });
 
             migrationBuilder.InsertData(
                 table: "Customers",
                 columns: new[] { "IRN", "ActiveFlag", "BornDate", "CURP", "FirstName", "INE", "LastName", "RFC" },
-                values: new object[] { new Guid("5f100fc1-f3d1-4758-819f-89ff38b55dec"), true, new DateTime(2022, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "MORM90", "Bill", "07736748", "Johnson", "MORM90" });
+                values: new object[] { new Guid("6d05c082-b25b-4691-8f9d-12eb968ee1eb"), true, new DateTime(2022, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "AURG88", "Steve", "0456859203", "Jobs", "AURG88" });
 
             migrationBuilder.InsertData(
                 table: "Customers",
                 columns: new[] { "IRN", "ActiveFlag", "BornDate", "CURP", "FirstName", "INE", "LastName", "RFC" },
-                values: new object[] { new Guid("60263589-89ec-42e3-9292-307c4f975852"), true, new DateTime(2022, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "IRPQ93", "Jane", "017486728", "Doe", "IRPQ93" });
+                values: new object[] { new Guid("8d64c4ba-8837-42c5-ae9f-898c3f909a1a"), true, new DateTime(2022, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "IRPQ93", "Jane", "017486728", "Doe", "IRPQ93" });
 
             migrationBuilder.InsertData(
                 table: "Customers",
                 columns: new[] { "IRN", "ActiveFlag", "BornDate", "CURP", "FirstName", "INE", "LastName", "RFC" },
-                values: new object[] { new Guid("614802d3-28a5-4771-997e-2c2229a5f047"), true, new DateTime(2022, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "IAZO19", "John", "0284939", "Doe", "IAZO19" });
+                values: new object[] { new Guid("97ffbdde-8c88-4464-8d05-4deab7d6df9c"), true, new DateTime(2022, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "IAZO19", "John", "0284939", "Doe", "IAZO19" });
 
             migrationBuilder.InsertData(
                 table: "Customers",
                 columns: new[] { "IRN", "ActiveFlag", "BornDate", "CURP", "FirstName", "INE", "LastName", "RFC" },
-                values: new object[] { new Guid("73bf3a39-c13c-4221-bf4d-a285a76c50ee"), true, new DateTime(2022, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "GAHY90", "Porfirio", "019848939", "Diaz", "GAHY90" });
+                values: new object[] { new Guid("cbb1d5a9-9e8e-4911-9788-2f8a3d958c6d"), true, new DateTime(2022, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "GORF90", "William", "02845820940", "Shakespeare", "GORF90" });
 
             migrationBuilder.InsertData(
                 table: "Customers",
                 columns: new[] { "IRN", "ActiveFlag", "BornDate", "CURP", "FirstName", "INE", "LastName", "RFC" },
-                values: new object[] { new Guid("b5d0033d-c1cf-4304-8de6-01cf0d2c1788"), true, new DateTime(2022, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "AURG88", "Bill", "05739583", "Gates", "AURG88" });
+                values: new object[] { new Guid("efc70522-5f24-47d1-902d-37bd937b6f42"), true, new DateTime(2022, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "MORM90", "Bill", "07736748", "Johnson", "MORM90" });
 
             migrationBuilder.InsertData(
                 table: "Customers",
                 columns: new[] { "IRN", "ActiveFlag", "BornDate", "CURP", "FirstName", "INE", "LastName", "RFC" },
-                values: new object[] { new Guid("c119827c-29ea-4785-805c-26c5fa91a2c9"), true, new DateTime(2022, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "AURG88", "Steve", "0456859203", "Jobs", "AURG88" });
+                values: new object[] { new Guid("f091a9d2-bb70-4bd1-b4b9-41fa3d2862e4"), true, new DateTime(2022, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "AURG88", "Bill", "05739583", "Gates", "AURG88" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_CustomerRate_CustomerIRN",
@@ -114,37 +114,37 @@ namespace Kunden.Persistence.Migrations
             migrationBuilder.DeleteData(
                 table: "Customers",
                 keyColumn: "IRN",
-                keyValue: new Guid("321f12c7-3e1e-498f-90a6-7fbe96befed0"));
+                keyValue: new Guid("3e97d189-4116-4a83-ac19-eec3e3f50acb"));
 
             migrationBuilder.DeleteData(
                 table: "Customers",
                 keyColumn: "IRN",
-                keyValue: new Guid("5f100fc1-f3d1-4758-819f-89ff38b55dec"));
+                keyValue: new Guid("6d05c082-b25b-4691-8f9d-12eb968ee1eb"));
 
             migrationBuilder.DeleteData(
                 table: "Customers",
                 keyColumn: "IRN",
-                keyValue: new Guid("60263589-89ec-42e3-9292-307c4f975852"));
+                keyValue: new Guid("8d64c4ba-8837-42c5-ae9f-898c3f909a1a"));
 
             migrationBuilder.DeleteData(
                 table: "Customers",
                 keyColumn: "IRN",
-                keyValue: new Guid("614802d3-28a5-4771-997e-2c2229a5f047"));
+                keyValue: new Guid("97ffbdde-8c88-4464-8d05-4deab7d6df9c"));
 
             migrationBuilder.DeleteData(
                 table: "Customers",
                 keyColumn: "IRN",
-                keyValue: new Guid("73bf3a39-c13c-4221-bf4d-a285a76c50ee"));
+                keyValue: new Guid("cbb1d5a9-9e8e-4911-9788-2f8a3d958c6d"));
 
             migrationBuilder.DeleteData(
                 table: "Customers",
                 keyColumn: "IRN",
-                keyValue: new Guid("b5d0033d-c1cf-4304-8de6-01cf0d2c1788"));
+                keyValue: new Guid("efc70522-5f24-47d1-902d-37bd937b6f42"));
 
             migrationBuilder.DeleteData(
                 table: "Customers",
                 keyColumn: "IRN",
-                keyValue: new Guid("c119827c-29ea-4785-805c-26c5fa91a2c9"));
+                keyValue: new Guid("f091a9d2-bb70-4bd1-b4b9-41fa3d2862e4"));
 
             migrationBuilder.InsertData(
                 table: "Customers",
