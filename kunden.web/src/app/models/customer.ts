@@ -31,10 +31,10 @@ export interface CustomerFormInput {
    postalCode: string
 }
 
-export interface CustomerScoreInput {
+export interface CustomerRateInput {
    customerirn: string,
    eventDate: Date | null,
-   score: string | number | undefined,
+   rate: string | number | undefined,
    comments: string
 }
 

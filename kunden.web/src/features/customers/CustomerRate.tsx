@@ -9,13 +9,14 @@ import * as Yup from 'yup';
 import KundenDateInput from "../../app/common/form/KundenDateInput";
 import KundenSelectInput from "../../app/common/form/KundenSelectInput";
 import KundenTextArea from "../../app/common/form/KundenTextArea";
-import { CustomerScoreInput, CustomerSelect } from "../../app/models/customer";
+import Loading from "../../app/layout/Loading";
+import { CustomerRateInput, CustomerSelect } from "../../app/models/customer";
 import { useStore } from "../../app/stores/store";
 
-const CustomerScore = () => {
+const CustomerRate = () => {
    const { customerStore, customerScoreStore } = useStore();
-   const { customers, loading, getAllCustomers } = customerStore;
-   const { createScore } = customerScoreStore;
+   const { customers, getAllCustomers } = customerStore;
+   const { createRate, submitting } = customerScoreStore;
 
    useEffect(() => {
       if (customers.length <= 1) {
@@ -33,7 +34,7 @@ const CustomerScore = () => {
    const initialCustomerScore = {
       customerirn: '',
       eventDate: null,
-      score: 0,
+      rate: 0,
       comments: ''
    }
 
@@ -46,10 +47,9 @@ const CustomerScore = () => {
       options.push(opt);
    })
 
-   const handleFormSubmit = (scoreInput: CustomerScoreInput) => {
-      scoreInput.score = score;
-      createScore(scoreInput);
-      console.log(scoreInput)
+   const handleFormSubmit = (rateInput: CustomerRateInput) => {
+      rateInput.rate = score;
+      createRate(rateInput);
    }
 
    const handleRate = (e: React.MouseEvent<HTMLDivElement, MouseEvent>, { rating }: RatingProps) => {
@@ -57,6 +57,7 @@ const CustomerScore = () => {
       setScore(rating as number);
    }
 
+   if (submitting) return <Loading content='Guardando calificación...' />
    return (
       <Segment clearing>
          <Formik
@@ -76,7 +77,7 @@ const CustomerScore = () => {
                   />
                   <label>Calificación</label>
                   <br />
-                  <Rating value={initialCustomerScore.score} clearable size="huge" maxRating={5} icon='star' onRate={handleRate} />
+                  <Rating value={initialCustomerScore.rate} clearable size="huge" maxRating={5} icon='star' onRate={handleRate} />
                   <br />
                   <br />
                   <label>Comentarios *</label>
@@ -84,7 +85,7 @@ const CustomerScore = () => {
                   <br />
                   <div style={{ display: 'flex', justifyContent: 'flex-start', marginTop: '10px' }}>
                      <Button
-                        loading={loading}
+                        loading={submitting}
                         floated='left'
                         positive
                         type='submit'
@@ -109,4 +110,4 @@ const CustomerScore = () => {
    )
 }
 
-export default observer(CustomerScore);
+export default observer(CustomerRate);

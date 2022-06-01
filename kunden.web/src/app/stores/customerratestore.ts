@@ -1,8 +1,8 @@
 import { makeAutoObservable } from 'mobx';
 import agent from '../api/agent';
-import { CustomerScoreInput } from './../models/customer';
+import { CustomerRateInput } from '../models/customer';
 
-export default class CustomerScoreStore {
+export default class CustomerRateStore {
    submitting: boolean = false;
 
    constructor() {
@@ -11,10 +11,11 @@ export default class CustomerScoreStore {
 
    setSubmitting = (state: boolean) => this.submitting = state;
 
-   createScore = async (score: CustomerScoreInput) => {
+   createRate = async (score: CustomerRateInput) => {
       try {
          this.setSubmitting(true);
          await agent.CustomerScore.create(score);
+         this.setSubmitting(false);
       } catch (error) {
          this.setSubmitting(false);
          throw error;

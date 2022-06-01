@@ -1,7 +1,7 @@
 import { createContext, useContext } from "react";
 import AuthStore from "./authStore";
 import CommonStore from "./commonStore";
-import CustomerScoreStore from "./customerscorestore";
+import CustomerRateStore from "./customerratestore";
 import CustomerStore from "./customerStore";
 import ModalStore from "./modalStore";
 
@@ -10,7 +10,7 @@ interface Store {
    customerStore: CustomerStore,
    modalStore: ModalStore,
    commonStore: CommonStore,
-   customerScoreStore: CustomerScoreStore
+   customerScoreStore: CustomerRateStore
 }
 
 export const store: Store = {
@@ -18,7 +18,7 @@ export const store: Store = {
    customerStore: new CustomerStore(),
    modalStore: new ModalStore(),
    commonStore: new CommonStore(),
-   customerScoreStore: new CustomerScoreStore()
+   customerScoreStore: new CustomerRateStore()
 }
 
 export const StoreContext = createContext(store);
