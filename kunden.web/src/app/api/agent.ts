@@ -3,7 +3,7 @@ import { Customer } from '../models/customer';
 import { LoginUser } from '../models/loginUser';
 import { RegisterUser } from '../models/registerUser';
 import { store } from '../stores/store';
-import { CustomerFormInput } from './../models/customer';
+import { CustomerFormInput, CustomerScoreInput } from './../models/customer';
 
 axios.defaults.baseURL = 'http://localhost:5199/api';
 
@@ -75,9 +75,14 @@ const Customers = {
    update: (irn: string, customer: Customer) => axios.put<void>(`/customers/${irn}`, customer)
 }
 
+const CustomerScore = {
+   create: (score: CustomerScoreInput) => requests.post<CustomerScoreInput>('/CustomersRates', score)
+}
+
 const agent = {
    Authentication,
-   Customers
+   Customers,
+   CustomerScore
 }
 
 export default agent;

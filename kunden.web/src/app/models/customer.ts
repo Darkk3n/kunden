@@ -33,8 +33,8 @@ export interface CustomerFormInput {
 
 export interface CustomerScoreInput {
    customerirn: string,
-   date: Date | null,
-   ratings: string | number | undefined,
+   eventDate: Date | null,
+   score: string | number | undefined,
    comments: string
 }
 

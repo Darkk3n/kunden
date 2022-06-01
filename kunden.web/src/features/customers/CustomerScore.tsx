@@ -13,8 +13,9 @@ import { CustomerScoreInput, CustomerSelect } from "../../app/models/customer";
 import { useStore } from "../../app/stores/store";
 
 const CustomerScore = () => {
-   const { customerStore } = useStore();
+   const { customerStore, customerScoreStore } = useStore();
    const { customers, loading, getAllCustomers } = customerStore;
+   const { createScore } = customerScoreStore;
 
    useEffect(() => {
       if (customers.length <= 1) {
@@ -24,15 +25,15 @@ const CustomerScore = () => {
 
    const validations = Yup.object({
       customerirn: Yup.string().required('Campo requerido'),
-      date: Yup.date().required('Campo requerido').nullable(),
+      eventDate: Yup.date().required('Campo requerido').nullable(),
       comments: Yup.string().required('Campo requerido')
    })
 
 
    const initialCustomerScore = {
       customerirn: '',
-      date: null,
-      ratings: 0,
+      eventDate: null,
+      score: 0,
       comments: ''
    }
 
@@ -46,7 +47,8 @@ const CustomerScore = () => {
    })
 
    const handleFormSubmit = (scoreInput: CustomerScoreInput) => {
-      scoreInput.ratings = score;
+      scoreInput.score = score;
+      createScore(scoreInput);
       console.log(scoreInput)
    }
 
@@ -64,20 +66,20 @@ const CustomerScore = () => {
             {({ handleSubmit, isValid, isSubmitting, dirty, errors }) => (
                <Form onSubmit={handleSubmit} className='ui form' autoComplete='off'>
                   <Header as='h1' content='Calificación' textAlign="center" />
-                  <label>Cliente</label>
+                  <label>Cliente *</label>
                   <KundenSelectInput placeholder="Cliente" name="customerirn" options={options} />
-                  <label>Fecha</label>
+                  <label>Fecha *</label>
                   <KundenDateInput
                      placeholderText="Fecha"
-                     name='date'
+                     name='eventDate'
                      dateFormat='dd/MM/yyyy'
                   />
                   <label>Calificación</label>
                   <br />
-                  <Rating value={initialCustomerScore.ratings} clearable size="huge" maxRating={5} icon='star' onRate={handleRate} />
+                  <Rating value={initialCustomerScore.score} clearable size="huge" maxRating={5} icon='star' onRate={handleRate} />
                   <br />
                   <br />
-                  <label>Comentarios</label>
+                  <label>Comentarios *</label>
                   <KundenTextArea placeholder="Comentarios" name="comments" rows={5} />
                   <br />
                   <div style={{ display: 'flex', justifyContent: 'flex-start', marginTop: '10px' }}>
