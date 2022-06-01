@@ -30,3 +30,16 @@ export interface CustomerFormInput {
    state: string,
    postalCode: string
 }
+
+export interface CustomerRateInput {
+   customerirn: string,
+   eventDate: Date | null,
+   rate: string | number | undefined,
+   comments: string
+}
+
+export interface CustomerSelect {
+   key: '',
+   value: '',
+   text: ''
+}

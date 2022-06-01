@@ -36,6 +36,12 @@ const Menu = () => {
          cName: 'nav-text'
       },
       {
+         title: 'Calificaciones',
+         path: '/score',
+         icon: <AiIcons.AiOutlineStar />,
+         cName: 'nav-text'
+      },
+      {
          title: 'Configuración',
          path: '/config',
          icon: <FiIcons.FiSettings />,

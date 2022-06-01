@@ -3,9 +3,10 @@ import { useState } from 'react';
 import * as AiIcons from 'react-icons/ai';
 import * as MdIcons from 'react-icons/md';
 import { Link } from 'react-router-dom';
-import { Button, Confirm, Item, Segment } from "semantic-ui-react";
+import { Button, Confirm, Item, Rating, Segment } from "semantic-ui-react";
 import { Customer } from '../../app/models/customer';
 import { useStore } from '../../app/stores/store';
+
 
 interface Props {
    c: Customer,
@@ -45,6 +46,7 @@ const CustomerComponent = ({ c, isSearch }: Props) => {
                      <>
                         <Item.Content>
                            <Button size='mini' color='blue' floated='left' content={<AiIcons.AiFillInfoCircle size={20} title='Más información...' />} />
+                           <Rating disabled size='huge' icon='star' defaultRating={3} maxRating={5} />
                         </Item.Content>
                      </>
                   ) : (
