@@ -11,14 +11,11 @@ namespace Kunden.Domain.Customers
       [ForeignKey(nameof(CustomerIRN))]
       public Guid CustomerIRN { get; set; }
 
-      //[NotMapped]
-      //public Customer Customer { get; set; }
+      [Required]
+      public DateTime EventDate { get; set; }
 
       [Required]
-      public DateOnly EventDate { get; set; }
-
-      [Required]
-      [MinLength(0)]
+      [Column(TypeName = "decimal")]
       public decimal Rate { get; set; }
 
       [MaxLength(255)]
