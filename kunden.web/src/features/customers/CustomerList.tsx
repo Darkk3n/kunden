@@ -30,7 +30,7 @@ const CustomerList = () => {
             <CustomerFilter />
          </div>
          <div className='list-container'>
-            {customerList.map(c => (<CustomerComponent key={c.irn} c={c} isSearch={false} />))}
+            {customerList.map(c => (<CustomerComponent key={c.irn} c={c} />))}
          </div >
       </>
    )

@@ -32,11 +32,30 @@ namespace Kunden.Core.CustomerSearch
          public async Task<IEnumerable<CustomerSearchResult>> Handle(Command request, CancellationToken cancellationToken)
          {
             //https://github.com/scottksmith95/LINQKit
-            return await dataContext.Customers
-               // .Include(e => e.CustomerAdresses)a
+            var customers = await dataContext.Customers
+               .Include(e => e.CustomerRates)
                .Where(ContainsKeys(request.SearchKeys))
-               .Select(c => mapper.Map<CustomerSearchResult>(c))
                .ToListAsync();
+            var results = new List<CustomerSearchResult>();
+            foreach (var customer in customers)
+            {
+               var rate = 0m;
+               if (customer.CustomerRates.Any())
+               {
+                  rate = Math.Round(customer.CustomerRates.Average(r => r.Rate), MidpointRounding.ToEven);
+               }
+               results.Add(new CustomerSearchResult
+               {
+                  IRN = customer.IRN,
+                  FirstName = customer.FirstName,
+                  LastName = customer.LastName,
+                  INE = customer.INE,
+                  CURP = customer.CURP,
+                  RFC = customer.RFC,
+                  Rating = rate
+               });
+            }
+            return results;
          }
 
          public static Expression<Func<Customer, bool>> ContainsKeys(params string[] keywords)
