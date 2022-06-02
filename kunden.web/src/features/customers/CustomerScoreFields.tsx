@@ -21,7 +21,7 @@ const CustomerScoreFields = ({ ratings }: Props) => {
                {ratings.map(r => (
                   <Table.Row key={r.irn}>
                      <Table.Cell>{r.eventDate}</Table.Cell>
-                     <Table.Cell><Rating defaultRating={r.rate} maxRating={5} size='huge' disabled /></Table.Cell>
+                     <Table.Cell><Rating icon="star" defaultRating={r.rate} maxRating={5} size='huge' disabled /></Table.Cell>
                      <Table.Cell>{r.comments}</Table.Cell>
                   </Table.Row>
                ))}
