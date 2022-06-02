@@ -28,11 +28,19 @@ export interface CustomerFormInput {
    address3: string,
    city: string,
    state: string,
-   postalCode: string
+   postalCode: string,
+   rates: CustomerRateDisplay[]
 }
 
 export interface CustomerRateInput {
    customerirn: string,
+   eventDate: Date | null,
+   rate: string | number | undefined,
+   comments: string
+}
+
+export interface CustomerRateDisplay {
+   irn: string,
    eventDate: Date | null,
    rate: string | number | undefined,
    comments: string

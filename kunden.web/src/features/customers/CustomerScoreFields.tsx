@@ -1,20 +1,32 @@
 import { observer } from "mobx-react-lite";
 import React from "react";
-import { Rating, Segment, TextArea } from "semantic-ui-react";
-import KundenDateInput from "../../app/common/form/KundenDateInput";
+import { Rating, Segment, Table } from "semantic-ui-react";
+import { CustomerRateDisplay } from "../../app/models/customer";
 
-const CustomerScoreFields = () => {
+interface Props {
+   ratings: CustomerRateDisplay[]
+}
+const CustomerScoreFields = ({ ratings }: Props) => {
    return (
-      <Segment secondary disabled>
-         <label>Fecha</label>
-         <KundenDateInput name='ratedate' />
-         <label>Calificacion</label>
-         <br />
-         <Rating icon="star" size="huge" maxRating={5} />
-         <br />
-         <br />
-         <label>Comentarios</label>
-         <TextArea placeholder='Comentarios' name='comments' />
+      <Segment secondary>
+         <Table celled fixed singleLine>
+            <Table.Header>
+               <Table.Row>
+                  <Table.HeaderCell>Fecha</Table.HeaderCell>
+                  <Table.HeaderCell>Calificación</Table.HeaderCell>
+                  <Table.HeaderCell>Comentarios</Table.HeaderCell>
+               </Table.Row>
+            </Table.Header>
+            <Table.Body>
+               {ratings.map(r => (
+                  <Table.Row key={r.irn}>
+                     <Table.Cell>{r.eventDate}</Table.Cell>
+                     <Table.Cell><Rating defaultRating={r.rate} maxRating={5} size='huge' disabled /></Table.Cell>
+                     <Table.Cell>{r.comments}</Table.Cell>
+                  </Table.Row>
+               ))}
+            </Table.Body>
+         </Table>
       </Segment>
    )
 }
