@@ -51,3 +51,13 @@ export interface CustomerSelect {
    value: '',
    text: ''
 }
+
+export interface CustomerSearchResult {
+   irn: string,
+   ine: string,
+   curp: string,
+   rfc: string,
+   firstName: string,
+   lastName: string,
+   rating: number
+}

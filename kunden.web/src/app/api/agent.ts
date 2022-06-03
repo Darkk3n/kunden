@@ -1,5 +1,5 @@
 import axios, { AxiosError, AxiosResponse } from 'axios';
-import { Customer } from '../models/customer';
+import { Customer, CustomerSearchResult } from '../models/customer';
 import { LoginUser } from '../models/loginUser';
 import { RegisterUser } from '../models/registerUser';
 import { store } from '../stores/store';
@@ -69,7 +69,7 @@ const Authentication = {
 const Customers = {
    getAll: () => requests.get<Customer[]>('/customers/getAll'),
    details: (irn: string) => requests.get<CustomerFormInput>(`customers/${irn}`),
-   search: (searchKeys: URLSearchParams) => axios.get<Customer[]>('/customersearch/search', { params: searchKeys }).then(responseBody),
+   search: (searchKeys: URLSearchParams) => axios.get<CustomerSearchResult[]>('/customersearch/search', { params: searchKeys }).then(responseBody),
    delete: (irn: string) => axios.delete<void>(`/customers/${irn}`),
    create: (customer: Customer) => axios.post<void>('/customers', customer),
    update: (irn: string, customer: Customer) => axios.put<void>(`/customers/${irn}`, customer)

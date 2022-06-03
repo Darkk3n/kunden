@@ -1,13 +1,13 @@
 import { makeAutoObservable, runInAction } from 'mobx';
 import agent from '../api/agent';
-import { Customer } from '../models/customer';
+import { Customer, CustomerSearchResult } from '../models/customer';
 import { CustomerFormInput } from './../models/customer';
 
 export default class CustomerStore {
    loading: boolean = false;
    submitting: boolean = false;
    customers: Customer[] = [];
-   searchedCustomers: Customer[] = [];
+   searchedCustomers: CustomerSearchResult[] = [];
    selectedCustomer: Customer | undefined = undefined;
 
    constructor() {
@@ -79,7 +79,7 @@ export default class CustomerStore {
       this.searchedCustomers.length = 0;
       try {
          const foundCustomers = await agent.Customers.search(this.searchParams(keywords));
-         foundCustomers.forEach(c => this.setCustomer(c, true));
+         foundCustomers.forEach(c => this.searchedCustomers.push(c));
          this.setLoading(false);
       } catch (error) {
          this.setLoading(false);
@@ -87,11 +87,9 @@ export default class CustomerStore {
       }
    }
 
-   private setCustomer = (customer: Customer | undefined, isSearch: boolean = false) => {
+   private setCustomer = (customer: Customer | undefined) => {
       customer!.bornDate = new Date(customer!.bornDate!);
-      isSearch
-         ? this.searchedCustomers.push(customer!)
-         : this.customers.push(customer!);
+      this.customers.push(customer!);
    }
 
    deleteCustomer = async (irn: string) => {
