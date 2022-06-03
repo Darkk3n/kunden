@@ -21,6 +21,7 @@ namespace Kunden.Persistence.Customers
       {
          return await context.Customers
          .Include(r => r.CustomerAdresses)
+         .Include(s => s.CustomerRates)
          .Where(c => c.IRN == guid)
          .FirstOrDefaultAsync();
       }

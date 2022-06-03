@@ -1,6 +1,9 @@
+using Kunden.Domain.Customers;
+using Kunden.Persistence.Migrations;
+
 namespace Kunden.Core.Dtos
 {
-   public class CustomerAddressDto
+   public class CustomerDto
    {
       public Guid IRN { get; set; }
 
@@ -32,5 +35,7 @@ namespace Kunden.Core.Dtos
       public string State { get; set; }
 
       public string PostalCode { get; set; }
+
+      public ICollection<CustomerRateDto> Rates { get; set; } = new List<CustomerRateDto>();
    }
 }

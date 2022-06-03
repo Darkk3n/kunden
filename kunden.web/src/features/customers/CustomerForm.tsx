@@ -38,7 +38,8 @@ const CustomerForm = () => {
       address3: '',
       city: '',
       state: '',
-      postalCode: ''
+      postalCode: '',
+      rates: []
    });
 
    const validations = Yup.object({
@@ -123,7 +124,7 @@ const CustomerForm = () => {
    ]
 
    if (irn) {
-      panes.push({ menuItem: 'Calificaciones', render: () => <Tab.Pane><CustomerScoreFields /></Tab.Pane> })
+      panes.push({ menuItem: 'Calificaciones', render: () => <Tab.Pane><CustomerScoreFields ratings={customer.rates} /></Tab.Pane> })
    }
 
    if (loading) return <Loading content='Cargando Cliente...' />

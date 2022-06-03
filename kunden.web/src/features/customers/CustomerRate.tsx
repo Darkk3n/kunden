@@ -27,7 +27,10 @@ const CustomerRate = () => {
    const validations = Yup.object({
       customerirn: Yup.string().required('Campo requerido'),
       eventDate: Yup.date().required('Campo requerido').nullable(),
-      comments: Yup.string().required('Campo requerido')
+      comments: Yup
+         .string()
+         .max(255, 'La longitud máxima de los comentarios es de 255 caracteres')
+         .required('Campo requerido')
    })
 
 
@@ -49,6 +52,7 @@ const CustomerRate = () => {
 
    const handleFormSubmit = (rateInput: CustomerRateInput) => {
       rateInput.rate = score;
+      console.log(rateInput);
       createRate(rateInput);
    }
 
