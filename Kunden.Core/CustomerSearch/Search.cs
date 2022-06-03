@@ -36,26 +36,7 @@ namespace Kunden.Core.CustomerSearch
                .Include(e => e.CustomerRates)
                .Where(ContainsKeys(request.SearchKeys))
                .ToListAsync();
-            var results = new List<CustomerSearchResult>();
-            foreach (var customer in customers)
-            {
-               var rate = 0m;
-               if (customer.CustomerRates.Any())
-               {
-                  rate = Math.Round(customer.CustomerRates.Average(r => r.Rate), MidpointRounding.ToEven);
-               }
-               results.Add(new CustomerSearchResult
-               {
-                  IRN = customer.IRN,
-                  FirstName = customer.FirstName,
-                  LastName = customer.LastName,
-                  INE = customer.INE,
-                  CURP = customer.CURP,
-                  RFC = customer.RFC,
-                  Rating = rate
-               });
-            }
-            return results;
+            return mapper.Map<IEnumerable<CustomerSearchResult>>(customers);
          }
 
          public static Expression<Func<Customer, bool>> ContainsKeys(params string[] keywords)

@@ -29,7 +29,7 @@ export interface CustomerFormInput {
    city: string,
    state: string,
    postalCode: string,
-   rates: CustomerRateDisplay[]
+   customerRates: CustomerRateDisplay[]
 }
 
 export interface CustomerRateInput {

@@ -5,6 +5,11 @@ namespace Kunden.Core.Dtos
 {
    public class CustomerDto
    {
+      public CustomerDto()
+      {
+         CustomerRates = new List<CustomerRateDto>();
+      }
+
       public Guid IRN { get; set; }
 
       public string INE { get; set; }
@@ -36,6 +41,6 @@ namespace Kunden.Core.Dtos
 
       public string PostalCode { get; set; }
 
-      public ICollection<CustomerRateDto> Rates { get; set; } = new List<CustomerRateDto>();
+      public ICollection<CustomerRateDto> CustomerRates { get; set; }
    }
 }
