@@ -18,20 +18,17 @@ export default class CustomerStore {
 
    setSubmitting = (state: boolean) => this.submitting = state;
 
-   get customerList() {
-      return this.customers;
-   }
-
    getAllCustomers = async () => {
       this.setLoading(true);
       try {
-         const customers = await agent.Customers.getAll();
+         const loadCustomers = await agent.Customers.getAll();
          runInAction(() => {
-            customers.forEach(c => this.setCustomer(c));
-            this.customers.sort((a, b) => a.firstName.localeCompare(b.firstName));
+            loadCustomers.forEach(c => this.setCustomer(c));
+            this.sortCustomers('firstName');
             this.setLoading(false);
          })
       } catch (error) {
+         this.setLoading(false);
          throw error;
       }
    }
@@ -64,10 +61,6 @@ export default class CustomerStore {
       } as Customer
    }
 
-   private getCustomer(irn: string) {
-      return this.customers.find(c => c.irn = irn);
-   }
-
    private searchParams(keywords: string[]) {
       const params = new URLSearchParams();
       keywords.forEach(p => params.append('searchKeys', p.toLowerCase()));
@@ -98,7 +91,7 @@ export default class CustomerStore {
          await agent.Customers.delete(irn);
          runInAction(() => {
             this.customers = [...this.customers.filter(c => c.irn !== irn)];
-            this.customers.sort((a, b) => a.firstName.localeCompare(b.firstName))
+            this.sortCustomers('firstName');
             this.loading = false;
          })
       } catch (error) {
@@ -115,7 +108,7 @@ export default class CustomerStore {
          await agent.Customers.create(customer);
          runInAction(() => {
             this.customers.push(customer);
-            this.customers.sort((a, b) => a.firstName.localeCompare(b.firstName))
+            this.sortCustomers('firstName');
             this.setSubmitting(false);
          })
       } catch (error) {
@@ -133,7 +126,7 @@ export default class CustomerStore {
             // this.getAllCustomers();
             this.customers = [...this.customers.filter(c => c.irn !== customer.irn)];
             this.customers.push(customer);
-            this.customers.sort((a, b) => a.firstName.localeCompare(b.firstName))
+            this.sortCustomers('firstName');
             this.setSubmitting(false);
          })
       } catch (error) {

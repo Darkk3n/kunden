@@ -20,7 +20,7 @@ const CustomerRate = ({ customerirn }: Props) => {
    const { createRate, submitting } = customerScoreStore;
 
    useEffect(() => {
-      if (customers.length <= 1) {
+      if (customers.length === 0) {
          getAllCustomers();
       }
    }, [customers.length, getAllCustomers])
@@ -53,10 +53,9 @@ const CustomerRate = ({ customerirn }: Props) => {
       options.push(opt);
    })
 
-   const handleFormSubmit = async (rateInput: CustomerRateInput) => {
+   const handleFormSubmit = (rateInput: CustomerRateInput) => {
       rateInput.rate = score;
-      await createRate(rateInput);
-      modalStore.closeModal();
+      createRate(rateInput).then(r => modalStore.closeModal());
    }
 
    const handleRate = (e: React.MouseEvent<HTMLDivElement, MouseEvent>, { rating }: RatingProps) => {

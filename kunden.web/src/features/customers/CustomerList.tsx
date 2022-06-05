@@ -11,11 +11,10 @@ import './CustomerList.css';
 
 const CustomerList = () => {
    const { customerStore } = useStore();
-   const { customerList } = customerStore;
    const { getAllCustomers, customers, loading } = customerStore;
 
    useEffect(() => {
-      if (customers.length <= 1) {
+      if (customers.length === 0) {
          getAllCustomers();
       }
    }, [customers.length, getAllCustomers])
@@ -26,11 +25,14 @@ const CustomerList = () => {
          <Header textAlign="center" as='h1'>Clientes</Header>
          <hr className='rounded' />
          <div className='customer-header'>
-            <Button as={NavLink} to='/createCustomer' positive content=' Nuevo' icon={<MdIcons.MdPersonAdd size={17} style={{ verticalAlign: 'bottom' }} />} />
+            <Button as={NavLink} to='/createCustomer'
+               positive
+               content=' Nuevo'
+               icon={<MdIcons.MdPersonAdd size={17} style={{ verticalAlign: 'bottom' }} />} />
             <CustomerFilter />
          </div>
          <div className='list-container'>
-            {customerList.map(c => (<CustomerComponent key={c.irn} c={c} />))}
+            {customers.map(c => (<CustomerComponent key={c.irn} c={c} />))}
          </div >
       </>
    )
