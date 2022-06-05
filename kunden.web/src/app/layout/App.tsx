@@ -6,7 +6,7 @@ import Company from '../../features/company/Company';
 import ConfigComponent from '../../features/configuration/ConfigComponent';
 import CustomerForm from '../../features/customers/CustomerForm';
 import CustomerList from '../../features/customers/CustomerList';
-import CustomerRate from '../../features/customers/CustomerRate';
+import CustomerRate from '../../features/customers/CustomerRate/CustomerRate';
 import DashboardComponent from '../../features/dashboard/Dashboard';
 import Finder from '../../features/finder/Finder';
 import HomePage from '../../features/home/HomePage';

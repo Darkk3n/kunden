@@ -1,6 +1,7 @@
 import * as AiIcons from 'react-icons/ai';
 import { Button, Item, Rating, Segment } from "semantic-ui-react";
 import { CustomerSearchResult } from "../../app/models/customer";
+import './CustomerSearchComponent.css';
 
 interface Props {
    c: CustomerSearchResult
@@ -18,18 +19,32 @@ const CustomerSearchComponent = ({ c }: Props) => {
                   </Item.Content>
                </Item>
                <Item.Content>
-                  RFC: {c.rfc}
+                  <label className='title'>
+                     RFC:
+                  </label>
+                  {c.rfc}
                </Item.Content>
                <Item.Content>
-                  INE: {c.ine}
+                  <label className='title'>
+                     INE:
+                  </label>
+                  {c.ine}
                </Item.Content>
                <Item.Content>
-                  CURP: {c.curp}
+                  <label className='title'>
+                     CURP:
+                  </label>
+                  {c.curp}
+               </Item.Content>
+               <Item.Content>
+                  <label className='title'>
+                     Calificación:
+                  </label>
+                  <Rating disabled size='huge' icon='star' defaultRating={c.rating} maxRating={5} />
                </Item.Content>
                <Item>
                   <Item.Content>
                      <Button size='mini' color='blue' floated='left' content={<AiIcons.AiFillInfoCircle size={20} title='Más información...' />} />
-                     <Rating disabled size='huge' icon='star' defaultRating={c.rating} maxRating={5} />
                   </Item.Content>
                </Item>
             </Item.Group>

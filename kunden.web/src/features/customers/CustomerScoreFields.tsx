@@ -9,7 +9,7 @@ interface Props {
 const CustomerScoreFields = ({ ratings }: Props) => {
    return (
       <Segment secondary>
-         <Table celled fixed singleLine>
+         <Table celled singleLine>
             <Table.Header>
                <Table.Row>
                   <Table.HeaderCell>Fecha</Table.HeaderCell>
@@ -20,9 +20,9 @@ const CustomerScoreFields = ({ ratings }: Props) => {
             <Table.Body>
                {ratings.map(r => (
                   <Table.Row key={r.irn}>
-                     <Table.Cell>{r.eventDate}</Table.Cell>
-                     <Table.Cell><Rating icon="star" defaultRating={r.rate} maxRating={5} size='huge' disabled /></Table.Cell>
-                     <Table.Cell>{r.comments}</Table.Cell>
+                     <Table.Cell width={2}>{r.eventDate}</Table.Cell>
+                     <Table.Cell width={4}><Rating icon="star" defaultRating={r.rate} maxRating={5} size='huge' disabled /></Table.Cell>
+                     <Table.Cell width={10}>{r.comments}</Table.Cell>
                   </Table.Row>
                ))}
             </Table.Body>
