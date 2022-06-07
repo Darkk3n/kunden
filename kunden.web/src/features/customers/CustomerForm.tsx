@@ -3,8 +3,8 @@ import { observer } from "mobx-react-lite";
 import React, { useEffect, useState } from "react";
 import * as AiIcons from 'react-icons/ai';
 import * as GiIcons from 'react-icons/gi';
-import { Link, useHistory, useParams } from "react-router-dom";
-import { Button, Header, Segment, Tab } from "semantic-ui-react";
+import { useHistory, useParams } from "react-router-dom";
+import { Button, Confirm, Header, Segment, Tab } from "semantic-ui-react";
 import { v4 as uuid } from 'uuid';
 import * as Yup from 'yup';
 import Loading from "../../app/layout/Loading";
@@ -127,10 +127,15 @@ const CustomerForm = () => {
       panes.push({ menuItem: 'Calificaciones', render: () => <Tab.Pane><CustomerScoreFields ratings={customer.customerRates} /></Tab.Pane> })
    }
 
+
+   const [confirm, setConfirm] = useState<boolean>(false);
+
+   const show = () => setConfirm(true);
+   const close = () => setConfirm(false);
+
    if (loading) return <Loading content='Cargando Cliente...' />
 
    if (submitting) return <Loading content='Guardando cambios...' />
-
    return (
       <Segment clearing>
          {
@@ -158,17 +163,16 @@ const CustomerForm = () => {
                      <Button
                         size='mini'
                         negative
-                        as={Link}
-                        to='/customers'
                         floated='right'
                         type='button'
                         content={< GiIcons.GiCancel size={20} />}
-                        title='Cancelar' />
+                        title='Cancelar'
+                        onClick={show} />
                   </div>
                   <Tab menu={{ fluid: true, tabular: true, pointing: true }} panes={panes} />
                   {/* <ErrorMessage
                      name='error' render={() => <Label style={{ marginBotom: 10 }} basic color='red' content={errors.error} />} /> */}
-
+                  <Confirm open={confirm} onCancel={close} onConfirm={() => history.push('/customers')} cancelButton='Cancelar' content='¿Seguro que quiere salir sin guardar cambios?' />
                </Form>
             )}
          </Formik >

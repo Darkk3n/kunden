@@ -2,7 +2,7 @@ import { Form, Formik } from "formik";
 import { observer } from "mobx-react-lite";
 import React, { useEffect, useState } from "react";
 import * as AiIcons from 'react-icons/ai';
-import { Button, Header, Rating, RatingProps } from "semantic-ui-react";
+import { Button, Confirm, Header, Rating, RatingProps } from "semantic-ui-react";
 import * as Yup from 'yup';
 import KundenDateInput from "../../../app/common/form/KundenDateInput";
 import KundenTextArea from "../../../app/common/form/KundenTextArea";
@@ -39,10 +39,15 @@ const CustomerRate = ({ customerirn }: Props) => {
 
    const initialCustomerScore = {
       customerirn: customerirn,
-      eventDate: null,
+      eventDate: new Date(),
       rate: 1,
       comments: ''
    }
+
+   const [confirm, setConfirm] = useState<boolean>(false);
+
+   const show = () => setConfirm(true);
+   const close = () => setConfirm(false);
 
    const [score, setScore] = useState(1);
 
@@ -66,7 +71,7 @@ const CustomerRate = ({ customerirn }: Props) => {
    return (
       <>
          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-            <AiIcons.AiOutlineCloseCircle size={20} onClick={modalStore.closeModal} />
+            <AiIcons.AiOutlineCloseCircle size={20} onClick={show} />
          </div>
          <Formik
             enableReinitialize
@@ -104,6 +109,7 @@ const CustomerRate = ({ customerirn }: Props) => {
                         content='Guardar'
                         disabled={isSubmitting || !dirty || !isValid} />
                   </div>
+                  <Confirm open={confirm} onCancel={close} onConfirm={() => modalStore.closeModal()} cancelButton='Cancelar' content='¿Seguro que quiere salir sin guardar cambios?' />
                </Form>
             )}
          </Formik>

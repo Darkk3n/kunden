@@ -7,8 +7,8 @@ import KundenTextInput from "../../app/common/form/KundenTextInput";
 const CustomerFormFields = () => {
    return (
       <Segment secondary>
-         <label>Nombre *</label>
-         <KundenTextInput name='firstName' placeholder='Nombre' />
+         <label>Nombre(s) *</label>
+         <KundenTextInput name='firstName' placeholder='Nombre(s)' />
          <label>Apellidos *</label>
          <KundenTextInput name='lastName' placeholder='Apellido(s)' />
          <label>INE *</label>

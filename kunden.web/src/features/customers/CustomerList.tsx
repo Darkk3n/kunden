@@ -5,7 +5,7 @@ import { NavLink } from "react-router-dom";
 import { Button, Header } from "semantic-ui-react";
 import Loading from "../../app/layout/Loading";
 import { useStore } from "../../app/stores/store";
-import CustomerComponent from "./CustomerComponent";
+import CustomerComponent from "./CustomerComponent/CustomerComponent";
 import CustomerFilter from "./CustomerFilter";
 import './CustomerList.css';
 
