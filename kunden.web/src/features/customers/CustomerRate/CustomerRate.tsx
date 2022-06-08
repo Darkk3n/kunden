@@ -27,8 +27,8 @@ const CustomerRate = ({ customerirn }: Props) => {
 
    const validations = Yup.object({
       eventDate: Yup.date()
-         .required('Campo requerido')
          .max(new Date(), 'No es posible seleccionar fechas futuras')
+         .required('Campo requerido')
          .nullable(),
       comments: Yup.string()
          .min(20, 'La longiutd minima de los comentarios es de 20 caracteres')
@@ -74,7 +74,6 @@ const CustomerRate = ({ customerirn }: Props) => {
             <AiIcons.AiOutlineCloseCircle size={20} onClick={show} />
          </div>
          <Formik
-            enableReinitialize
             initialValues={initialCustomerScore}
             validationSchema={validations}
             onSubmit={values => handleFormSubmit(values)}>
@@ -98,7 +97,7 @@ const CustomerRate = ({ customerirn }: Props) => {
                      onRate={handleRate} />
                   <br />
                   <br />
-                  <KundenTextArea placeholder="Comentarios" name="comments" rows={5} label='Comentarios *' />
+                  <KundenTextArea placeholder="Comentarios" name="comments" rows={3} label='Comentarios *' />
                   <div style={{ display: 'flex', justifyContent: 'flex-start', marginTop: '10px' }}>
                      <Button
                         loading={submitting}
@@ -109,7 +108,7 @@ const CustomerRate = ({ customerirn }: Props) => {
                         content='Guardar'
                         disabled={isSubmitting || !dirty || !isValid} />
                   </div>
-                  <Confirm open={confirm} onCancel={close} onConfirm={() => modalStore.closeModal()} cancelButton='Cancelar' content='¿Seguro que quiere salir sin guardar cambios?' />
+                  <Confirm open={confirm} onCancel={close} onConfirm={() => modalStore.closeModal()} cancelButton='Cancelar' content='¿Seguro que quiere salir sin guardar cambios?' size="mini" />
                </Form>
             )}
          </Formik>

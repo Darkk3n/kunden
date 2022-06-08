@@ -172,7 +172,7 @@ const CustomerForm = () => {
                   <Tab menu={{ fluid: true, tabular: true, pointing: true }} panes={panes} />
                   {/* <ErrorMessage
                      name='error' render={() => <Label style={{ marginBotom: 10 }} basic color='red' content={errors.error} />} /> */}
-                  <Confirm open={confirm} onCancel={close} onConfirm={() => history.push('/customers')} cancelButton='Cancelar' content='¿Seguro que quiere salir sin guardar cambios?' />
+                  <Confirm open={confirm} onCancel={close} onConfirm={() => history.push('/customers')} cancelButton='Cancelar' content='¿Seguro que quiere salir sin guardar cambios?' size="mini" />
                </Form>
             )}
          </Formik >

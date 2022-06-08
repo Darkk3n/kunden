@@ -86,3 +86,7 @@ div.content {
 .ui.small.modal.transition.visible.active > .content {
 	padding: 10px 10px 10px 10px !important;
 }
+
+.ui.mini.modal.transition.visible.active > .content {
+	padding: 10px 10px 10px 10px !important;
+}

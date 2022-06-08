@@ -20,19 +20,19 @@ const CustomerSearchComponent = ({ c }: Props) => {
                </Item>
                <Item.Content>
                   <label className='title'>
-                     RFC:
+                     {'RFC: '}
                   </label>
                   {c.rfc}
                </Item.Content>
                <Item.Content>
                   <label className='title'>
-                     INE:
+                     {'INE: '}
                   </label>
                   {c.ine}
                </Item.Content>
                <Item.Content>
                   <label className='title'>
-                     CURP:
+                     {'CURP: '}
                   </label>
                   {c.curp}
                </Item.Content>
@@ -40,7 +40,11 @@ const CustomerSearchComponent = ({ c }: Props) => {
                   <label className='title'>
                      Calificación:
                   </label>
-                  <Rating disabled size='huge' icon='star' defaultRating={c.rating} maxRating={5} />
+                  {
+                     c.rating === 0 ?
+                        ' N/A' :
+                        <Rating disabled size='huge' icon='star' defaultRating={c.rating} maxRating={5} />
+                  }
                </Item.Content>
                <Item>
                   <Item.Content>
