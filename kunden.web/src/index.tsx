@@ -1,6 +1,7 @@
 import { createBrowserHistory } from 'history';
+import React from 'react';
 import 'react-datepicker/dist/react-datepicker.css';
-import { createRoot } from 'react-dom/client';
+import ReactDOM from 'react-dom';
 import { Router } from 'react-router-dom';
 import 'react-toastify/dist/ReactToastify.min.css';
 import 'semantic-ui-css/semantic.min.css';
@@ -10,15 +11,13 @@ import reportWebVitals from './reportWebVitals';
 
 export const history = createBrowserHistory();
 
-const divRoot = document.querySelector('#root');
-const root = createRoot(divRoot!);
-
-root.render(<StoreContext.Provider value={store}>
-  <Router history={history} >
-    <App />
-  </Router>
-</StoreContext.Provider>)
+ReactDOM.render(
+  <StoreContext.Provider value={store}>
+    <Router history={history} >
+      <App />
+    </Router>
+  </StoreContext.Provider>,
+  document.getElementById('root')
+);
 
 reportWebVitals();
-
-
