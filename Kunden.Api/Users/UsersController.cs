@@ -20,5 +20,17 @@ namespace Kunden.Api.Controllers
       {
          return Ok(await Mediator.Send(new GetAll.Command {  }));
       }
+
+      //[HttpPost]
+      //public async Task<IActionResult> UpdatePasword(User user)
+      //{
+      //   return Ok(await Mediator.Send(new UpdatePassword.Command { User = user }));
+      //}
+
+      [HttpPut]
+      public async Task<IActionResult> Put(UserDto user)
+      {
+         return Ok(await Mediator.Send(new Update.Command { User = user }));
+      }
    }
 }

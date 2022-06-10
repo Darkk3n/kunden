@@ -20,5 +20,17 @@ namespace Kunden.Api.CustomersRates
       {
          return Ok(await Mediator.Send(new Create.Command { CustomerRate = customerRate }));
       }
+
+      [HttpPut]
+      public async Task<IActionResult> Put(CustomerRate customerRate)
+      {
+         return Ok(await Mediator.Send(new Update.Command { CustomerRate = customerRate }));
+      }
+
+      [HttpDelete]
+      public async Task<IActionResult> Delete(Guid irn)
+      {
+         return Ok(await Mediator.Send(new Delete.Command { IRN = irn }));
+      }
    }
 }
