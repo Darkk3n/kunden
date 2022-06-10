@@ -9,7 +9,8 @@ trigger:
   branches:    
     include:
       - main
-      - Dev
+      - dev
+      
   paths:
     include:
       - kunden.web/
