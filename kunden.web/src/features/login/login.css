@@ -11,14 +11,14 @@
 
 #login-container {
 	display: flex;
-	width: 350px;
-	height: 550px;
+	width: 500px;
+	height: 570px;
 	align-items: center;
 	align-content: center;
 	justify-content: center;
 	flex-direction: column;
 	background-color: white;
-	border-radius: 10px;
+	border-radius: 30px;
 	-webkit-border-radius: 10px;
 	-moz-border-radius: 10px;
 	-ms-border-radius: 10px;
@@ -26,7 +26,7 @@
 }
 
 #login-form {
-	margin-bottom: 120px;
+	margin-bottom: 170px;
 }
 
 .field-label {
@@ -50,12 +50,20 @@
 	-ms-border-radius: 10px;
 	-o-border-radius: 10px;
 	height: 40px;
+	font-family: "Nunito Sans", sans-serif;
 }
 
 #register-button {
+	font-family: "Nunito Sans", sans-serif;
 	border-radius: 10px;
 	-webkit-border-radius: 10px;
 	-moz-border-radius: 10px;
 	-ms-border-radius: 10px;
 	-o-border-radius: 10px;
+}
+.ui.center.aligned.header.login-header {
+	font-family: "Nunito Sans", sans-serif;
+}
+.ui.tiny.center.aligned.header.footer {
+	font-family: "Nunito Sans", sans-serif;
 }

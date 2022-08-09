@@ -1,17 +1,18 @@
 import { Form, Formik } from "formik";
 import { observer } from "mobx-react-lite";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import * as AiIcons from 'react-icons/ai';
 import * as GiIcons from 'react-icons/gi';
 import { useHistory, useParams } from "react-router-dom";
 import { Button, Confirm, Header, Segment, Tab } from "semantic-ui-react";
 import { v4 as uuid } from 'uuid';
 import * as Yup from 'yup';
-import Loading from "../../app/layout/Loading";
-import { Customer, CustomerFormInput } from "../../app/models/customer";
-import CustomerAdress from "../../app/models/customerAdress";
-import { useStore } from "../../app/stores/store";
+import Loading from "../../../app/layout/Loading";
+import { Customer, CustomerFormInput } from "../../../app/models/customer";
+import CustomerAdress from "../../../app/models/customerAdress";
+import { useStore } from "../../../app/stores/store";
 import CustomerAddressFields from "./CustomerAddressFields";
+import './CustomerForm.css';
 import CustomerFormFields from "./CustomerFormFields";
 import CustomerScoreFields from "./CustomerScoreFields";
 
@@ -119,14 +120,13 @@ const CustomerForm = () => {
    }
 
    const panes = [
-      { menuItem: 'General', render: () => <Tab.Pane><CustomerFormFields /></Tab.Pane> },
-      { menuItem: 'Dirección', render: () => <Tab.Pane><CustomerAddressFields /></Tab.Pane> },
+      { menuItem: 'General', render: () => <Tab.Pane ><CustomerFormFields /></Tab.Pane> },
+      { menuItem: 'Dirección', render: () => <Tab.Pane  ><CustomerAddressFields /></Tab.Pane> },
    ]
 
    if (irn) {
-      panes.push({ menuItem: 'Calificaciones', render: () => <Tab.Pane><CustomerScoreFields ratings={customer.customerRates} /></Tab.Pane> })
+      panes.push({ menuItem: 'Calificaciones', render: () => <Tab.Pane  ><CustomerScoreFields ratings={customer.customerRates} /></Tab.Pane> })
    }
-
 
    const [confirm, setConfirm] = useState<boolean>(false);
 
@@ -140,8 +140,8 @@ const CustomerForm = () => {
       <Segment clearing>
          {
             !irn
-               ? <Header as='h2' textAlign='center' content='Nuevo cliente' />
-               : <Header as='h2' textAlign='center' content='Editar cliente' />
+               ? <Header className="form-header" as='h2' textAlign='center' content='Nuevo cliente' />
+               : <Header className="form-header" as='h2' textAlign='center' content='Editar cliente' />
          }
          <Formik
             validationSchema={validations}

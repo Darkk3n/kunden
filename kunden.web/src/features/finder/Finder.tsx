@@ -27,19 +27,19 @@ const Finder = () => {
    if (loading) return <Loading content='Buscando clientes...' />
 
    return (
-      <>
-         <Header textAlign="center" as='h1'>Buscador de clientes</Header>
+      <div className="finder-container">
+         <Header className="finder-title" textAlign="left" as='h1' content='Buscador de clientes' />
          <Searcher searchClick={handleClick} setQuery={handleChange} />
          {
             titleVisible ?
-               <Header textAlign="center" as='h3' content={`Resultados de busqueda: ${customers.length}`} /> : null
+               <Header className="finder-results" textAlign="center" as='h3' content={`Resultados de busqueda: ${customers.length}`} /> : null
          }
          <div className='search-container'>
             {
                customers.map(c => (<CustomerSearchComponent key={c.irn} c={c} />))
             }
          </div>
-      </>
+      </div>
    )
 }
 

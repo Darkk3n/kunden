@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { IconContext } from 'react-icons';
-import * as AiIcons from 'react-icons/ai';
 import * as FaIcons from 'react-icons/fa';
 import * as FiIcons from 'react-icons/fi';
 import { Link } from "react-router-dom";
@@ -41,12 +40,12 @@ const Menu = () => {
       //    icon: <AiIcons.AiOutlineStar />,
       //    cName: 'nav-text'
       // },
-      {
-         title: 'Configuración',
-         path: '/config',
-         icon: <FiIcons.FiSettings />,
-         cName: 'nav-text'
-      }
+      // {
+      //    title: 'Configuración',
+      //    path: '/config',
+      //    icon: <FiIcons.FiSettings />,
+      //    cName: 'nav-text'
+      // }
    ]
 
 
@@ -54,18 +53,8 @@ const Menu = () => {
    return (
       <>
          <IconContext.Provider value={{ color: '#fff' }}>
-            <div className="navbar">
-               <Link to='#' className="menu-bars">
-                  <FaIcons.FaBars onClick={showSidebar} />
-               </Link>
-            </div>
-            <nav className={sidebar ? 'nav-menu active' : 'nav-menu'}>
+            <nav className='nav-menu'>
                <ul className='nav-menu-items' onClick={showSidebar}>
-                  <li className="navbar-toogle">
-                     <Link to='#' className='menu-bars'>
-                        <AiIcons.AiOutlineClose />
-                     </Link>
-                  </li>
                   {
                      menuData.map((item: MenuItem, index: number) => {
                         return (

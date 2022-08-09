@@ -1,6 +1,6 @@
 import { observer } from "mobx-react-lite";
 import { Segment } from "semantic-ui-react";
-import KundenTextInput from "../../app/common/form/KundenTextInput";
+import KundenTextInput from "../../../app/common/form/KundenTextInput";
 
 const CustomerAddressFields = () => {
    return (

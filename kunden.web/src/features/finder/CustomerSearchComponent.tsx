@@ -46,11 +46,9 @@ const CustomerSearchComponent = ({ c }: Props) => {
                         <Rating disabled size='huge' icon='star' defaultRating={c.rating} maxRating={5} />
                   }
                </Item.Content>
-               <Item>
-                  <Item.Content>
-                     <Button size='mini' color='blue' floated='left' content={<AiIcons.AiFillInfoCircle size={20} title='Más información...' />} />
-                  </Item.Content>
-               </Item>
+               <Item.Content className='more-info'>
+                  <Button size='mini' color='blue' floated='left' content={<AiIcons.AiFillInfoCircle size={20} title='Más información...' />} />
+               </Item.Content>
             </Item.Group>
          </Segment>
       </Segment.Group>

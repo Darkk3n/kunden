@@ -33,11 +33,11 @@ const LoginForm = () => {
             validationSchema={validationSchem}>
             {({ handleSubmit, errors }) => (
                <Form id='login-form' className='ui form' onSubmit={handleSubmit}>
-                  <Header as='h1' textAlign='center' >Kunden</Header>
+                  <Header className="login-header" as='h1' textAlign='center' content='Kunden' />
                   <label className='field-label'>Email</label>
-                  <KundenTextInput name='email' placeholder="Email" />
+                  <KundenTextInput size={50} name='email' placeholder="Email" />
                   <label className='field-label'>Contraseña</label>
-                  <KundenTextInput name='password' placeholder="Contraseña" type='password' />
+                  <KundenTextInput size={50} name='password' placeholder="Contraseña" type='password' />
                   <ErrorMessage
                      name='error' render={() => <Label style={{ marginBottom: 15, display: 'flex', justifyContent: 'center' }} basic color='red' content={errors.error} />} />
                   <Button inverted id='login-submit' loading={loading} floated='right' type='submit' content='Iniciar Sesión' fluid />
@@ -45,7 +45,7 @@ const LoginForm = () => {
                </Form>
             )}
          </Formik>
-         <Header size="tiny" textAlign='center' content='JanusLabs - Copyright &copy; 2022' />
+         <Header className="footer" size="tiny" textAlign='center' content='JanusLabs - Copyright &copy; 2022' />
       </>
    )
 }

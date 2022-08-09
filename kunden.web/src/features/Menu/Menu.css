@@ -1,5 +1,5 @@
 .navbar {
-	background-color: #060b26;
+	background-color: #262b40;
 	height: 80px;
 	display: flex;
 	justify-content: start;
@@ -13,29 +13,14 @@
 }
 
 .nav-menu {
-	background-color: #060b26;
+	background-color: #262b40;
 	width: 200px;
 	height: 100vh;
 	display: flex;
 	justify-content: center;
 	position: fixed;
 	top: 0;
-	left: 0;
-	transition: 300ms;
-	-webkit-transition: 300ms;
-	-moz-transition: 300ms;
-	-ms-transition: 300ms;
-	-o-transition: 300ms;
-	z-index: 9;
-}
-
-.nav-menu.active {
-	left: 100%;
-	transition: 350ms;
-	-webkit-transition: 350ms;
-	-moz-transition: 350ms;
-	-ms-transition: 350ms;
-	-o-transition: 350ms;
+	/* left: 0; */
 }
 
 .nav-text {
@@ -82,6 +67,7 @@
 
 .nav-menu-items {
 	width: 100%;
+	margin-top: 30px;
 }
 
 .navbar-toogle {

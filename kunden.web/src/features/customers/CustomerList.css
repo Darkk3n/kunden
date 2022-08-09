@@ -1,18 +1,15 @@
 .customer-header {
 	display: flex;
 	align-items: center;
-	justify-content: center;
+	justify-content: space-between;
 	flex-direction: row;
 	margin-top: 10px;
+	margin-left: 10px;
+	margin-right: 10px;
 }
-
-hr.rounded {
-	border-top: 8px solid #bbb;
-	border-radius: 5px;
-	-webkit-border-radius: 5px;
-	-moz-border-radius: 5px;
-	-ms-border-radius: 5px;
-	-o-border-radius: 5px;
+.ui.left.aligned.header.customer-title {
+	font-family: "Nunito Sans", sans-serif;
+	margin-left: 10px;
 }
 
 .list-container {
@@ -24,4 +21,15 @@ hr.rounded {
 	padding-left: 20px;
 	align-content: center;
 	justify-content: center;
+}
+
+.container {
+	margin-left: 200px;
+	margin-top: 30px;
+}
+
+.ui.button.new-button {
+	background-color: #61dafb;
+	color: #262b40;
+	font-family: "Nunito Sans", sans-serif;
 }

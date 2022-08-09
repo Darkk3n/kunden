@@ -1,5 +1,6 @@
 body {
-	background-color: lightgray !important;
+	background-color: rgb(213, 208, 208) !important;
+	font-family: "Nunito Sans", sans-serif;
 }
 
 .segment {
@@ -14,40 +15,6 @@ body {
 
 .react-datepicker-wrapper {
 	width: 100%;
-}
-
-.mainhead {
-	display: flex;
-	align-items: center;
-	background-image: linear-gradient(
-		120deg,
-		rgba(2, 0, 36, 1) 0%,
-		rgba(12, 32, 172, 1) 35%,
-		rgba(0, 212, 255, 1) 100%
-	) !important;
-	height: 100vh;
-}
-
-.ui.segments.group {
-	display: flex;
-	width: 350px;
-	align-items: center;
-	justify-content: center;
-	border: none;
-	margin-bottom: 10px;
-	padding: 1px;
-	flex-direction: row;
-	flex-wrap: wrap;
-}
-
-.ui.segments.group:first-child {
-	margin-top: 15px;
-}
-
-.ui.segment.card {
-	width: 100%;
-	padding: 10px 10px;
-	flex: 33.33%;
 }
 
 .ui.fluid.positive.right.floated.button#login-submit {

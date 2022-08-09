@@ -1,5 +1,5 @@
 import { observer } from "mobx-react-lite";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import * as MdIcons from 'react-icons/md';
 import { NavLink } from "react-router-dom";
 import { Button, Header } from "semantic-ui-react";
@@ -21,12 +21,10 @@ const CustomerList = () => {
 
    if (loading) return <Loading content='Cargando lista de clientes...' />
    return (
-      <>
-         <Header textAlign="center" as='h1'>Clientes</Header>
-         <hr className='rounded' />
+      <div className="container">
+         <Header className="customer-title" textAlign="left" as='h1' content='Clientes' />
          <div className='customer-header'>
-            <Button as={NavLink} to='/createCustomer'
-               positive
+            <Button className="new-button" as={NavLink} to='/createCustomer'
                content=' Nuevo'
                icon={<MdIcons.MdPersonAdd size={17} style={{ verticalAlign: 'bottom' }} />} />
             <CustomerFilter />
@@ -34,7 +32,7 @@ const CustomerList = () => {
          <div className='list-container'>
             {customers.map(c => (<CustomerComponent key={c.irn} c={c} />))}
          </div >
-      </>
+      </div>
    )
 }
 

@@ -1,10 +1,9 @@
 import { observer } from 'mobx-react-lite';
-import React from 'react';
 import { Route, Switch, useLocation } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import Company from '../../features/company/Company';
 import ConfigComponent from '../../features/configuration/ConfigComponent';
-import CustomerForm from '../../features/customers/CustomerForm';
+import CustomerForm from '../../features/customers/CustomerForm/CustomerForm';
 import CustomerList from '../../features/customers/CustomerList';
 import CustomerRate from '../../features/customers/CustomerRate/CustomerRate';
 import DashboardComponent from '../../features/dashboard/Dashboard';

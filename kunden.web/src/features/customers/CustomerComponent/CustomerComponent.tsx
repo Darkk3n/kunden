@@ -44,29 +44,27 @@ const CustomerComponent = ({ c }: Props) => {
                   <label className='title'>CURP: </label>
                   {c.curp}
                </Item.Content>
-               <Item>
-                  <Item.Content>
-                     <Button as={Link}
-                        to={`/manage/${c.irn}`}
-                        size='mini'
-                        color='teal'
-                        floated='left'
-                        content={<AiIcons.AiFillEdit size={20} title='Editar' />} />
-                     <Button color='yellow'
-                        size='mini'
-                        floated='left'
-                        content={<AiIcons.AiFillStar size={20} title='Nueva Calificación' />}
-                        onClick={() => modalStore.openModal(<CustomerRate customerirn={c.irn} />)}
-                     />
-                     <Button size='mini'
-                        color='red'
-                        floated='left'
-                        content={<MdIcons.MdDelete size={20}
-                           title='Eliminar'
-                           onClick={show} />} />
-                     <Confirm open={confirm} onCancel={close} onConfirm={() => deleteCustomer(c.irn)} cancelButton='Cancelar' content='¿Desea eliminar este registro?' />
-                  </Item.Content>
-               </Item>
+               <Item.Content className='buttons'>
+                  <Button as={Link}
+                     to={`/manage/${c.irn}`}
+                     size='mini'
+                     color='teal'
+                     floated='left'
+                     content={<AiIcons.AiFillEdit size={20} title='Editar' />} />
+                  <Button color='yellow'
+                     size='mini'
+                     floated='left'
+                     content={<AiIcons.AiFillStar size={20} title='Nueva Calificación' />}
+                     onClick={() => modalStore.openModal(<CustomerRate customerirn={c.irn} />)}
+                  />
+                  <Button size='mini'
+                     color='red'
+                     floated='left'
+                     content={<MdIcons.MdDelete size={20}
+                        title='Eliminar'
+                        onClick={show} />} />
+                  <Confirm open={confirm} onCancel={close} onConfirm={() => deleteCustomer(c.irn)} cancelButton='Cancelar' content='¿Desea eliminar este registro?' />
+               </Item.Content>
             </Item.Group>
          </Segment>
       </Segment.Group>

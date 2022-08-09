@@ -1,7 +1,7 @@
 import { observer } from "mobx-react-lite";
-import React from "react";
 import { Container, Segment } from "semantic-ui-react";
 import Login from "../login/login";
+import './HomePage.css';
 
 const HomePage = () => {
 

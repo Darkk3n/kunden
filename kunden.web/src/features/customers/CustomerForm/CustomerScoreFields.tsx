@@ -1,7 +1,6 @@
 import { observer } from "mobx-react-lite";
-import React from "react";
 import { Rating, Segment, Table } from "semantic-ui-react";
-import { CustomerRateDisplay } from "../../app/models/customer";
+import { CustomerRateDisplay } from "../../../app/models/customer";
 
 interface Props {
    ratings: CustomerRateDisplay[]
@@ -9,7 +8,7 @@ interface Props {
 const CustomerScoreFields = ({ ratings }: Props) => {
    return (
       <Segment secondary>
-         <Table celled singleLine>
+         <Table celled singleLine className="scores">
             <Table.Header>
                <Table.Row>
                   <Table.HeaderCell>Fecha</Table.HeaderCell>
