@@ -6,12 +6,13 @@ namespace Kunden.Core.CustomersRates
 {
    public class Update
    {
-      public class Command : IRequest<Unit>
+      // Returns false when no record has that IRN.
+      public class Command : IRequest<bool>
       {
          public CustomerRate CustomerRate { get; set; }
       }
 
-      public class UpdateCommandHandler : IRequestHandler<Command, Unit>
+      public class UpdateCommandHandler : IRequestHandler<Command, bool>
       {
          readonly IAsyncRespository<CustomerRate> asyncRespository;
 
@@ -20,10 +21,9 @@ namespace Kunden.Core.CustomersRates
             this.asyncRespository = asyncRespository;
          }
 
-         public async Task<Unit> Handle(Command request, CancellationToken cancellationToken)
+         public async Task<bool> Handle(Command request, CancellationToken cancellationToken)
          {
-            await asyncRespository.UpdateAsync(request.CustomerRate);
-            return Unit.Value;
+            return await asyncRespository.UpdateAsync(request.CustomerRate);
          }
       }
    }

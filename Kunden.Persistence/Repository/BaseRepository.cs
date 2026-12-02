@@ -24,28 +24,24 @@ namespace Kunden.Persistence.Repository
 
       public async Task<T> AddAsync(T entity)
       {
-         try
-         {
-            await _dbContext.Set<T>().AddAsync(entity);
-            await _dbContext.SaveChangesAsync();
-         }
-         catch (Exception ex)
-         {
-
-         }
+         await _dbContext.Set<T>().AddAsync(entity);
+         await _dbContext.SaveChangesAsync();
          return entity;
       }
 
-      public async Task UpdateAsync(T entity)
+      // Returns false when the row does not exist (the UPDATE affected 0 rows); any other database
+      // error propagates.
+      public async Task<bool> UpdateAsync(T entity)
       {
+         _dbContext.Update(entity);
          try
          {
-            _dbContext.Update(entity);
             await _dbContext.SaveChangesAsync();
+            return true;
          }
-         catch (Exception ex)
+         catch (DbUpdateConcurrencyException)
          {
-
+            return false;
          }
       }
 

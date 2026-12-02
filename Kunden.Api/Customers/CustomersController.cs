@@ -31,7 +31,7 @@ namespace Kunden.Api.Customers
       [HttpPut("{irn}")]
       public async Task<IActionResult> Put(Customer customer)
       {
-         return Ok(await Mediator.Send(new Update.Command { Customer = customer }));
+         return await Mediator.Send(new Update.Command { Customer = customer }) ? Ok() : NotFound();
       }
 
       [HttpDelete("{irn}")]

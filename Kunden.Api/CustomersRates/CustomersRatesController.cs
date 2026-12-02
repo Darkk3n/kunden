@@ -25,7 +25,7 @@ namespace Kunden.Api.CustomersRates
       [HttpPut]
       public async Task<IActionResult> Put(CustomerRate customerRate)
       {
-         return Ok(await Mediator.Send(new Update.Command { CustomerRate = customerRate }));
+         return await Mediator.Send(new Update.Command { CustomerRate = customerRate }) ? Ok() : NotFound();
       }
 
       [HttpDelete]
