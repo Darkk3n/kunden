@@ -11,7 +11,7 @@ namespace Kunden.Persistence
       public static IServiceCollection AddPersistenceServices(this IServiceCollection services, IConfiguration configuration)
       {
          services.AddDbContext<KundenDataContext>(options =>
-             options.UseSqlite(configuration.GetConnectionString("KundenConnectionString")));
+             options.UseNpgsql(configuration.GetConnectionString("KundenConnectionString")));
          services.AddScoped(typeof(IAsyncRespository<>), typeof(BaseRepository<>));
          services.AddScoped<ICustomerRepository, CustomerRepository>();
          return services;

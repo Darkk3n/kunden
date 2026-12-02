@@ -10,8 +10,8 @@ namespace Kunden.Api.Shared
 	{
       public static IServiceCollection AddApplicationServices(this IServiceCollection services)
       {
-         services.AddAutoMapper(typeof(MappingProfiles).Assembly);
-         services.AddMediatR(typeof(Create.Handler).Assembly);
+         services.AddAutoMapper(cfg => { }, typeof(MappingProfiles).Assembly);
+         services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Create.Handler).Assembly));
          services.AddValidatorsFromAssembly(typeof(Create.Handler).Assembly);
          services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehaviour<,>));
          services.AddTransient(typeof(IPipelineBehavior<,>), typeof(LoggingBehaviour<,>));

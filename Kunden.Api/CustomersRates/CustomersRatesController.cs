@@ -18,7 +18,8 @@ namespace Kunden.Api.CustomersRates
       [HttpPost]
       public async Task<IActionResult> Create(CustomerRate customerRate)
       {
-         return Ok(await Mediator.Send(new Create.Command { CustomerRate = customerRate }));
+         await Mediator.Send(new Create.Command { CustomerRate = customerRate });
+         return Ok();
       }
 
       [HttpPut]

@@ -3,6 +3,9 @@ using Kunden.Api.Shared;
 using Kunden.Persistence;
 using Microsoft.EntityFrameworkCore;
 
+// Domain DateTimes have Unspecified kind; map them to "timestamp without time zone".
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddCors(opt =>
 {
@@ -22,6 +25,7 @@ builder.Services.AddControllers()
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddHealthChecks();
 builder.Services.AddApplicationServices();
 builder.Services.AddPersistenceServices(builder.Configuration);
 
@@ -53,5 +57,6 @@ app.UseCors();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 await app.RunAsync();

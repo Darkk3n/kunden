@@ -12,7 +12,8 @@ namespace Kunden.Api.Controllers
       [HttpPost]
       public async Task<IActionResult> Create(User user)
       {
-         return Ok(await Mediator.Send(new Create.Command { User = user }));
+         await Mediator.Send(new Create.Command { User = user });
+         return Ok();
       }
 
       [HttpGet(nameof(GetAll))]

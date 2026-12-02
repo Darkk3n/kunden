@@ -20,10 +20,9 @@ namespace Kunden.Core.Users
             this.asyncRespository = asyncRespository;
          }
 
-         public async Task<Unit> Handle(Command request, CancellationToken cancellationToken)
+         public async Task Handle(Command request, CancellationToken cancellationToken)
          {
-            await asyncRespository.AddAsync(request.User);
-            return Unit.Value;
+            await asyncRespository.AddAsync(request.User);
          }
       }
    }

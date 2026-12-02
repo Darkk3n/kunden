@@ -24,7 +24,8 @@ namespace Kunden.Api.Customers
       [HttpPost]
       public async Task<IActionResult> Create(Customer customer)
       {
-         return Ok(await Mediator.Send(new Create.Command { Customer = customer }));
+         await Mediator.Send(new Create.Command { Customer = customer });
+         return Ok();
       }
 
       [HttpPut("{irn}")]
