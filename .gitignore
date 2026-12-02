@@ -1,14 +1,13 @@
-﻿################################################################################
+################################################################################
 # This .gitignore file was automatically created by Microsoft(R) Visual Studio.
 ################################################################################
 
 /Kunden.Api/obj
-*.sqlite
 *.suo
 node_modules
 bin
 obj
 .DS_Store
-Kunden.Api/kunden.db-shm
-Kunden.Api/kunden.db-wal
-Kunden.Api/kunden.db
+.env
+.env.local
+kunden.web/dist

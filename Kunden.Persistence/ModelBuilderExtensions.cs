@@ -10,7 +10,7 @@ namespace Kunden.Persistence
          modelBuilder.Entity<Customer>().HasData(
              new Customer
              {
-                IRN = Guid.NewGuid(),
+                IRN = new Guid("00000000-0000-0000-0000-000000000001"),
                 FirstName = "William",
                 LastName = "Shakespeare",
                 ActiveFlag = true,
@@ -21,7 +21,7 @@ namespace Kunden.Persistence
              },
              new Customer
              {
-                IRN = Guid.NewGuid(),
+                IRN = new Guid("00000000-0000-0000-0000-000000000002"),
                 FirstName = "Steve",
                 LastName = "Jobs",
                 ActiveFlag = true,
@@ -32,7 +32,7 @@ namespace Kunden.Persistence
              },
              new Customer
              {
-                IRN = Guid.NewGuid(),
+                IRN = new Guid("00000000-0000-0000-0000-000000000003"),
                 FirstName = "Porfirio",
                 LastName = "Diaz",
                 ActiveFlag = true,
@@ -43,7 +43,7 @@ namespace Kunden.Persistence
              },
              new Customer
              {
-                IRN = Guid.NewGuid(),
+                IRN = new Guid("00000000-0000-0000-0000-000000000004"),
                 FirstName = "Bill",
                 LastName = "Gates",
                 ActiveFlag = true,
@@ -54,7 +54,7 @@ namespace Kunden.Persistence
              },
              new Customer
              {
-                IRN = Guid.NewGuid(),
+                IRN = new Guid("00000000-0000-0000-0000-000000000005"),
                 FirstName = "Bill",
                 LastName = "Johnson",
                 ActiveFlag = true,
@@ -65,7 +65,7 @@ namespace Kunden.Persistence
              },
              new Customer
              {
-                IRN = Guid.NewGuid(),
+                IRN = new Guid("00000000-0000-0000-0000-000000000006"),
                 FirstName = "John",
                 LastName = "Doe",
                 ActiveFlag = true,
@@ -76,7 +76,7 @@ namespace Kunden.Persistence
              },
              new Customer
              {
-                IRN = Guid.NewGuid(),
+                IRN = new Guid("00000000-0000-0000-0000-000000000007"),
                 FirstName = "Jane",
                 LastName = "Doe",
                 ActiveFlag = true,

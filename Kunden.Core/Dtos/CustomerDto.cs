@@ -1,5 +1,4 @@
 using Kunden.Domain.Customers;
-using Kunden.Persistence.Migrations;
 
 namespace Kunden.Core.Dtos
 {

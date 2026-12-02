@@ -5,46 +5,52 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
 namespace Kunden.Persistence.Migrations
 {
     [DbContext(typeof(KundenDataContext))]
-    [Migration("20220331044030_SeedData")]
-    partial class SeedData
+    [Migration("20261202014827_InitialCreate")]
+    partial class InitialCreate
     {
+        /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "6.0.2");
+            modelBuilder
+                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("Relational:MaxIdentifierLength", 63);
+
+            NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.Entity("Kunden.Domain.Customers.Customer", b =>
                 {
                     b.Property<Guid>("IRN")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+                        .HasColumnType("uuid");
 
                     b.Property<bool>("ActiveFlag")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.Property<DateTime>("BornDate")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("CURP")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<string>("FirstName")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<string>("INE")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<string>("LastName")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<string>("RFC")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.HasKey("IRN");
 
@@ -53,7 +59,7 @@ namespace Kunden.Persistence.Migrations
                     b.HasData(
                         new
                         {
-                            IRN = new Guid("cc062bfe-de59-4aba-9f81-451876196e07"),
+                            IRN = new Guid("00000000-0000-0000-0000-000000000001"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "GORF90",
@@ -64,7 +70,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("d1887d84-a092-43bf-82f7-611ae6bc7e61"),
+                            IRN = new Guid("00000000-0000-0000-0000-000000000002"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "AURG88",
@@ -75,7 +81,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("f2416277-6e68-495f-a9d2-976ba89085e4"),
+                            IRN = new Guid("00000000-0000-0000-0000-000000000003"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "GAHY90",
@@ -86,7 +92,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("ed866b50-de1c-4ade-90f7-49eaddb4dd9f"),
+                            IRN = new Guid("00000000-0000-0000-0000-000000000004"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "AURG88",
@@ -97,7 +103,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("c8b69e4f-bd20-417a-b9ad-0d2d1af5e196"),
+                            IRN = new Guid("00000000-0000-0000-0000-000000000005"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "MORM90",
@@ -108,7 +114,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("d8c99696-fac9-452b-ab08-540c138c45b3"),
+                            IRN = new Guid("00000000-0000-0000-0000-000000000006"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "IAZO19",
@@ -119,7 +125,7 @@ namespace Kunden.Persistence.Migrations
                         },
                         new
                         {
-                            IRN = new Guid("42d0e6ce-925a-4bf9-a2a3-0f6ace3d9a52"),
+                            IRN = new Guid("00000000-0000-0000-0000-000000000007"),
                             ActiveFlag = true,
                             BornDate = new DateTime(2022, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CURP = "IRPQ93",
@@ -134,28 +140,28 @@ namespace Kunden.Persistence.Migrations
                 {
                     b.Property<Guid>("IRN")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Address1")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<string>("Address2")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<string>("Address3")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<string>("City")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<Guid>("CustomerIRN")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("uuid");
 
                     b.Property<string>("PostalCode")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<string>("State")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.HasKey("IRN");
 
@@ -164,32 +170,58 @@ namespace Kunden.Persistence.Migrations
                     b.ToTable("CustomerAdress");
                 });
 
+            modelBuilder.Entity("Kunden.Domain.Customers.CustomerRate", b =>
+                {
+                    b.Property<Guid>("IRN")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Comments")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<Guid>("CustomerIRN")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("EventDate")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<decimal>("Rate")
+                        .HasColumnType("decimal");
+
+                    b.HasKey("IRN");
+
+                    b.HasIndex("CustomerIRN");
+
+                    b.ToTable("CustomerRate");
+                });
+
             modelBuilder.Entity("Kunden.Domain.Users.User", b =>
                 {
                     b.Property<Guid>("IRN")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+                        .HasColumnType("uuid");
 
                     b.Property<DateTime>("BornDate")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("Email")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<string>("FirstName")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<string>("LastName")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<byte[]>("PasswordHash")
-                        .HasColumnType("BLOB");
+                        .HasColumnType("bytea");
 
                     b.Property<byte[]>("PasswordSalt")
-                        .HasColumnType("BLOB");
+                        .HasColumnType("bytea");
 
                     b.Property<int>("Sex")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.HasKey("IRN");
 
@@ -198,18 +230,27 @@ namespace Kunden.Persistence.Migrations
 
             modelBuilder.Entity("Kunden.Domain.Customers.CustomerAdress", b =>
                 {
-                    b.HasOne("Kunden.Domain.Customers.Customer", "Customer")
+                    b.HasOne("Kunden.Domain.Customers.Customer", null)
                         .WithMany("CustomerAdresses")
                         .HasForeignKey("CustomerIRN")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
 
-                    b.Navigation("Customer");
+            modelBuilder.Entity("Kunden.Domain.Customers.CustomerRate", b =>
+                {
+                    b.HasOne("Kunden.Domain.Customers.Customer", null)
+                        .WithMany("CustomerRates")
+                        .HasForeignKey("CustomerIRN")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Kunden.Domain.Customers.Customer", b =>
                 {
                     b.Navigation("CustomerAdresses");
+
+                    b.Navigation("CustomerRates");
                 });
 #pragma warning restore 612, 618
         }
