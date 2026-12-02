@@ -1,4 +1,7 @@
-﻿namespace Kunden.Domain.CustomerSearch
+using System.Linq.Expressions;
+using Kunden.Domain.Customers;
+
+namespace Kunden.Domain.CustomerSearch
 {
    public class CustomerSearchResult
    {
@@ -15,5 +18,20 @@
       public string LastName { get; set; }
 
       public decimal Rating { get; set; }
+   }
+
+   public static class CustomerSearchMapper
+   {
+      // Used as an EF projection; the average rating is computed in SQL (0 when unrated).
+      public static readonly Expression<Func<Customer, CustomerSearchResult>> ToResult = c => new CustomerSearchResult
+      {
+         IRN = c.IRN,
+         INE = c.INE,
+         CURP = c.CURP,
+         RFC = c.RFC,
+         FirstName = c.FirstName,
+         LastName = c.LastName,
+         Rating = c.CustomerRates.Any() ? c.CustomerRates.Average(r => r.Rate) : 0m
+      };
    }
 }

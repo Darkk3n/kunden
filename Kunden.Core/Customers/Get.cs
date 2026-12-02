@@ -1,9 +1,7 @@
-﻿using System.ComponentModel;
-using AutoMapper;
 using Kunden.Core.Dtos;
-using Kunden.Domain.Customers;
-using Kunden.Persistence.Customers;
+using Kunden.Persistence;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace Kunden.Core.Customers
 {
@@ -16,18 +14,19 @@ namespace Kunden.Core.Customers
 
       public class GetCommandHandler : IRequestHandler<Command, CustomerDto>
       {
-         readonly ICustomerRepository customerRepo;
-         readonly IMapper mapper;
+         readonly KundenDataContext dataContext;
 
-         public GetCommandHandler(IMapper mapper, ICustomerRepository customerRepo)
+         public GetCommandHandler(KundenDataContext dataContext)
          {
-            this.mapper = mapper;
-            this.customerRepo = customerRepo;
+            this.dataContext = dataContext;
          }
 
          public async Task<CustomerDto> Handle(Command request, CancellationToken cancellationToken)
          {
-            return mapper.Map<CustomerDto>(await customerRepo.GetByIdAsync(request.IRN));
+            return await dataContext.Customers
+               .Where(c => c.IRN == request.IRN)
+               .Select(CustomerMapper.ToDto)
+               .FirstOrDefaultAsync(cancellationToken);
          }
       }
    }

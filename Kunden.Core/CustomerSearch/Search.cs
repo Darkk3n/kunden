@@ -1,9 +1,7 @@
 ﻿using System.Linq.Expressions;
-using AutoMapper;
 using Kunden.Domain.Customers;
 using Kunden.Domain.CustomerSearch;
 using Kunden.Persistence;
-using Kunden.Persistence.Repository;
 using LinqKit;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -19,24 +17,20 @@ namespace Kunden.Core.CustomerSearch
 
       public class GetAllCommandHandler : IRequestHandler<Command, IEnumerable<CustomerSearchResult>>
       {
-         readonly IAsyncRespository<Customer> asyncRespository;
-         readonly IMapper mapper;
          readonly KundenDataContext dataContext;
 
-         public GetAllCommandHandler(IMapper mapper, KundenDataContext dataContext)
+         public GetAllCommandHandler(KundenDataContext dataContext)
          {
-            this.mapper = mapper;
             this.dataContext = dataContext;
          }
 
          public async Task<IEnumerable<CustomerSearchResult>> Handle(Command request, CancellationToken cancellationToken)
          {
             //https://github.com/scottksmith95/LINQKit
-            var customers = await dataContext.Customers
-               .Include(e => e.CustomerRates)
+            return await dataContext.Customers
                .Where(ContainsKeys(request.SearchKeys))
-               .ToListAsync();
-            return mapper.Map<IEnumerable<CustomerSearchResult>>(customers);
+               .Select(CustomerSearchMapper.ToResult)
+               .ToListAsync(cancellationToken);
          }
 
          public static Expression<Func<Customer, bool>> ContainsKeys(params string[] keywords)

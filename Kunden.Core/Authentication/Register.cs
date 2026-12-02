@@ -1,6 +1,5 @@
 ﻿using System.Security.Cryptography;
 using System.Text;
-using AutoMapper;
 using Kunden.Domain.Users;
 using Kunden.Persistence.Repository;
 using MediatR;
@@ -16,12 +15,10 @@ namespace Kunden.Core.Authentication
 
       public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Result<Unit>>
       {
-			readonly IMapper mapper;
 			readonly IAsyncRespository<User> asyncRespository;
 
-         public RegisterCommandHandler(IMapper mapper, IAsyncRespository<User> asyncRespository)
+         public RegisterCommandHandler(IAsyncRespository<User> asyncRespository)
          {
-				this.mapper = mapper;
 				this.asyncRespository = asyncRespository;
          }
 
@@ -31,7 +28,7 @@ namespace Kunden.Core.Authentication
             if (user == null)
             {
                CreatePasswordHash(request.User.Password, out byte[] passwordHash, out byte[] passwordSalt);
-               var newUser = mapper.Map<User>(request.User);               
+               var newUser = UserMapper.ToEntity(request.User);
                newUser.PasswordHash = passwordHash;
                newUser.PasswordSalt = passwordSalt;
                await asyncRespository.AddAsync(newUser);
