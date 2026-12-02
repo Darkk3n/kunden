@@ -1,0 +1,59 @@
+body {
+	background-color: rgb(213, 208, 208) !important;
+	font-family: "Nunito Sans", sans-serif;
+}
+
+.segment {
+	margin-bottom: 1.5em;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+.react-datepicker-wrapper {
+	width: 100%;
+}
+
+.ui.fluid.positive.right.floated.button#login-submit {
+	margin-bottom: 18px;
+}
+
+.ui.fluid.positive.right.floated.button#register-submit {
+	margin-bottom: 16px;
+}
+
+.ui.container.home-footer {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 120px;
+	width: 100%;
+	border: 2px solid white;
+	background-color: black;
+	margin-top: auto;
+}
+
+.ui.container.home-container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	align-content: center;
+	justify-content: center;
+	width: 100%;
+	height: 100vh;
+}
+
+div.content {
+	padding: 0 5px 5px 5px !important;
+}
+
+.ui.small.modal.transition.visible.active > .content {
+	padding: 10px 10px 10px 10px !important;
+}
+
+.ui.mini.modal.transition.visible.active > .content {
+	padding: 10px 10px 10px 10px !important;
+}

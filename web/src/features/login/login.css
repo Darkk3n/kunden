@@ -1,0 +1,69 @@
+.segment.ui.clearing.segment {
+	padding-bottom: 30px;
+	border-radius: 10px;
+	-webkit-border-radius: 10px;
+	-moz-border-radius: 10px;
+	-ms-border-radius: 10px;
+	-o-border-radius: 10px;
+	margin-left: 300px;
+	margin-right: 300px;
+}
+
+#login-container {
+	display: flex;
+	width: 500px;
+	height: 570px;
+	align-items: center;
+	align-content: center;
+	justify-content: center;
+	flex-direction: column;
+	background-color: white;
+	border-radius: 30px;
+	-webkit-border-radius: 10px;
+	-moz-border-radius: 10px;
+	-ms-border-radius: 10px;
+	-o-border-radius: 10px;
+}
+
+#login-form {
+	margin-bottom: 170px;
+}
+
+.field-label {
+	color: black;
+	display: flex;
+	align-content: flex-start;
+}
+
+#login-submit {
+	margin-bottom: 10px;
+	background: rgb(2, 0, 36);
+	background-image: linear-gradient(
+		120deg,
+		rgba(2, 0, 36, 1) 0%,
+		rgba(12, 32, 172, 1) 35%,
+		rgba(0, 212, 255, 1) 100%
+	);
+	border-radius: 10px;
+	-webkit-border-radius: 10px;
+	-moz-border-radius: 10px;
+	-ms-border-radius: 10px;
+	-o-border-radius: 10px;
+	height: 40px;
+	font-family: "Nunito Sans", sans-serif;
+}
+
+#register-button {
+	font-family: "Nunito Sans", sans-serif;
+	border-radius: 10px;
+	-webkit-border-radius: 10px;
+	-moz-border-radius: 10px;
+	-ms-border-radius: 10px;
+	-o-border-radius: 10px;
+}
+.ui.center.aligned.header.login-header {
+	font-family: "Nunito Sans", sans-serif;
+}
+.ui.tiny.center.aligned.header.footer {
+	font-family: "Nunito Sans", sans-serif;
+}
