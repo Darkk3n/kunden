@@ -44,6 +44,7 @@ By 2026 the project no longer ran: .NET 6 had reached end of support, and Create
 | Mapping | AutoMapper | **Hand-written mappers**: EF projections that build DTOs in SQL. This removed a dependency with known vulnerabilities and a commercial license on newer versions |
 | Mediator | MediatR 10 | MediatR 12 (the last Apache-licensed line) |
 | Client build | Create React App | **Vite 8** |
+| React | 17 (a 2022 move to 18 was reverted) | **React 18** with `createRoot`, plus mobx-react-lite 4. React 19 is held back by Semantic UI React, which still relies on an API that 19 removed |
 | Packages | npm, one project per folder | **pnpm workspace**: one command starts the database-backed API and the client together |
 | Layout | Projects at the repository root | `api/` (four .NET projects) and `web/` (client) |
 | CI | Azure Pipelines | Removed; the project is now developed locally |

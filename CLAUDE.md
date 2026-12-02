@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Kunden is a customer-management app: an ASP.NET Core (.NET 10) Web API on PostgreSQL (`api/`, solution `Kunden.slnx` at the root) plus a Vite + React 17 TypeScript client (`web/`), run together from a root pnpm workspace. User-facing strings and error messages are in Spanish.
+Kunden is a customer-management app: an ASP.NET Core (.NET 10) Web API on PostgreSQL (`api/`, solution `Kunden.slnx` at the root) plus a Vite + React 18 TypeScript client (`web/`), run together from a root pnpm workspace. User-facing strings and error messages are in Spanish.
 
 ## Commands
 
@@ -45,7 +45,7 @@ Other details:
 
 ## Frontend architecture (`web/src`)
 
-- Stack: Vite 8 (`vite.config.ts`; CSS minification is off because semantic-ui-css has selectors lightningcss rejects), React 17, react-router-dom v5 (`Switch`/`Route`, custom `history` exported from `index.tsx`), MobX + mobx-react-lite, Semantic UI React, Formik + Yup, axios, react-toastify. A React 18 migration was reverted (PR 60), so stay on React 17 / router v5 APIs unless doing that migration deliberately.
+- Stack: Vite 8 (`vite.config.ts`; CSS minification is off because semantic-ui-css has selectors lightningcss rejects), React 18 (`createRoot` in `index.tsx`), react-router-dom v5 (`Switch`/`Route`, custom `history` exported from `index.tsx`), MobX + mobx-react-lite 4, Semantic UI React, Formik + Yup, axios, react-toastify. React 19 is blocked by semantic-ui-react 2.x, which calls `ReactDOM.findDOMNode` (removed in 19); its 3.0 line is an unmaintained beta. Dev builds log `defaultProps`/`findDOMNode` deprecation warnings from Semantic UI and react-toastify 8; they are expected.
 - `app/api/agent.ts`: the single axios client. `baseURL` comes from `VITE_API_URL`, attaches the bearer token from `commonStore`, adds an artificial 1s delay to every response, and flattens 400 `errors` objects into thrown arrays.
 - `app/stores/`: MobX class stores (`makeAutoObservable`, `runInAction` after awaits) aggregated in `store.ts` and accessed via `useStore()`. Components are wrapped in `observer`.
 - `app/models/`: TS types mirroring API DTOs. `app/common/form/`: Formik-bound input wrappers (`KundenTextInput`, etc.).

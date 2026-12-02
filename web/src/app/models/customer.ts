@@ -41,7 +41,8 @@ export interface CustomerRateInput {
 
 export interface CustomerRateDisplay {
    irn: string,
-   eventDate: Date | null,
+   // Sent by the API as a "yyyy/MM/dd" string (DateOnlyConverter).
+   eventDate: string,
    rate: string | number | undefined,
    comments: string
 }
