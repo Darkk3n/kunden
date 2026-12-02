@@ -2,7 +2,7 @@
 # This .gitignore file was automatically created by Microsoft(R) Visual Studio.
 ################################################################################
 
-/Kunden.Api/obj
+/api/Kunden.Api/obj
 *.suo
 node_modules
 bin
@@ -10,4 +10,4 @@ obj
 .DS_Store
 .env
 .env.local
-kunden.web/dist
+web/dist

@@ -10,7 +10,7 @@ trigger:
 
   paths:
     include:
-      - kunden.web/
+      - web/
       - package.json
       - pnpm-lock.yaml
 
@@ -26,5 +26,5 @@ steps:
 - script: |
     corepack enable
     pnpm install --frozen-lockfile
-    pnpm --filter kunden.web build
+    pnpm --filter web build
   displayName: 'pnpm install and build'

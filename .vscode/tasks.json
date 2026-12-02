@@ -7,7 +7,7 @@
          "type": "process",
          "args": [
             "build",
-            "${workspaceFolder}/Kunden.Api/Kunden.Api.csproj",
+            "${workspaceFolder}/api/Kunden.Api/Kunden.Api.csproj",
             "/property:GenerateFullPaths=true",
             "/consoleloggerparameters:NoSummary"
          ],
@@ -19,7 +19,7 @@
          "type": "process",
          "args": [
             "publish",
-            "${workspaceFolder}/Kunden.Api/Kunden.Api.csproj",
+            "${workspaceFolder}/api/Kunden.Api/Kunden.Api.csproj",
             "/property:GenerateFullPaths=true",
             "/consoleloggerparameters:NoSummary"
          ],
@@ -33,7 +33,7 @@
             "watch",
             "run",
             "--project",
-            "${workspaceFolder}/Kunden.Api/Kunden.Api.csproj"
+            "${workspaceFolder}/api/Kunden.Api/Kunden.Api.csproj"
          ],
          "problemMatcher": "$msCompile"
       }

@@ -10,9 +10,9 @@
          "request": "launch",
          "preLaunchTask": "build",
          // If you have changed target frameworks, make sure to update the program path.
-         "program": "${workspaceFolder}/Kunden.Api/bin/Debug/net6.0/Kunden.Api.dll",
+         "program": "${workspaceFolder}/api/Kunden.Api/bin/Debug/net10.0/Kunden.Api.dll",
          "args": [],
-         "cwd": "${workspaceFolder}/Kunden.Api",
+         "cwd": "${workspaceFolder}/api/Kunden.Api",
          "stopAtEntry": false,
          // Enable launching a web browser when ASP.NET Core starts. For more information: https://aka.ms/VSCode-CS-LaunchJson-WebBrowser
          "serverReadyAction": {

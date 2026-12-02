@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Kunden is a customer-management app: an ASP.NET Core (.NET 10) Web API on PostgreSQL (`Kunden.sln`) plus a Vite + React 17 TypeScript client (`kunden.web/`), run together from a root pnpm workspace. User-facing strings and error messages are in Spanish.
+Kunden is a customer-management app: an ASP.NET Core (.NET 10) Web API on PostgreSQL (`api/`, solution `Kunden.sln` at the root) plus a Vite + React 17 TypeScript client (`web/`), run together from a root pnpm workspace. User-facing strings and error messages are in Spanish.
 
 ## Commands
 
-Everything runs from the repo root (pnpm workspace with `kunden.web` as its only package):
+Everything runs from the repo root (pnpm workspace with `web` as its only package):
 
 ```bash
 cp .env.example .env    # Postgres credentials for docker-compose (must match appsettings.Development.json)
@@ -20,14 +20,14 @@ pnpm build              # dotnet build Kunden.sln + tsc --noEmit && vite build
 ```
 
 - API alone: `pnpm dev:api` (Swagger at http://localhost:5199/swagger, health at `/health`). Web alone: `pnpm dev:web`.
-- Migrations: `dotnet tool restore` (dotnet-ef 10), then `dotnet ef migrations add <Name> -p Kunden.Persistence -s Kunden.Api`. They are applied automatically on API startup (`Database.MigrateAsync()` in `Program.cs`). EF 9+ refuses to migrate if the model changes between builds, so `HasData` seed values must be static (fixed GUIDs, no `DateTime.Now`).
-- Dev config lives in `Kunden.Api/appsettings.Development.json`: `KundenConnectionString` and the JWT signing key `AppSettings:Token`. IdentityModel 8 requires ≥64 bytes for HS512.
-- The client reads `VITE_API_URL` (see `kunden.web/.env.example`), defaulting to `http://localhost:5199/api`.
+- Migrations: `dotnet tool restore` (dotnet-ef 10), then `dotnet ef migrations add <Name> -p api/Kunden.Persistence -s api/Kunden.Api`. They are applied automatically on API startup (`Database.MigrateAsync()` in `Program.cs`). EF 9+ refuses to migrate if the model changes between builds, so `HasData` seed values must be static (fixed GUIDs, no `DateTime.Now`).
+- Dev config lives in `api/Kunden.Api/appsettings.Development.json`: `KundenConnectionString` and the JWT signing key `AppSettings:Token`. IdentityModel 8 requires ≥64 bytes for HS512.
+- The client reads `VITE_API_URL` (see `web/.env.example`), defaulting to `http://localhost:5199/api`.
 - There are no tests (backend or frontend).
 
-CI (Azure DevOps, triggers on `main` and `Dev`): `KundenApi-azure-pipelines.yml` runs `dotnet build` with the .NET 10 SDK; `KundenClient-azure-pipelines.yml` runs `pnpm install --frozen-lockfile && pnpm --filter kunden.web build` on Node 24.
+CI (Azure DevOps, triggers on `main` and `Dev`): `KundenApi-azure-pipelines.yml` runs `dotnet build` with the .NET 10 SDK; `KundenClient-azure-pipelines.yml` runs `pnpm install --frozen-lockfile && pnpm --filter web build` on Node 24.
 
-## Backend architecture
+## Backend architecture (`api/`)
 
 Project dependency chain: `Kunden.Api` → `Kunden.Core` → `Kunden.Persistence` → `Kunden.Domain`.
 
@@ -45,7 +45,7 @@ Other details:
 - `Program.cs` sets `Npgsql.EnableLegacyTimestampBehavior`, so the domain `DateTime`s (Unspecified kind) map to `timestamp without time zone`.
 - CORS allows only `http://localhost:3000` (Vite uses `strictPort` on 3000 for this reason).
 
-## Frontend architecture (`kunden.web/src`)
+## Frontend architecture (`web/src`)
 
 - Stack: Vite 8 (`vite.config.ts`; CSS minification is off because semantic-ui-css has selectors lightningcss rejects), React 17, react-router-dom v5 (`Switch`/`Route`, custom `history` exported from `index.tsx`), MobX + mobx-react-lite, Semantic UI React, Formik + Yup, axios, react-toastify. A React 18 migration was reverted (PR 60), so stay on React 17 / router v5 APIs unless doing that migration deliberately.
 - `app/api/agent.ts`: the single axios client. `baseURL` comes from `VITE_API_URL`, attaches the bearer token from `commonStore`, adds an artificial 1s delay to every response, and flattens 400 `errors` objects into thrown arrays.
