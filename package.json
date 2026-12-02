@@ -1,0 +1,19 @@
+{
+	"name": "kunden-monorepo",
+	"private": true,
+	"scripts": {
+		"dev": "concurrently -n web,api,open -c cyan,magenta,gray \"pnpm:dev:web\" \"pnpm:dev:api\" \"wait-on http-get://localhost:3000 http-get://localhost:5199/health && open-cli http://localhost:3000\"",
+		"dev:web": "pnpm --filter kunden.web dev",
+		"dev:api": "dotnet watch run --project Kunden.Api/Kunden.Api.csproj --launch-profile Kunden.Api --no-launch-profile-arguments",
+		"dev:kill": "pkill -9 -f '[K]unden.Api|[c]oncurrently.*pnpm:dev|[k]unden.web.*vite' || true",
+		"build": "dotnet build Kunden.sln && pnpm --filter kunden.web build",
+		"db:up": "podman compose up -d",
+		"db:down": "podman compose down"
+	},
+	"devDependencies": {
+		"concurrently": "^10.0.6",
+		"open-cli": "^9.0.0",
+		"wait-on": "^9.5.1"
+	},
+	"packageManager": "pnpm@12.3.4"
+}

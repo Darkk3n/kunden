@@ -5,7 +5,7 @@ import { RegisterUser } from '../models/registerUser';
 import { store } from '../stores/store';
 import { CustomerFormInput, CustomerRateInput } from './../models/customer';
 
-axios.defaults.baseURL = 'http://localhost:5199/api';
+axios.defaults.baseURL = import.meta.env.VITE_API_URL ?? 'http://localhost:5199/api';
 
 const responseBody = <T>(response: AxiosResponse<T>) => response.data;
 
