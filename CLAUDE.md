@@ -4,42 +4,37 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Kunden is a customer-management app: an ASP.NET Core 6 Web API (`Kunden.sln`) plus a Create React App TypeScript client (`kunden.web/`). User-facing strings and error messages are in Spanish.
+Kunden is a customer-management app: an ASP.NET Core (.NET 10) Web API on PostgreSQL (`Kunden.sln`) plus a Vite + React 17 TypeScript client (`kunden.web/`), run together from a root pnpm workspace. User-facing strings and error messages are in Spanish.
 
 ## Commands
 
-Backend (run from repo root):
+Everything runs from the repo root (pnpm workspace with `kunden.web` as its only package):
 
 ```bash
-dotnet build Kunden.sln
-dotnet watch run --project Kunden.Api/Kunden.Api.csproj   # API on http://localhost:5199, Swagger at /swagger
-dotnet tool restore                                        # installs dotnet-ef 6.0.2 from .config/dotnet-tools.json
-dotnet ef migrations add <Name> -p Kunden.Persistence -s Kunden.Api
+cp .env.example .env    # Postgres credentials for docker-compose (must match appsettings.Development.json)
+pnpm db:up              # podman compose: Postgres 18 as container kunden-db on host port 5433 (db:down to stop)
+pnpm install            # postinstall runs semantic-ui-css-patch
+pnpm dev                # concurrently: Vite on :3000 + dotnet watch API on :5199, opens the browser once /health answers
+pnpm dev:kill           # force-stop leftover dotnet watch / vite / concurrently processes
+pnpm build              # dotnet build Kunden.sln + tsc --noEmit && vite build
 ```
 
-Migrations are applied automatically on API startup (`Database.MigrateAsync()` in `Program.cs`); there is no need to run `dotnet ef database update`. The dev DB is SQLite (`kunden.db`, connection string `KundenConnectionString` in `appsettings.Development.json`).
+- API alone: `pnpm dev:api` (Swagger at http://localhost:5199/swagger, health at `/health`). Web alone: `pnpm dev:web`.
+- Migrations: `dotnet tool restore` (dotnet-ef 10), then `dotnet ef migrations add <Name> -p Kunden.Persistence -s Kunden.Api`. They are applied automatically on API startup (`Database.MigrateAsync()` in `Program.cs`). EF 9+ refuses to migrate if the model changes between builds, so `HasData` seed values must be static (fixed GUIDs, no `DateTime.Now`).
+- Dev config lives in `Kunden.Api/appsettings.Development.json`: `KundenConnectionString` and the JWT signing key `AppSettings:Token`. IdentityModel 8 requires ≥64 bytes for HS512.
+- The client reads `VITE_API_URL` (see `kunden.web/.env.example`), defaulting to `http://localhost:5199/api`.
+- There are no tests (backend or frontend).
 
-There are no .NET test projects yet.
-
-Frontend (from `kunden.web/`):
-
-```bash
-npm install        # postinstall runs semantic-ui-css-patch
-npm start          # http://localhost:3000
-npm run build
-npm test -- --watchAll=false                 # CRA/Jest; single test: npm test -- -t "name" or a path pattern
-```
-
-CI (Azure DevOps, triggers on `main` and `Dev`): `KundenApi-azure-pipelines.yml` builds the solution with VSBuild; `KundenClient-azure-pipelines.yml` runs `npm install && npm run build` on Node 16 when `kunden.web/` changes.
+CI (Azure DevOps, triggers on `main` and `Dev`): `KundenApi-azure-pipelines.yml` runs `dotnet build` with the .NET 10 SDK; `KundenClient-azure-pipelines.yml` runs `pnpm install --frozen-lockfile && pnpm --filter kunden.web build` on Node 24.
 
 ## Backend architecture
 
 Project dependency chain: `Kunden.Api` → `Kunden.Core` → `Kunden.Persistence` → `Kunden.Domain`.
 
 - **Kunden.Domain**: entities (`Customer`, `CustomerAdress`, `CustomerRate`, `User`) and DTOs. Customers are keyed by a `Guid IRN`.
-- **Kunden.Persistence**: `KundenDataContext` (EF Core + SQLite), migrations, seed data (`ModelBuilderExtensions.Seed`), and a generic repository `IAsyncRespository<T>` / `BaseRepository<T>` (note the misspelling "Respository" in the type name) plus `ICustomerRepository` for customer-specific queries. Registered in `PersistenceServiceRegistration`.
-- **Kunden.Core**: application logic as MediatR vertical slices, one folder per feature (`Customers/`, `CustomersRates/`, `CustomerSearch/`, `Users/`, `Authentication/`). Each file (e.g. `Customers/Create.cs`) is an outer class containing a nested `Command` (`IRequest<...>`) and its handler. Validators are FluentValidation `AbstractValidator`s in sibling `*Validator.cs` files. AutoMapper profiles are in `Core/MappingProfiles.cs`; `Result<T>` (`Core/Result.cs`) is the success/failure wrapper.
-- **Kunden.Api**: thin controllers that inherit `Shared/BaseController` and just `Mediator.Send(...)`. `BaseController.HandleResult` maps `Result<T>` to 200/404/400; only some controllers use it, others return `Ok(...)` directly. `Shared/AppServiceRegistration` wires MediatR, AutoMapper, validators, and the pipeline behaviors (`ValidationBehaviour` throws `ValidationException` on failures, then `LoggingBehaviour`). MediatR/validators are scanned from the `Kunden.Core` assembly, so new handlers/validators there are picked up automatically.
+- **Kunden.Persistence**: `KundenDataContext` (EF Core + Npgsql), migrations, seed data (`ModelBuilderExtensions.Seed`), and a generic repository `IAsyncRespository<T>` / `BaseRepository<T>` (note the misspelling "Respository" in the type name) plus `ICustomerRepository` for customer-specific queries. Registered in `PersistenceServiceRegistration`.
+- **Kunden.Core**: application logic as MediatR vertical slices, one folder per feature (`Customers/`, `CustomersRates/`, `CustomerSearch/`, `Users/`, `Authentication/`). Each file (e.g. `Customers/Create.cs`) is an outer class containing a nested `Command` (`IRequest<...>`) and its handler. MediatR is pinned to 12.x and AutoMapper to 14.x: later versions are commercially licensed. A void `IRequest` handler returns `Task`, not `Task<Unit>`. Validators are FluentValidation `AbstractValidator`s in sibling `*Validator.cs` files. AutoMapper profiles are in `Core/MappingProfiles.cs`; `Result<T>` (`Core/Result.cs`) is the success/failure wrapper.
+- **Kunden.Api**: thin controllers that inherit `Shared/BaseController` and just `Mediator.Send(...)`. `BaseController.HandleResult` maps `Result<T>` to 200/404/400; only some controllers use it, others return `Ok(...)` directly. `Shared/AppServiceRegistration` wires MediatR, AutoMapper, validators, and the pipeline behaviors (`ValidationBehaviour` throws `ValidationException` on failures, which surfaces as a 500; then `LoggingBehaviour`; both use the MediatR 12 signature `Handle(request, next, cancellationToken)`). MediatR/validators are scanned from the `Kunden.Core` assembly, so new handlers/validators there are picked up automatically.
 
 Adding a feature typically means: entity/DTO in Domain → `DbSet` + migration in Persistence (if needed) → command/handler (+ validator) in Core → controller action in Api → `agent.ts` entry + store method on the client.
 
@@ -47,13 +42,13 @@ Other details:
 - Controllers use `[Route("api/[controller]")]`; action routes are often `nameof(Action)` (e.g. `GET api/customers/GetAll`, `GET api/customersearch/Search`).
 - JSON: custom `DateOnlyConverter("yyyy/MM/dd")` and `ReferenceHandler.IgnoreCycles`.
 - Auth: `Login` issues an HMAC-SHA512 JWT signed with `AppSettings:Token`; passwords stored as HMAC hash + salt. JWT bearer authentication middleware is **not** configured and no endpoints use `[Authorize]`, so the token is currently not validated server-side.
-- CORS allows only `http://localhost:3000`.
-- Seed data uses `Guid.NewGuid()` in `HasData`, so `dotnet ef migrations add` will emit spurious seed updates; review generated migrations.
+- `Program.cs` sets `Npgsql.EnableLegacyTimestampBehavior`, so the domain `DateTime`s (Unspecified kind) map to `timestamp without time zone`.
+- CORS allows only `http://localhost:3000` (Vite uses `strictPort` on 3000 for this reason).
 
 ## Frontend architecture (`kunden.web/src`)
 
-- Stack: React 17, react-router-dom v5 (`Switch`/`Route`, custom `history` exported from `index.tsx`), MobX + mobx-react-lite, Semantic UI React, Formik + Yup, axios, react-toastify. A React 18 migration was reverted (PR 60), so stay on React 17 / router v5 APIs unless doing that migration deliberately.
-- `app/api/agent.ts`: the single axios client. Hardcodes `baseURL = http://localhost:5199/api`, attaches the bearer token from `commonStore`, adds an artificial 1s delay to every response, and flattens 400 `errors` objects into thrown arrays.
+- Stack: Vite 8 (`vite.config.ts`; CSS minification is off because semantic-ui-css has selectors lightningcss rejects), React 17, react-router-dom v5 (`Switch`/`Route`, custom `history` exported from `index.tsx`), MobX + mobx-react-lite, Semantic UI React, Formik + Yup, axios, react-toastify. A React 18 migration was reverted (PR 60), so stay on React 17 / router v5 APIs unless doing that migration deliberately.
+- `app/api/agent.ts`: the single axios client. `baseURL` comes from `VITE_API_URL`, attaches the bearer token from `commonStore`, adds an artificial 1s delay to every response, and flattens 400 `errors` objects into thrown arrays.
 - `app/stores/`: MobX class stores (`makeAutoObservable`, `runInAction` after awaits) aggregated in `store.ts` and accessed via `useStore()`. Components are wrapped in `observer`.
 - `app/models/`: TS types mirroring API DTOs. `app/common/form/`: Formik-bound input wrappers (`KundenTextInput`, etc.).
 - `features/`: page components by area; routes are defined in `app/layout/App.tsx` (`/` is the home page, everything else renders under the `Menu`).

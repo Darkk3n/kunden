@@ -1,12 +1,9 @@
-# Node.js with React
-# Build a Node.js project that uses React.
-# Add steps that analyze code, save build artifacts, deploy, and more:
-# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
+# Build the Vite + React client (pnpm workspace).
 name: $(Build.SourceBranchName)_$(date:yyyyMMdd)$(rev:.r)
 
 trigger:
   batch: true
-  branches:    
+  branches:
     include:
       - main
       - Dev
@@ -14,6 +11,8 @@ trigger:
   paths:
     include:
       - kunden.web/
+      - package.json
+      - pnpm-lock.yaml
 
 pool:
   vmImage: ubuntu-latest
@@ -21,11 +20,11 @@ pool:
 steps:
 - task: NodeTool@0
   inputs:
-    versionSpec: '16.x'
+    versionSpec: '24.x'
   displayName: 'Install Node.js'
 
 - script: |
-    cd  kunden.web
-    npm install
-    npm run build
-  displayName: 'npm install and build'
+    corepack enable
+    pnpm install --frozen-lockfile
+    pnpm --filter kunden.web build
+  displayName: 'pnpm install and build'
