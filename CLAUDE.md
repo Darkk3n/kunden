@@ -25,8 +25,6 @@ pnpm build              # dotnet build Kunden.sln + tsc --noEmit && vite build
 - The client reads `VITE_API_URL` (see `web/.env.example`), defaulting to `http://localhost:5199/api`.
 - There are no tests (backend or frontend).
 
-CI (Azure DevOps, triggers on `main` and `Dev`): `KundenApi-azure-pipelines.yml` runs `dotnet build` with the .NET 10 SDK; `KundenClient-azure-pipelines.yml` runs `pnpm install --frozen-lockfile && pnpm --filter web build` on Node 24.
-
 ## Backend architecture (`api/`)
 
 Project dependency chain: `Kunden.Api` → `Kunden.Core` → `Kunden.Persistence` → `Kunden.Domain`.
