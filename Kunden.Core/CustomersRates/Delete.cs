@@ -6,12 +6,13 @@ namespace Kunden.Core.CustomersRates
 {
    public class Delete
    {
-      public class Command : IRequest<Unit>
+      // Returns false when no CustomerRate has that IRN.
+      public class Command : IRequest<bool>
       {
          public Guid IRN { get; set; }
       }
 
-      public class DeleteCommandHandler : IRequestHandler<Command, Unit>
+      public class DeleteCommandHandler : IRequestHandler<Command, bool>
       {
          readonly IAsyncRespository<CustomerRate> asyncRespository;
 
@@ -20,10 +21,15 @@ namespace Kunden.Core.CustomersRates
             this.asyncRespository = asyncRespository;
          }
 
-         public async Task<Unit> Handle(Command request, CancellationToken cancellationToken)
+         public async Task<bool> Handle(Command request, CancellationToken cancellationToken)
          {
-            await asyncRespository.DeleteAsync(new CustomerRate() { IRN = request.IRN });
-            return Unit.Value;
+            var entity = await asyncRespository.GetByIdAsync(request.IRN);
+            if (entity == null)
+            {
+               return false;
+            }
+            await asyncRespository.DeleteAsync(entity);
+            return true;
          }
       }
    }

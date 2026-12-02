@@ -31,7 +31,7 @@ namespace Kunden.Api.CustomersRates
       [HttpDelete]
       public async Task<IActionResult> Delete(Guid irn)
       {
-         return Ok(await Mediator.Send(new Delete.Command { IRN = irn }));
+         return await Mediator.Send(new Delete.Command { IRN = irn }) ? Ok() : NotFound();
       }
    }
 }
