@@ -60,9 +60,8 @@ const CustomerComponent = ({ c }: Props) => {
                   <Button size='mini'
                      color='red'
                      floated='left'
-                     content={<MdIcons.MdDelete size={20}
-                        title='Eliminar'
-                        onClick={show} />} />
+                     onClick={show}
+                     content={<MdIcons.MdDelete size={20} title='Eliminar' />} />
                   <Confirm open={confirm} onCancel={close} onConfirm={() => deleteCustomer(c.irn)} cancelButton='Cancelar' content='¿Desea eliminar este registro?' />
                </Item.Content>
             </Item.Group>
