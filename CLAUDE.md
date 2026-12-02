@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Kunden is a customer-management app: an ASP.NET Core (.NET 10) Web API on PostgreSQL (`api/`, solution `Kunden.sln` at the root) plus a Vite + React 17 TypeScript client (`web/`), run together from a root pnpm workspace. User-facing strings and error messages are in Spanish.
+Kunden is a customer-management app: an ASP.NET Core (.NET 10) Web API on PostgreSQL (`api/`, solution `Kunden.slnx` at the root) plus a Vite + React 17 TypeScript client (`web/`), run together from a root pnpm workspace. User-facing strings and error messages are in Spanish.
 
 ## Commands
 
@@ -16,7 +16,7 @@ pnpm db:up              # podman compose: Postgres 18 as container kunden-db on 
 pnpm install            # postinstall runs semantic-ui-css-patch
 pnpm dev                # concurrently: Vite on :3000 + dotnet watch API on :5199, opens the browser once /health answers
 pnpm dev:kill           # force-stop leftover dotnet watch / vite / concurrently processes
-pnpm build              # dotnet build Kunden.sln + tsc --noEmit && vite build
+pnpm build              # dotnet build Kunden.slnx + tsc --noEmit && vite build
 ```
 
 - API alone: `pnpm dev:api` (Swagger at http://localhost:5199/swagger, health at `/health`). Web alone: `pnpm dev:web`.

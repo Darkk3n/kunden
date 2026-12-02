@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/api/">
+    <Project Path="api/Kunden.Api/Kunden.Api.csproj" />
+    <Project Path="api/Kunden.Core/Kunden.Core.csproj" />
+    <Project Path="api/Kunden.Domain/Kunden.Domain.csproj" />
+    <Project Path="api/Kunden.Persistence/Kunden.Persistence.csproj" />
+  </Folder>
+</Solution>

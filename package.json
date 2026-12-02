@@ -6,7 +6,7 @@
 		"dev:web": "pnpm --filter web dev",
 		"dev:api": "dotnet watch run --project api/Kunden.Api/Kunden.Api.csproj --launch-profile Kunden.Api --no-launch-profile-arguments",
 		"dev:kill": "pkill -9 -f '[K]unden.Api|[c]oncurrently.*pnpm:dev|[K]unden/web.*vite' || true",
-		"build": "dotnet build Kunden.sln && pnpm --filter web build",
+		"build": "dotnet build Kunden.slnx && pnpm --filter web build",
 		"db:up": "podman compose up -d",
 		"db:down": "podman compose down"
 	},
