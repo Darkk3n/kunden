@@ -36,10 +36,11 @@ namespace Kunden.Core.CustomerSearch
          public static Expression<Func<Customer, bool>> ContainsKeys(params string[] keywords)
          {
             var predicate = PredicateBuilder.New<Customer>(false);
+            // ILIKE: Postgres LIKE is case-sensitive (SQLite's was not), and the client sends lowercase keys.
             foreach (string keyword in keywords)
             {
-               predicate = predicate.Or(p => EF.Functions.Like(p.FirstName, $"%{keyword}%"));
-               predicate = predicate.Or(p => EF.Functions.Like(p.LastName, $"%{keyword}%"));
+               predicate = predicate.Or(p => EF.Functions.ILike(p.FirstName, $"%{keyword}%"));
+               predicate = predicate.Or(p => EF.Functions.ILike(p.LastName, $"%{keyword}%"));
             }
             return predicate;
          }
