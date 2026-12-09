@@ -97,4 +97,4 @@ The app's interface is in Spanish.
 
 ## Credits
 
-The original 2022 version was built by **Gerardo Aguilar** together with **Francisco Gonzalez**.
+The original 2022 version was built by **Gerardo Aguilar** together with **Francisco Gonzalez ([@PacoRivera13](https://github.com/PacoRivera13))**.
