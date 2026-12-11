@@ -34,11 +34,11 @@ namespace Kunden.Core.Authentication
                await asyncRespository.AddAsync(newUser);
                if (newUser.IRN == Guid.Empty)
                {
-                  return Result<Unit>.Failure("Failed to register user");
+                  return Result<Unit>.Failure("No se pudo registrar el usuario.");
                }
                return Result<Unit>.Success(Unit.Value);
             }
-            return Result<Unit>.Failure("Email already exists");
+            return Result<Unit>.Failure("El correo electrónico ya está registrado.");
          }
 
          private void CreatePasswordHash(string password, out byte[] passwordHash, out byte[] passwordSalt)

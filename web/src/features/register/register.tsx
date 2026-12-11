@@ -74,7 +74,9 @@ const RegisterComponent = () => {
                };
                authStore
                   .register(newUser)
-                  .catch(error => setErrors(error))
+                  .catch(error => setErrors({
+                     error: error.response?.status === 400 ? error.response.data : 'No se pudo completar el registro.'
+                  }))
             }}>
             {({ handleSubmit, errors }) => (
                <Form className='ui form' onSubmit={handleSubmit}>
