@@ -52,6 +52,7 @@ export default class AuthStore {
          history.push('/dashboard');
          store.modalStore.closeModal();
       } catch (error) {
+         this.setLoading(false);
          throw error;
       }
    }
